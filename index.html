@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>바이에른 학습 허브 · Kinder Lernen</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 45%);
+    color: #0f172a; min-height: 100vh; padding: 20px 14px 40px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .hero {
+    background: linear-gradient(135deg, #0369a1, #0284c7, #0d9488);
+    color: #fff; border-radius: 20px; padding: 22px 20px; margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(2,132,199,.22);
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 1.4rem; }
+  .hero p { margin: 0; font-size: .92rem; opacity: .94; line-height: 1.45; }
+  .tip {
+    background: #fefce8; border: 1.5px solid #fde047; color: #713f12;
+    border-radius: 14px; padding: 12px 14px; font-size: .88rem; margin-bottom: 16px; line-height: 1.45;
+  }
+  .grid { display: grid; gap: 12px; }
+  .card {
+    background: #fff; border: 1.5px solid #cbd5e1; border-radius: 18px; padding: 18px;
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    box-shadow: 0 2px 10px rgba(15,23,42,.05);
+  }
+  .card.ready { border-color: #0284c7; }
+  .card.soon { opacity: .68; background: #f8fafc; }
+  .tag {
+    display: inline-block; font-size: .75rem; font-weight: 800; padding: 3px 9px;
+    border-radius: 99px; background: #e0f2fe; color: #0369a1; margin-bottom: 6px;
+  }
+  .tag.soon { background: #e2e8f0; color: #475569; }
+  .title { font-size: 1.08rem; font-weight: 800; margin-bottom: 4px; }
+  .desc { font-size: .86rem; color: #475569; line-height: 1.38; }
+  .go-btn {
+    flex: 0 0 auto; background: #0284c7; color: #fff; text-decoration: none;
+    padding: 12px 18px; border-radius: 12px; font-weight: 800; font-size: .95rem;
+    white-space: nowrap;
+  }
+  .go-btn:active { background: #0369a1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>🎓 바이에른 학습 허브 (Kinder Lernen)</h1>
+    <p>아이패드 · 애플펜슬 전용 게임형 시험 대비 웹앱 모음입니다.<br>PC를 꺼도 언제 어디서나 Safari로 바로 열립니다.</p>
+  </div>
+
+  <div class="tip">
+    <b>💡 아이패드 팁:</b> 카카오톡에서 열었다면 오른쪽 아래 <b>🧭 Safari로 열기</b>를 누른 뒤,
+    <b>공유(□↑) → 홈 화면에 추가</b>를 해두면 앱처럼 한 번에 열리고 애플펜슬 필기·오답 기록이 안전하게 저장됩니다!
+  </div>
+
+  <div class="grid">
+    <div class="card ready">
+      <div>
+        <span class="tag">4. Klasse Bayern · HSU · 실전 대비</span>
+        <div class="title">💧 Thema: WASSER (물 순환 · 식수 · 강수 · 가상 물)</div>
+        <div class="desc">움직이는 물 순환 애니메이션 · 줄잇기 · 40점 바이에른 실전 모의고사(애플펜슬 필기) · 틀린 문제 변형 56문항 격파실 · 32장 메모리카드 · 추천 영상 8편</div>
+      </div>
+      <a class="go-btn" href="./hsu-wasser-4.html">공부 시작 ➡️</a>
+    </div>
+
+    <div class="card soon">
+      <div>
+        <span class="tag soon">5. Klasse Gymnasium Bayern · 준비 중</span>
+        <div class="title">📚 Deutsch 심화 훈련 (Operatoren 지시어 · 실수 방지 게이트)</div>
+        <div class="desc">시험 범위 업로드 시 자동 추가 예정</div>
+      </div>
+      <span style="font-size:.82rem;font-weight:700;color:#64748b">준비 중</span>
+    </div>
+
+    <div class="card soon">
+      <div>
+        <span class="tag soon">3. Klasse Bayern · 준비 중</span>
+        <div class="title">✏️ Deutsch · Nomen / Wortarten 연습</div>
+        <div class="desc">필요 시 추가 예정</div>
+      </div>
+      <span style="font-size:.82rem;font-weight:700;color:#64748b">준비 중</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

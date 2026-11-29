@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>HSU 4. Klasse Bayern · Wasser 마스터 (iPad + Apple Pencil)</title>
+<style>
+  :root {
+    --bg: #f0f9ff;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --accent: #0d9488;
+    --danger: #dc2626;
+    --warn: #d97706;
+    --ok: #16a34a;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: var(--bg); color: var(--ink); padding-bottom: 40px;
+  }
+  header {
+    background: linear-gradient(135deg, #0369a1, #0284c7, #0d9488);
+    color: #fff; padding: 14px 16px 10px; position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 3px 12px rgba(2,132,199,.25);
+  }
+  .hdr-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .hdr-title { font-size: 1.15rem; font-weight: 800; }
+  .hdr-sub { font-size: 0.8rem; opacity: .92; }
+  .hdr-actions { display: flex; gap: 8px; align-items: center; }
+  .pill-btn {
+    border: 1.5px solid rgba(255,255,255,.7); background: rgba(255,255,255,.16);
+    color: #fff; padding: 6px 12px; border-radius: 99px; font-weight: 700; font-size: .82rem; cursor: pointer;
+  }
+  .pill-btn.active { background: #fff; color: var(--primary-dark); }
+  nav.tabs {
+    display: flex; gap: 6px; overflow-x: auto; padding: 10px 2px 2px; scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto; border: none; border-radius: 12px; padding: 8px 13px;
+    background: rgba(255,255,255,.2); color: #fff; font-weight: 700; font-size: .88rem; cursor: pointer;
+  }
+  .tab-btn.active { background: #fff; color: var(--primary-dark); box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .badge-cnt {
+    display: inline-block; background: #ef4444; color: #fff; font-size: .72rem;
+    padding: 1px 6px; border-radius: 99px; margin-left: 4px;
+  }
+
+  main { max-width: 980px; margin: 14px auto; padding: 0 12px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(15,23,42,.05);
+  }
+  .h2 { font-size: 1.08rem; font-weight: 800; margin: 0 0 10px; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+  .ko-hint { color: var(--muted); font-size: .88rem; margin-top: 4px; background: #f8fafc; padding: 6px 10px; border-radius: 8px; border-left: 3px solid var(--primary); }
+  body.hide-ko .ko-hint { display: none; }
+
+  .alert-box {
+    background: #fef2f2; border: 1.5px solid #fca5a5; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+  }
+  .alert-box summary { font-weight: 800; color: #b91c1c; cursor: pointer; }
+  .corr-item { font-size: .86rem; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #fecaca; }
+
+  /* Cycle SVG Animation */
+  .svg-wrap { background: linear-gradient(#e0f2fe 0%, #bae6fd 58%, #fde68a 58%); border-radius: 14px; overflow: hidden; border: 1.5px solid #7dd3fc; }
+  @keyframes floatSun { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+  @keyframes riseDrop { 0%{transform:translateY(0);opacity:0} 25%{opacity:1} 100%{transform:translateY(-85px);opacity:0} }
+  @keyframes fallRain { 0%{transform:translateY(0);opacity:0} 20%{opacity:1} 100%{transform:translateY(85px);opacity:0} }
+  .anim-sun { transform-origin: 95px 65px; animation: floatSun 3s ease-in-out infinite; }
+  .anim-rise { animation: riseDrop 2.6s linear infinite; }
+  .anim-rise2 { animation: riseDrop 2.6s linear 1.2s infinite; }
+  .anim-rain { animation: fallRain 1.8s linear infinite; }
+  .anim-rain2 { animation: fallRain 1.8s linear .9s infinite; }
+  .hotspot { cursor: pointer; transition: transform .15s; }
+  .hotspot:hover { opacity: .85; }
+  .stage-info { background: #f0f9ff; border: 1.5px solid #38bdf8; border-radius: 12px; padding: 12px; margin-top: 10px; font-size: .95rem; }
+
+  /* Matching Game */
+  .match-board { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 10px; }
+  .match-col { display: flex; flex-direction: column; gap: 10px; z-index: 2; }
+  .m-btn {
+    padding: 12px 10px; border-radius: 12px; border: 2px solid var(--border); background: #fff;
+    font-weight: 700; font-size: .92rem; text-align: left; cursor: pointer; min-height: 48px;
+  }
+  .m-btn.sel { border-color: var(--primary); background: #e0f2fe; }
+  .m-btn.done { border-color: var(--ok); background: #dcfce7; color: #166534; }
+  .m-btn.err { border-color: var(--danger); background: #fee2e2; }
+  svg.match-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+  /* Order Game */
+  .order-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .ord-btn {
+    padding: 11px 12px; border-radius: 11px; border: 2px solid var(--border); background: #fff;
+    text-align: left; font-weight: 600; font-size: .92rem; cursor: pointer;
+  }
+  .ord-btn.picked { background: #dcfce7; border-color: var(--ok); color: #166534; }
+
+  /* Quiz / Exam Controls */
+  .q-card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; font-weight: 800; font-size: .98rem; }
+  .q-pts { background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 99px; font-size: .78rem; white-space: nowrap; }
+  .opts { display: grid; gap: 8px; margin-top: 10px; }
+  .opt-btn {
+    padding: 11px 13px; border-radius: 11px; border: 2px solid #cbd5e1; background: #f8fafc;
+    text-align: left; font-size: .94rem; font-weight: 600; cursor: pointer;
+  }
+  .opt-btn.selected { border-color: var(--primary); background: #e0f2fe; color: #0369a1; }
+  .opt-btn.correct { border-color: var(--ok); background: #dcfce7; color: #166534; }
+  .opt-btn.wrong { border-color: var(--danger); background: #fee2e2; color: #991b1b; }
+  .exp-box { margin-top: 8px; padding: 9px 11px; border-radius: 10px; font-size: .88rem; background: #f1f5f9; display: none; }
+  .exp-box.show { display: block; }
+
+  /* Apple Pencil Canvas */
+  .pencil-box { margin-top: 10px; border: 2px dashed #38bdf8; border-radius: 12px; padding: 8px; background: #f8fafc; }
+  .pencil-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .tool-btn {
+    border: 1.5px solid #cbd5e1; background: #fff; border-radius: 8px; padding: 5px 10px;
+    font-size: .82rem; font-weight: 700; cursor: pointer;
+  }
+  .tool-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  canvas.draw-pad {
+    width: 100%; height: 190px; background: #ffffff;
+    background-image: linear-gradient(to bottom, transparent 27px, #e2e8f0 28px);
+    background-size: 100% 28px;
+    border: 1px solid #cbd5e1; border-radius: 8px; touch-action: none; display: block; cursor: crosshair;
+  }
+
+  .btn {
+    border: none; border-radius: 12px; padding: 11px 18px; font-weight: 800; font-size: .95rem;
+    cursor: pointer; background: var(--primary); color: #fff;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn.sec { background: #e2e8f0; color: #0f172a; }
+  .btn.ok { background: var(--ok); }
+  .btn.danger { background: var(--danger); }
+
+  /* Flashcard 3D */
+  .fc-stage { perspective: 1000px; max-width: 620px; margin: 10px auto; }
+  .fc-card {
+    position: relative; width: 100%; min-height: 250px; transition: transform .5s;
+    transform-style: preserve-3d; cursor: pointer;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 22px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    background: #fff; border: 2px solid #7dd3fc; box-shadow: 0 6px 20px rgba(2,132,199,.12);
+  }
+  .fc-back { transform: rotateY(180deg); background: #f0f9ff; border-color: #0284c7; }
+
+  .prog-bar { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #10b981); width: 0%; transition: width .3s; }
+
+  .vid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .vid-card { border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 14px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .vid-tag { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: .76rem; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-top">
+    <div>
+      <div class="hdr-title">💧 4. Klasse Bayern HSU · Thema WASSER</div>
+      <div class="hdr-sub">iPad · Apple Pencil · 게임 → 모의고사 → 틀린문제 변형 격파</div>
+    </div>
+    <div class="hdr-actions">
+      <button id="toggleKoBtn" class="pill-btn active" onclick="toggleKo()">🇰🇷 한국어 힌트 ON</button>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('game', this)">🎮 워밍업 게임</button>
+    <button class="tab-btn" onclick="switchTab('exam', this)">📝 실전 모의고사 (40점)</button>
+    <button class="tab-btn" onclick="switchTab('drill', this)">🔥 오답 격파실 <span id="weakBadge" class="badge-cnt">0</span></button>
+    <button class="tab-btn" onclick="switchTab('cards', this)">🃏 메모리카드 (32장)</button>
+    <button class="tab-btn" onclick="switchTab('videos', this)">🎬 추천 영상 (8편)</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Urgent Notebook Corrections Banner -->
+  <details class="alert-box">
+    <summary>⚠️ 초4 HSU 공책 필기 오답·오타 5건 긴급 교정 (시험 전 꼭 클릭해 확인!)</summary>
+    <div id="corrList"></div>
+  </details>
+
+  <!-- TAB 1: WARMUP GAMES -->
+  <section id="tab-game" class="panel active">
+    <div class="card">
+      <div class="h2">🌊 미니게임 1 · 움직이는 물의 순환 (단계를 터치해 보세요!)</div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 760 320" width="100%" height="auto">
+          <!-- Sun -->
+          <g class="hotspot anim-sun" onclick="showStage(1)">
+            <circle cx="95" cy="65" r="34" fill="#facc15" stroke="#eab308" stroke-width="4"/>
+            <text x="95" y="70" text-anchor="middle" font-size="13" font-weight="bold" fill="#713f12">1. Sonne</text>
+          </g>
+          <!-- Evaporation Arrows -->
+          <g class="hotspot anim-rise" onclick="showStage(2)">
+            <path d="M120 185 Q110 155 125 130" stroke="#0284c7" stroke-width="4" fill="none"/>
+            <path d="M150 185 Q140 155 155 130" stroke="#0284c7" stroke-width="4" fill="none"/>
+            <text x="138" y="122" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">2. Verdunstung</text>
+          </g>
+          <!-- Cloud / Condensation -->
+          <g class="hotspot" onclick="showStage(3)">
+            <ellipse cx="305" cy="70" rx="58" ry="26" fill="#fff" stroke="#64748b" stroke-width="2"/>
+            <ellipse cx="345" cy="65" rx="45" ry="24" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+            <text x="325" y="74" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">3. Kondensation</text>
+          </g>
+          <!-- Rain -->
+          <g class="hotspot anim-rain" onclick="showStage(4)">
+            <line x1="295" y1="95" x2="290" y2="120" stroke="#0284c7" stroke-width="3"/>
+            <line x1="325" y1="95" x2="320" y2="120" stroke="#0284c7" stroke-width="3"/>
+            <line x1="355" y1="95" x2="350" y2="120" stroke="#0284c7" stroke-width="3"/>
+            <text x="325" y="138" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">4. Niederschlag</text>
+          </g>
+          <!-- Mountain & Soil Layers -->
+          <polygon points="430,190 590,75 760,190" fill="#a3e635" stroke="#4d7c0f" stroke-width="2"/>
+          <rect x="0" y="185" width="230" height="135" fill="#0284c7"/>
+          <text x="110" y="255" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">Meer / Gewässer</text>
+          <!-- Soil strata -->
+          <rect x="230" y="185" width="530" height="28" fill="#78350f"/>
+          <rect x="230" y="213" width="530" height="26" fill="#fcd34d"/>
+          <rect x="230" y="239" width="530" height="28" fill="#cbd5e1"/>
+          <rect x="230" y="267" width="530" height="16" fill="#38bdf8"/>
+          <rect x="230" y="283" width="530" height="37" fill="#9a3412"/>
+          <g class="hotspot" onclick="showStage(5)">
+            <text x="530" y="203" font-size="11" font-weight="bold" fill="#fff">Humus (투수)</text>
+            <text x="530" y="230" font-size="11" font-weight="bold" fill="#78350f">Sand (투수)</text>
+            <text x="530" y="257" font-size="11" font-weight="bold" fill="#1e293b">Kies (투수)</text>
+            <text x="530" y="279" font-size="11" font-weight="bold" fill="#0c4a6e">5. Grundwasser</text>
+            <text x="530" y="306" font-size="12" font-weight="bold" fill="#fef08a">Lehm (불투수층 wasserundurchlässig!)</text>
+          </g>
+          <!-- Quelle -->
+          <g class="hotspot" onclick="showStage(6)">
+            <circle cx="435" cy="182" r="16" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+            <path d="M435 182 Q360 185 230 185" stroke="#0284c7" stroke-width="6" fill="none"/>
+            <text x="390" y="172" text-anchor="middle" font-size="12" font-weight="bold" fill="#0c4a6e">6. Quelle → Bach → Fluss</text>
+          </g>
+        </svg>
+      </div>
+      <div id="stageInfo" class="stage-info">위 그림의 <b>1. Sonne ~ 6. Quelle</b> 글자를 눌러 보세요!</div>
+    </div>
+
+    <div class="card">
+      <div class="h2">🔗 미니게임 2 · 줄잇기 게임 (왼쪽 누르고 오른쪽 짝 누르기!)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="matchTabs"></div>
+      <div id="matchBoardWrap"></div>
+      <div id="matchMsg" style="margin-top:8px;font-weight:800;color:var(--ok)"></div>
+    </div>
+
+    <div class="card">
+      <div class="h2">🧩 미니게임 3 · 순서 맞추기 (1번부터 차례대로 터치!)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="orderTabs"></div>
+      <div id="orderPicked" style="font-size:.88rem;color:var(--primary-dark);font-weight:700;margin-bottom:6px"></div>
+      <div id="orderList" class="order-list"></div>
+      <div id="orderMsg" style="margin-top:8px;font-weight:800"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: MOCK EXAM -->
+  <section id="tab-exam" class="panel">
+    <div class="card">
+      <div class="h2">📝 바이에른 초4 HSU 실전 모의고사 (40점 만점)</div>
+      <p style="margin:0 0 8px;font-size:.92rem;color:var(--muted)">
+        1~7번은 터치로 풀고, <b>8~10번은 애플펜슬로 직접 쓰고/그린 뒤</b> '모범답안 보기'로 자체 채점하세요. 제출하면 틀린 개념이 자동으로 <b>🔥 오답 격파실</b>에 들어갑니다!
+      </p>
+      <div id="examResultBanner" style="display:none;padding:14px;border-radius:14px;background:#f0fdf4;border:2px solid #22c55e;margin-bottom:12px"></div>
+      <div id="examContainer"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn ok" onclick="gradeExam()">✅ 시험 채점하기 (점수·Note 확인)</button>
+        <button class="btn sec" onclick="resetExam()">🔄 시험 초기화</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ERROR DRILL ARENA -->
+  <section id="tab-drill" class="panel">
+    <div class="card">
+      <div class="h2">🔥 틀린 문제 비틀어 격파실 (Fehler-Drill-Arena)</div>
+      <p style="margin:0 0 10px;font-size:.92rem;color:var(--muted)">
+        모의고사나 연습에서 틀린 개념이 여기 모입니다. <b>같은 문제가 아니라 상황·보기를 비튼 변형 문제</b>가 나오며, 한 개념당 <b>변형 2연속 정답</b>을 맞혀야 완전히 격파됩니다!
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn" onclick="startDrill('weak')">🎯 내 약점 개념만 집중 격파</button>
+        <button class="btn sec" onclick="startDrill('all')">🚀 전체 17개 개념 (60+ 변형) 무한 훈련</button>
+        <button class="btn danger" style="margin-left:auto" onclick="clearWeak()">기록 초기화</button>
+      </div>
+      <div id="weakOverview" style="font-size:.88rem;color:var(--muted);margin-bottom:10px"></div>
+      <div id="drillStage"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: DIGITAL FLASHCARDS -->
+  <section id="tab-cards" class="panel">
+    <div class="card">
+      <div class="h2">🃏 디지털 메모리카드 (32장 · 터치하면 뒤집어집니다)</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:.9rem;font-weight:700">
+        <span id="fcStatus">1 / 32</span>
+        <button class="btn sec" style="padding:5px 10px;font-size:.82rem" onclick="resetFlashcards()">전체 32장 다시 시작</button>
+      </div>
+      <div class="prog-bar"><div id="fcProg" class="prog-fill"></div></div>
+      <div class="fc-stage">
+        <div id="fcCard" class="fc-card" onclick="this.classList.toggle('flipped')">
+          <div class="fc-face fc-front" id="fcFront"></div>
+          <div class="fc-face fc-back" id="fcBack"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:12px;margin-top:14px">
+        <button class="btn danger" onclick="fcMark(false)">🔁 헷갈려요 (뒤로 다시)</button>
+        <button class="btn ok" onclick="fcMark(true)">✅ 완벽히 외웠어요</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: YOUTUBE VIDEOS -->
+  <section id="tab-videos" class="panel">
+    <div class="card">
+      <div class="h2">🎬 초4 HSU Wasser 추천 유튜브 공부 영상 8선</div>
+      <div id="vidGrid" class="vid-grid"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const CORRECTIONS = [{"source": "공책 _05.jpg (So entsteht eine Quelle)", "wrong": "auf eine wasserdurchlässigen Schicht (Lehm)", "right": "auf eine wasserundurchlässige Schicht (Lehm)", "reason": "Lehm(점토)은 물이 통과하지 못하는 불투수층! 반대로 쓰면 시험에서 바로 감점됩니다."}, {"source": "공책 _05.jpg (So entsteht eine Quelle)", "wrong": "verstickert", "right": "versickert", "reason": "스며들다는 versickern → Das Regenwasser versickert."}, {"source": "공책 _06.jpg (Der Weg des Wassers)", "wrong": "Rinsal", "right": "Rinnsal", "reason": "n이 두 개! Quelle → Rinnsal → Bach → Fluss → Strom → Meer"}, {"source": "공책 _20.jpg (Der blaue Planet)", "wrong": "Mann nennt die Erde...", "right": "Man nennt die Erde...", "reason": "일반 주어 '사람들은'은 man (소문자, n 하나)입니다."}, {"source": "공책 _07.jpg (Virtuelles Wasser)", "wrong": "Auto = 4.000.000 Liter", "right": "Auto ≈ 400.000 Liter (학교 프린트 기준 확인 권장)", "reason": "독일 초4 HSU 표준 수치는 자동차 1대 약 400.000 Liter(40만 리터)입니다. 학교 수업 시 0을 하나 더 적었는지 꼭 확인하세요!"}];
+const FLASHCARDS = [["지구 물", "#01", "Warum nennt man die Erde auch den „blauen Planeten“?", "왜 지구를 '푸른 행성'이라고 부르나요?", "Weil die Erdoberfläche zu etwa <b>70 % mit Wasser</b> bedeckt ist.", "지구 표면의 약 70%가 물로 덮여 있기 때문입니다."], ["지구 물", "#02", "Wie viel Prozent des Wassers auf der Erde ist <b>Süßwasser</b> und wo befindet es sich?", "지구 물 중 담수는 몇 %이며 어디에 있나요?", "Nur etwa <b>3 %</b> sind Süßwasser: in <b>Gletschern & an den Polen</b> (Eis), im <b>Grundwasser</b> sowie in <b>Bächen, Flüssen und Seen</b>.", "약 3%만 담수이며 빙하·극지 얼음, 지하수, 시내·강·호수에 있습니다."], ["지구 물", "#03", "Erkläre das <b>10-Liter-Eimer-Modell</b> für das Wasser der Erde!", "지구의 물을 10리터 양동이로 비유하면 각각 얼마인가요?", "Fast der ganze Eimer = <b>Salzwasser</b> | kleine Schüssel Eis = <b>Gletscher & Pole</b> | <b>3 Teelöffel</b> = Grundwasser | <b>1 Teelöffel</b> = Bäche, Seen & Flüsse.", "양동이 거의 전부=바닷물 | 작은 얼음그릇=빙하·극지 | 티스푼 3개=지하수 | 티스푼 1개=강·호수·시내"], ["지구 물", "#04", "Wie lange kann ein Mensch ohne Trinkwasser überleben? Und woher kommt unser Trinkwasser meist?", "물 없이 인간은 며칠 버틸 수 있고, 식수는 주로 어디서 오나요?", "Nur etwa <b>3 bis 4 Tage</b> (nicht einen Monat!). Unser Trinkwasser stammt meist aus dem <b>Grundwasser</b>.", "약 3~4일뿐(한 달 X). 식수는 대부분 지하수에서 옵니다."], ["상태변화", "#05", "Nenne die <b>3 Aggregatzustände</b> des Wassers mit je einem Beispiel!", "물의 3가지 상태(Aggregatzustände)와 예를 말해보세요.", "<b>fest</b> (Eis) · <b>flüssig</b> (Wasser) · <b>gasförmig</b> (Wasserdampf).", "고체(얼음) · 액체(물) · 기체(수증기)"], ["상태변화", "#06", "Wie heißt der Übergang von <b>fest → flüssig</b> und von <b>flüssig → fest</b>?", "고체→액체, 액체→고체 상태변화 이름은?", "fest → flüssig: <b>schmelzen</b> (Wärme) | flüssig → fest: <b>gefrieren / erstarren</b> (Kälte).", "고체→액체: 녹기(schmelzen) | 액체→고체: 얼기(gefrieren/erstarren)"], ["상태변화", "#07", "Wie heißt der Übergang von <b>flüssig → gasförmig</b> und von <b>gasförmig → flüssig</b>?", "액체→기체, 기체→액체 상태변화 이름은?", "flüssig → gasförmig: <b>verdampfen / verdunsten</b> (Wärme) | gasförmig → flüssig: <b>kondensieren</b> (Kälte).", "액체→기체: 기화/증발(verdampfen/verdunsten) | 기체→액체: 응결(kondensieren)"], ["상태변화", "#08", "Was ist der Unterschied zwischen <b>Verdunsten</b> und <b>Verdampfen</b>?", "Verdunsten(증발)과 Verdampfen(끓어 기화)의 차이는?", "<b>Verdunsten</b> geschieht langsam unter 100 °C (z. B. Pfütze, nasse Wäsche). <b>Verdampfen</b> geschieht beim Kochen bei <b>100 °C</b> mit Blasen.", "Verdunsten은 100℃ 아래서 천천히(웅덩이/빨래), Verdampfen은 100℃ 끓을 때 기포와 함께!"], ["상태변화", "#09", "Wie sehen die Wasserteilchen im <b>Teilchenmodell</b> (fest / flüssig / gasförmig) aus?", "입자 모형에서 고체·액체·기체 물 분자는 어떻게 배열되나요?", "<b>fest</b>: eng & ordentlich geordnet | <b>flüssig</b>: nah, aber beweglich | <b>gasförmig</b>: weit auseinander, fliegen frei.", "고체: 촘촘·규칙적 | 액체: 가깝지만 움직임 | 기체: 멀리 떨어져 자유 이동"], ["상태변화", "#10", "Nenne <b>Gefrierpunkt</b>, <b>Schmelzpunkt</b> und <b>Siedepunkt</b> von Wasser – und was passiert mit dem Volumen beim Gefrieren?", "물의 어는점·녹는점·끓는점과 얼 때 부피 변화는?", "Gefrierpunkt & Schmelzpunkt = <b>0 °C</b>, Siedepunkt = <b>100 °C</b>. Beim Gefrieren <b>dehnt sich Wasser aus</b> (mehr Volumen) und gefriert zuerst an den Rändern.", "어는점·녹는점 0℃, 끓는점 100℃. 물은 얼면 부피가 팽창하고 가장자리부터 법니다."], ["물 순환", "#11", "Von welchen <b>3 Faktoren</b> hängt die Verdunstung von Wasser (im Freien) ab?", "야외에서 물의 증발 속도를 결정하는 3가지 요인은?", "1. <b>Lufttemperatur</b> (je wärmer, desto schneller) · 2. <b>Sonneneinstrahlung</b> · 3. <b>Windstärke</b>.", "1. 기온(따뜻할수록 빠름) · 2. 햇빛(일사량) · 3. 바람 세기"], ["물 순환", "#12", "Beschreibe Schritt 1 bis 3 des <b>Wasserkreislaufs</b>!", "물의 순환 1~3단계(증발~구름)를 설명하세요.", "1. Die <b>Sonne erwärmt</b> Gewässer. 2. Wasser <b>verdunstet</b> und steigt als Wasserdampf auf. 3. In kühleren Luftschichten <b>kondensiert</b> er zu kleinen Tröpfchen → <b>Wolken</b>.", "1. 태양이 물을 데움 → 2. 수증기로 증발해 상승 → 3. 차가운 상공에서 응결해 물방울 → 구름 형성"], ["물 순환", "#13", "Beschreibe Schritt 4 bis 6 des <b>Wasserkreislaufs</b>!", "물의 순환 4~6단계(강수~지하수~샘)를 설명하세요.", "4. Tropfen werden zu schwer → <b>Niederschlag</b> (Regen/Schnee/Hagel). 5. Ein Teil fließt in Gewässer, ein Teil <b>versickert</b> bis zur wasserundurchlässigen Erdschicht → <b>Grundwasser</b>. 6. Über eine <b>Quelle</b> zurück an die Oberfläche.", "4. 물방울이 무거워져 강수 → 5. 일부는 하천으로, 일부는 스며들어 불투수층 위에서 지하수 형성 → 6. 샘으로 솟아 순환 반복"], ["물 순환", "#14", "Warum nennt man den Weg des Wassers einen <b>Kreislauf</b>?", "왜 물의 이동을 '순환(Kreislauf)'이라고 부르나요?", "Weil das Wasser immer wieder <b>in ewig gleichem Kreise</b> verdunstet, zu Wolken wird, als Regen fällt, versickert und wieder aufsteigt – es geht kein Wasser verloren.", "물이 사라지지 않고 증발→구름→비→스며듦→다시 증발의 끝없는 원을 돌기 때문입니다."], ["강수·숲", "#15", "Wie entsteht <b>Regen</b>?", "비(Regen)는 어떻게 만들어지나요?", "Wasser <b>verdunstet</b> → steigt in hohe, kalte Luftschichten → <b>kondensiert</b> zu kleinen Wassertröpfchen → verbinden sich, werden zu schwer → fallen als <b>Regen</b>.", "물 증발 → 차가운 상공에서 응결해 작은 물방울 → 뭉쳐서 무거워지면 비로 내림"], ["강수·숲", "#16", "Wie entsteht <b>Hagel</b>?", "우박(Hagel)은 어떻게 만들어지나요?", "Fallende Regentropfen geraten in eine <b>sehr kalte Luftschicht</b> (z. B. <b>-9 °C</b>) und gefrieren dort zu großen <b>Eiskörnern</b>.", "내리던 빗방울이 매우 차가운 공기층(예: -9℃)을 지나며 큰 얼음 알갱이로 얼어 떨어집니다."], ["강수·숲", "#17", "Wie entsteht <b>Schnee</b>?", "눈(Schnee)은 어떻게 만들어지나요?", "Wenn es in hohen Luftschichten <b>sehr kalt</b> ist, <b>gefriert/kondensiert</b> der Wasserdampf zu feinen <b>Eiskristallen</b>. Viele zusammen bilden eine <b>Schneeflocke</b>.", "상공이 매우 차가우면 수증기가 미세한 얼음 결정(Eiskristalle)이 되고, 여럿이 뭉쳐 눈송이가 됩니다."], ["강수·숲", "#18", "Wie entsteht <b>Nebel</b>?", "안개(Nebel)는 어떻게 만들어지나요?", "Nachts ist es kühler als am Tag. Wasserdampf verdichtet an kleinen <b>Staubteilchen in der Luft</b> zu vielen kleinen <b>Wassertröpfchen</b> dicht am Boden.", "밤에 기온이 내려가면 수증기가 공기 중 작은 먼지 입자(Staubteilchen)에 맺혀 땅 근처에 빽빽한 물방울을 만듭니다."], ["강수·숲", "#19", "Was ist der Unterschied zwischen <b>Tau</b> und <b>Reif</b>?", "이슬(Tau)과 서리(Reif)의 결정적 차이는?", "<b>Tau</b>: Wasserdampf kondensiert nachts als <b>Wassertropfen</b> an kalten Grashalmen/Blättern. <b>Reif</b>: Wenn der Boden nachts <b>friert (unter 0 °C)</b>, entstehen direkt kleine <b>Eiskristalle</b>.", "이슬: 밤에 차가운 풀·잎에 물방울로 맺힘 | 서리: 밤에 땅이 얼어(0℃ 이하) 물방울 대신 작은 얼음 결정으로 맺힘!"], ["강수·숲", "#20", "Warum ist der <b>Waldboden</b> ein so wichtiger <b>Süßwasserspeicher</b>?", "왜 숲의 땅(Waldboden)이 중요한 담수 저장고인가요?", "Die nährstoffreiche <b>Humusschicht</b> saugt Regenwasser wie ein Schwamm auf und speichert es in <b>Hohlräumen</b> unter der Erde – so überleben Bäume Trockenheit.", "영양 풍부한 부식토층(Humusschicht)이 빗물을 스펀지처럼 흡수해 땅속 빈 공간에 저장하므로 가뭄에도 나무가 삽니다."], ["샘·강", "#21", "Nenne die <b>Bodenschichten</b> beim Entstehen einer Quelle von oben nach unten!", "샘이 생기는 지층 순서를 위에서 아래로 말하세요.", "Oben: <b>Humus (Erde) → Sand → Kies (grob/fein)</b> (wasserdurchlässig) → darunter <b>Grundwasser</b> auf der <b>Lehmschicht</b> (wasserundurchlässig!).", "위: 부식토(흙)→모래→자갈(투수층) → 그 아래 불투수층인 점토층(Lehm) 위에 지하수가 모임!"], ["샘·강", "#22", "Erkläre in 3 Sätzen: <b>So entsteht eine Quelle</b>!", "샘(Quelle)이 생기는 과정을 설명하세요. (오답주의 단어 포함!)", "Regenwasser <b>versickert</b> durch die <b>wasserdurchlässigen</b> Schichten (Humus, Sand, Kies). Dann trifft es auf die <b>wasserundurchlässige</b> Lehmschicht, sammelt sich oberhalb und tritt an einem <b>Berghang</b> als Quelle hervor.", "빗물이 투수층(부식토·모래·자갈)을 스며들어(versickert) 불투수층(wasserundurchlässig)인 점토층 위에서 모여 산비탈(Berghang)에서 샘으로 솟아납니다."], ["샘·강", "#23", "Bringe den <b>Weg des Wassers</b> in die richtige Reihenfolge (6 Stationen)!", "샘에서 바다까지 물의 길 6단계를 순서대로 쓰세요.", "<b>Quelle</b> → <b>Rinnsal</b> (nn!) → <b>Bach</b> → <b>Fluss</b> → <b>Strom</b> → <b>Meer</b> (mündet).", "샘(Quelle) → 실개천(Rinnsal) → 시내(Bach) → 강(Fluss) → 큰 강(Strom) → 바다(Meer)"], ["샘·강", "#24", "Was ist der Unterschied zwischen einem <b>Bach</b>, einem <b>Fluss</b> und einem <b>Strom</b>?", "Rinnsal, Bach, Fluss, Strom은 어떻게 커지나요?", "Aus der Quelle entsteht ein kleines <b>Rinnsal</b> → mehr Wasser: <b>Bach</b> → mehrere Bäche: <b>Fluss</b> → viele Flüsse: breiter und tiefer <b>Strom</b> → mündet ins <b>Meer</b>.", "샘→실개천→시내→여러 시내가 모여 강→여러 강이 모여 넓고 깊은 큰 강(Strom)→바다로 흘러듦."], ["식수경로", "#25", "Woher kommt der <b>größte Teil des Trinkwassers in Bayern</b> und wie wird es gefördert?", "바이에른 식수의 대부분은 어디서 오며 어떻게 끌어올리나요?", "Aus dem <b>Grundwasser</b>! Es wird mit <b>Tiefbrunnen</b> nach oben gepumpt, überprüft und muss meist nicht extra gereinigt werden.", "지하수(Grundwasser)에서 옵니다! 깊은 우물(Tiefbrunnen)로 끌어올려 검사하며 대개 별도 정화가 필요 없습니다."], ["식수경로", "#26", "Wann braucht Wasser ein <b>Wasserwerk</b>, und was passiert mit <b>Quellwasser</b>?", "언제 정수장(Wasserwerk)이 필요하고, 샘물(Quellwasser)은 어떻게 공급되나요?", "Wasser aus <b>Talsperren, Seen oder Flüssen</b> muss im <b>Wasserwerk</b> gereinigt & kontrolliert werden. <b>Quellwasser</b> (z. B. in Bergen) kann nach Überprüfung oft direkt ins Rohrnetz.", "댐·호수·강물은 정수장(Wasserwerk)에서 정화·검사 필요! 산악 샘물은 검사 후 관로로 바로 공급 가능."], ["식수경로", "#27", "Welche Aufgabe hatte früher ein <b>Wasserturm / Hochbehälter</b> und was übernimmt sie heute?", "예전 급수탑·고가 저수조의 역할과 오늘날 이를 대신하는 장치는?", "Früher sorgten <b>Hochbehälter / Wassertürme</b> für gleichmäßigen <b>Wasserdruck</b> im Rohrnetz. Heute übernehmen meist <b>Pumpen</b> (auch für hohe Häuser).", "과거엔 고지대 저수조·급수탑이 관로의 일정한 수압을 유지했고, 오늘날은 주로 펌프(Pumpen)가 담당합니다."], ["가상물·절약", "#28", "Was ist <b>virtuelles Wasser</b> und wie viel verbraucht jeder Deutsche pro Tag?", "가상 물(Virtuelles Wasser)이란 무엇이며 독일인 1인당 하루 소비량은?", "Unsichtbares Wasser, das zur <b>Herstellung von Produkten</b> genutzt wird. Jeder Deutsche verbraucht etwa <b>4.000 Liter</b> virtuelles Wasser am Tag!", "제품 생산에 들어가는 보이지 않는 물! 독일인은 하루 약 4,000리터를 소비합니다."], ["가상물·절약", "#29", "Wie viel <b>virtuelles Wasser</b> steckt ungefähr in: Bananen (1 kg), Hamburger, T-Shirt und Auto?", "바나나·햄버거·티셔츠·자동차의 가상 물 소비량은?", "<b>1 kg Bananen</b> ≈ 860 L | <b>1 Hamburger</b> ≈ 2.400 L | <b>1 T-Shirt</b> ≈ 2.750 L | <b>1 Auto</b> ≈ 400.000 L (공책 오기 4.000.000 주의!).", "바나나 860L · 햄버거 2,400L · 티셔츠 2,750L · 자동차 약 400,000L"], ["가상물·절약", "#30", "Nenne <b>6 Tipps zum Wassersparen</b> im Alltag (und 2 Tipps für virtuelles Wasser)!", "일상 물 절약 6가지와 가상 물 절약 2가지를 말하세요.", "Alltag: Spülmaschine erst voll · Toiletten-Spartaste · Wasserkocher nur nötige Menge · Regenwasser/Regentonne · Hahn beim Zähneputzen zu · Duschen statt Vollbad. Virtuell: <b>regionale Produkte</b> kaufen, <b>weniger neue Kleidung</b>.", "식기세척기 꽉 채우기·변기 절수버튼·포트 필요한 만큼만·빗물통 물주기·양치/비누칠 때 수도 잠그기·목욕 대신 샤워 / 지역 제품·옷 덜 사기"], ["응용Transfer", "#31", "Transfer: Warum platzt eine volle <b>Glasflasche mit Wasser</b> im Gefrierfach?", "[바이에른 응용] 냉동실에 물을 가득 채운 유리병을 넣으면 왜 깨질까요?", "Weil Wasser beim Gefrieren (ab <b>0 °C</b>) sein <b>Volumen vergrößert (sich ausdehnt)</b>. Das Eis braucht mehr Platz und sprengt das Glas!", "물은 0℃에서 얼 때 부피가 팽창하기 때문에 좁은 유리병을 밀어내 깨뜨립니다."], ["응용Transfer", "#32", "Transfer: Warum <b>beschlagen Fensterscheiben</b> im Winter von innen oder eine kalte Brille?", "[바이에른 응용] 겨울에 창문 안쪽이나 안경에 왜 김이 서리나요?", "Warme, feuchte Luft (mit <b>Wasserdampf</b>) trifft auf die <b>kalte Scheibe</b>, kühlt ab und <b>kondensiert</b> dort zu winzigen <b>Wassertröpfchen</b>.", "수증기를 품은 따뜻한 실내 공기/입김이 차가운 유리에 닿아 식으면서 작은 물방울로 응결(kondensieren)하기 때문입니다."]];
+const VIDEOS = [{"title": "Checker Tobi: Der Trinkwasser-Check (전체 다큐)", "channel": "CHECKER WELT (ARD)", "duration": "24:05", "topic": "식수 경로 · 정수장 · 물 부족", "url": "https://youtu.be/QCPVfDgFEQA", "ko": "우리 집 수도꼭지까지 물이 오는 전 과정을 토비가 직접 찾아가 보여줍니다. 아이들이 가장 재미있게 보는 필수 영상!"}, {"title": "Woher unser Trinkwasser kommt (logo! erklärt)", "channel": "ZDFtivi / logo!", "duration": "1:39", "topic": "식수 · 지하수 · 정수장", "url": "https://youtu.be/2ZENcaysPqI", "ko": "1분 39초 핵심 요약! 지하수, 강/호수 물이 어떻게 식수가 되는지 시험 직전 복습용으로 최고입니다."}, {"title": "Wie der Wasserkreislauf funktioniert (logo! erklärt)", "channel": "ZDFtivi / logo!", "duration": "1:29", "topic": "물의 순환 (Wasserkreislauf)", "url": "https://youtu.be/aGoIU7o-HDs", "ko": "증발→구름→비→지하수 순환 전체를 애니메이션으로 90초 만에 정리해 줍니다."}, {"title": "Der Wasserkreislauf – Erklärvideo Grundschule", "channel": "NW Homeschooling BW", "duration": "1:23", "topic": "물의 순환 초등 HSU 용어", "url": "https://youtu.be/JhhlBfE37Zk", "ko": "초등 Sachunterricht 교과서 단어 그대로(verdunsten, kondensieren 등) 설명해 줍니다."}, {"title": "Die Aggregatzustände von Wasser – Grundschule", "channel": "Grundidee", "duration": "4:04", "topic": "상태변화 (fest/flüssig/gasförmig)", "url": "https://youtu.be/UyteoE2VnqI", "ko": "얼음·물·수증기와 schmelzen, gefrieren, verdampfen, kondensieren 개념을 초4 눈높이로 보여줍니다."}, {"title": "Wie entsteht eine Quelle? (Die Maus)", "channel": "Die Maus (WDR)", "duration": "6:52", "topic": "지층 · 점토층(Lehm) · 샘(Quelle)", "url": "https://youtu.be/nfLxdBwQpDM", "ko": "리현이 공책에 틀린 'Lehm(불투수층) 위에 물이 고여 산비탈로 나오는 원리'를 마우스가 완벽하게 시각화해 줍니다."}, {"title": "Niederschlagsarten einfach erklärt (Grundschule)", "channel": "Frau Pipps", "duration": "4:08", "topic": "강수 형태 (Regen, Schnee, Hagel, Tau, Reif)", "url": "https://youtu.be/9jnD2VB7lkk", "ko": "비·눈·우박뿐 아니라 시험에 헷갈리는 이슬(Tau)·서리(Reif) 구분까지 정확히 짚어 줍니다."}, {"title": "Virtuelles Wasser – Was ist das?", "channel": "ZDF logo!", "duration": "2:16", "topic": "가상 물 (Virtuelles Wasser)", "url": "https://youtu.be/EnXOOrSVEPk", "ko": "물건 하나 만드는 데 숨어 있는 보이지 않는 물 개념을 2분 만에 이해할 수 있습니다."}];
+const DRILL_BANK = {"blauer_planet": {"name": "푸른 행성 & 지구 물 비율 (70% / 3%)", "vars": [{"q": "Warum heißt die Erde auch „blauer Planet“?", "ko": "왜 지구를 푸른 행성이라 부르나요?", "opts": ["Weil ca. 70 % der Erdoberfläche mit Wasser bedeckt sind.", "Weil die Atmosphäre aus blauem Eis besteht.", "Weil 70 % des Wassers Süßwasser sind.", "Weil alle Flüsse blau gefärbt sind."], "ans": 0, "exp": "지구 표면의 약 70%가 물로 덮여 있어 우주에서 파랗게 보입니다."}, {"q": "Wie viel Prozent des gesamten Wassers auf der Erde sind Süßwasser?", "ko": "지구 전체 물 중 담수 비율은?", "opts": ["Etwa 70 %", "Etwa 50 %", "Etwa 3 %", "Etwa 30 %"], "ans": 2, "exp": "지구 물의 대부분은 바닷물(Salzwasser)이고, 담수(Süßwasser)는 약 3%뿐입니다."}, {"q": "Welcher Satz stimmt über das Wasser an Nordpol und Südpol?", "ko": "북극·남극의 얼음에 대한 옳은 설명은?", "opts": ["Das Eis dort ist Salzwasser.", "Das Eis dort ist Süßwasser.", "Dort gibt es gar kein Wasser.", "Dort liegt das Grundwasser."], "ans": 1, "exp": "함정 주의! 바닷물이 얼어도 극지방·빙하의 얼음은 담수(Süßwasser)입니다."}, {"q": "Wie lange überlebt ein Mensch höchstens ohne Trinkwasser?", "ko": "물 없이 인간 생존 기간은?", "opts": ["Etwa einen Monat", "Etwa 3 bis 4 Tage", "Etwa ein halbes Jahr", "Etwa 2 Stunden"], "ans": 1, "exp": "한 달은 거짓(falsch)! 물 없이는 약 3~4일밖에 버티지 못합니다."}]}, "eimer_modell": {"name": "10리터 양동이 비유 (10-Liter-Eimer)", "vars": [{"q": "Im 10-Liter-Eimer-Modell: Wofür stehen die 3 Teelöffel Wasser?", "ko": "10L 양동이에서 티스푼 3개는?", "opts": ["Das Salzwasser der Meere", "Das Grundwasser", "Die Gletscher und Pole", "Alle Flüsse und Seen"], "ans": 1, "exp": "3 Teelöffel = 지하수(Grundwasser), 1 Teelöffel = 강·호수·시내!"}, {"q": "Wofür steht nur 1 Teelöffel im 10-Liter-Eimer-Modell?", "ko": "티스푼 1개만 차지하는 물은?", "opts": ["Das Wasser in Bächen, Seen und Flüssen", "Das Eis der Gletscher", "Das Salzwasser", "Das Grundwasser"], "ans": 0, "exp": "우리가 흔히 보는 시내·호수·강물은 10L 중 고작 티스푼 1개 분량입니다!"}, {"q": "Wofür steht die kleine Schüssel mit Eiswürfeln im 10-Liter-Eimer-Modell?", "ko": "작은 얼음그릇은 무엇을 뜻하나요?", "opts": ["Das Trinkwasser aus dem Wasserhahn", "Das Eis der Gletscher und Pole", "Den Hagel im Sommer", "Das virtuelle Wasser"], "ans": 1, "exp": "작은 얼음그릇 = 빙하와 남극·북극의 얼음(Süßwasser)."}]}, "agg_states": {"name": "물의 3가지 상태 (fest / flüssig / gasförmig)", "vars": [{"q": "Welchen Aggregatzustand hat der unsichtbare Wasserdampf über kochendem Wasser?", "ko": "끓는 물 위 수증기의 상태는?", "opts": ["fest", "flüssig", "gasförmig", "kristallin"], "ans": 2, "exp": "Wasserdampf(수증기) = 기체(gasförmig)."}, {"q": "In welchem Aggregatzustand befindet sich Hagel?", "ko": "우박(Hagel)의 상태는?", "opts": ["gasförmig", "flüssig", "fest", "dampfförmig"], "ans": 2, "exp": "우박은 얼음 알갱이이므로 고체(fest)입니다."}, {"q": "Nebel und Wolken bestehen aus winzigen Wassertröpfchen. Welcher Zustand ist das?", "ko": "안개·구름 속 작은 물방울의 상태는?", "opts": ["flüssig", "fest", "gasförmig", "gefroren"], "ans": 0, "exp": "눈에 보이는 안개·구름·김은 수증기가 식어 변한 아주 작은 '액체(flüssig)' 물방울입니다!"}]}, "phase_transitions": {"name": "상태 변화 (schmelzen / gefrieren / verdampfen / kondensieren)", "vars": [{"q": "Ein Eiswürfel liegt in der Sonne und wird zu Wasser. Wie heißt dieser Vorgang?", "ko": "얼음이 햇볕에 물이 되는 현상은?", "opts": ["kondensieren", "schmelzen", "gefrieren", "verdampfen"], "ans": 1, "exp": "고체(Eis) → 액체(Wasser) = schmelzen(녹기)."}, {"q": "Wasserdampf kühlt an einer kalten Fensterscheibe ab und wird zu Tropfen. Das heißt:", "ko": "수증기가 찬 유리창에서 물방울이 되는 현상은?", "opts": ["verdunsten", "erstarren", "kondensieren", "schmelzen"], "ans": 2, "exp": "기체(Wasserdampf) → 액체(Wasser) = kondensieren(응결)."}, {"q": "Flüssiges Wasser wird durch Kälte zu Eis. Wie nennt man das?", "ko": "물이 추위로 얼음이 되는 현상은?", "opts": ["gefrieren / erstarren", "verdunsten", "kondensieren", "schmelzen"], "ans": 0, "exp": "액체 → 고체 = gefrieren(또는 erstarren)."}, {"q": "Bei welchem Übergang muss Kälte (Abkühlung) dazukommen?", "ko": "냉각(Kälte)이 필요한 변화 쌍은?", "opts": ["schmelzen und verdampfen", "kondensieren und gefrieren", "schmelzen und kondensieren", "verdunsten und schmelzen"], "ans": 1, "exp": "열(Wärme)=schmelzen, verdampfen | 추위(Kälte)=kondensieren, gefrieren."}]}, "verdunsten_vs_verdampfen": {"name": "Verdunsten vs Verdampfen 구분", "vars": [{"q": "Nach dem Regen trocknet eine Pfütze auf dem Schulhof. Das ist:", "ko": "비 온 뒤 운동장 물웅덩이가 마르는 것은?", "opts": ["Verdampfen (bei 100 °C)", "Verdunsten (unter 100 °C)", "Kondensieren", "Gefrieren"], "ans": 1, "exp": "100℃ 끓지 않고 천천히 마르면 Verdunsten!"}, {"q": "Im Kochtopf steigen bei 100 °C viele Blasen auf. Was passiert hier?", "ko": "냄비 물이 100℃에서 기포가 올라오며 기체가 되는 것은?", "opts": ["Verdampfen", "Verdunsten", "Kondensieren", "Erstarren"], "ans": 0, "exp": "100℃ 끓는점(Siedepunkt)에서 기포(Blasen)와 함께 기화하는 건 Verdampfen!"}, {"q": "Nasse Haare trocknen an der warmen Sommerluft. Welcher Begriff passt?", "ko": "젖은 머리가 여름 공기에 마르는 것은?", "opts": ["Verdampfen", "Verdunsten", "Schmelzen", "Gefrieren"], "ans": 1, "exp": "100℃ 미만의 일상 온도에서 마르는 건 Verdunsten입니다."}]}, "teilchen_temp": {"name": "입자 모형 & 어는점·끓는점·부피 팽창", "vars": [{"q": "In welchem Zustand sind die Wasserteilchen eng und ganz ordentlich geordnet?", "ko": "물 입자가 가장 촘촘하고 질서 있게 붙어 있는 상태는?", "opts": ["flüssig", "gasförmig", "fest", "dampfförmig"], "ans": 2, "exp": "고체(fest)는 입자들이 촘촘히 줄 서서 거의 움직이지 못합니다."}, {"q": "Wo beginnt Wasser zuerst zu gefrieren und wie verändert sich sein Volumen?", "ko": "물은 어디서부터 얼며 부피는 어떻게 되나요?", "opts": ["In der Mitte; es zieht sich zusammen.", "An den Rändern; es dehnt sich aus (mehr Volumen).", "Unten; das Volumen bleibt gleich.", "Überall gleichzeitig; es wird kleiner."], "ans": 1, "exp": "물은 가장자리(an den Rändern)부터 얼며, 얼면 부피가 커집니다(dehnt sich aus)!"}, {"q": "Wo liegt der Siedepunkt und wo liegt der Schmelzpunkt von Wasser?", "ko": "물의 끓는점과 녹는점은 각각 몇 도인가요?", "opts": ["Siedepunkt 0 °C, Schmelzpunkt 100 °C", "Siedepunkt 100 °C, Schmelzpunkt 0 °C", "Beide bei 50 °C", "Siedepunkt 90 °C, Gefrierpunkt -9 °C"], "ans": 1, "exp": "녹는점=어는점=0 °C, 끓는점(Siedepunkt)=100 °C!"}, {"q": "Warum platzt eine volle Wasserflasche im Gefrierfach?", "ko": "냉동실에 꽉 찬 물병이 깨지는 이유는?", "opts": ["Weil Wasser beim Gefrieren mehr Volumen einnimmt.", "Weil Glas bei 0 °C schmilzt.", "Weil das Wasser verdunstet.", "Weil die Teilchen enger zusammenrücken."], "ans": 0, "exp": "물은 얼면서 팽창(mehr Volumen)하기 때문에 병이 터집니다."}]}, "verdunstung_faktoren": {"name": "증발 3가지 조건 (온도·햇빛·바람)", "vars": [{"q": "Wann trocknet nasse Wäsche draußen am schnellsten?", "ko": "야외에서 젖은 빨래가 가장 빨리 마르는 날은?", "opts": ["Kalt, bewölkt und windstill", "Warm, viel Sonneneinstrahlung und starker Wind", "Im Nebel bei 2 °C", "Nachts ohne Wind"], "ans": 1, "exp": "증발 3요인: Lufttemperatur(따뜻함) + Sonneneinstrahlung(햇빛) + Windstärke(바람)!"}, {"q": "Welcher Faktor gehört NICHT zu den 3 Hauptfaktoren für schnelle Verdunstung im Freien?", "ko": "증발 속도 3요인에 해당하지 않는 것은?", "opts": ["Lufttemperatur", "Sonneneinstrahlung", "Windstärke", "Mondlicht"], "ans": 3, "exp": "달빛(Mondlicht)은 관계없고 기온·햇빛·바람 세기 3가지입니다."}, {"q": "Vervollständige: „Je _________ die Luft, desto schneller verdunstet das Wasser.“", "ko": "빈칸에 들어갈 말은?", "opts": ["kälter", "wärmer", "dunkler", "schwerer"], "ans": 1, "exp": "Je wärmer die Luft, desto schneller verdunstet das Wasser!"}]}, "wasserkreislauf": {"name": "물의 순환 (Wasserkreislauf)", "vars": [{"q": "Was passiert als Allererstes im Wasserkreislauf?", "ko": "물의 순환 맨 첫 번째 단계는?", "opts": ["Das Wasser versickert in die Lehmschicht.", "Die Sonne erwärmt die obersten Schichten von Gewässern.", "Es hagelt auf den Wald.", "Die Wolken werden grau und schwer."], "ans": 1, "exp": "1단계는 항상 '태양이 강·호수·바다의 표면을 데우는 것(Die Sonne erwärmt...)'!"}, {"q": "Wie entstehen aus aufsteigendem Wasserdampf wieder Wolken?", "ko": "올라간 수증기가 어떻게 구름이 되나요?", "opts": ["Er gefriert zu Kies.", "Er kondensiert in kühleren Luftschichten zu winzigen Tröpfchen.", "Er wird von Fischen getrunken.", "Er verdunstet noch einmal."], "ans": 1, "exp": "차가운 상공(kühlere Luftschichten)에서 응결(kondensieren)해 작은 물방울이 모여 구름이 됩니다."}, {"q": "Wann fällt Regen aus den Wolken?", "ko": "구름에서 언제 비가 내리나요?", "opts": ["Wenn die Wassertropfen zu schwer für die Wolke werden.", "Wenn die Sonne verschwindet.", "Wenn das Grundwasser leer ist.", "Wenn der Wind aufhört."], "ans": 0, "exp": "물방울이 뭉쳐 구름이 버티기 어려울 만큼 무거워지면(zu schwer) 강수(Niederschlag)로 내립니다."}, {"q": "Wie gelangt das versickerte Grundwasser im Kreislauf wieder an die Erdoberfläche?", "ko": "스며든 지하수는 무엇을 통해 다시 땅 위로 나오나요?", "opts": ["Durch einen Wasserturm", "Über eine Quelle", "Durch Staubteilchen", "Durch einen Kochtopf"], "ans": 1, "exp": "Über eine Quelle gelangt das Grundwasser wieder an die Oberfläche!"}]}, "regen_schnee_hagel": {"name": "Regen / Schnee / Hagel 구분", "vars": [{"q": "Regentropfen fallen durch eine sehr kalte Luftschicht (z. B. -9 °C) und werden zu großen Eiskörnern. Das ist:", "ko": "빗방울이 -9℃ 찬 공기층을 지나 큰 얼음 알갱이가 되는 것은?", "opts": ["Schnee", "Tau", "Hagel", "Reif"], "ans": 2, "exp": "떨어지던 빗방울이 급냉 공기층(-9℃)을 만나 얼음 알갱이가 되면 Hagel(우박)!"}, {"q": "In hohen, sehr kalten Luftschichten bildet der Wasserdampf feine Eiskristalle, die sich zu Flocken verbinden. Das ist:", "ko": "높은 상공에서 수증기가 고운 얼음 결정이 되어 눈송이를 이루는 것은?", "opts": ["Hagel", "Schnee", "Nebel", "Regen"], "ans": 1, "exp": "높은 하늘의 Eiskristalle(얼음 결정) 여러 개가 모이면 Schneeflocke(눈)!"}, {"q": "Was ist der Unterschied zwischen Hagel und Schnee?", "ko": "우박(Hagel)과 눈(Schnee)의 차이는?", "opts": ["Hagel entsteht aus gefrierenden Regentropfen (Eiskörner), Schnee aus feinen Eiskristallen.", "Schnee ist heiß, Hagel ist flüssig.", "Hagel fällt nur im Winter, Schnee nur im Sommer.", "Es gibt keinen Unterschied."], "ans": 0, "exp": "우박=빗방울이 찬 공기층에서 언 Eiskörner | 눈=수증기가 바로 만든 Eiskristalle!"}]}, "nebel_tau_reif": {"name": "Nebel / Tau / Reif 함정 완벽 구분", "vars": [{"q": "Woran verdichtet sich der Wasserdampf bei Nebel?", "ko": "안개(Nebel)가 생길 때 수증기는 무엇에 달라붙어 응결하나요?", "opts": ["An heißen Dächern", "An kleinen Staubteilchen in der Luft", "An tiefen Lehmschichten", "An Eiskörnern bei -9 °C"], "ans": 1, "exp": "안개(Nebel) = 밤에 식은 수증기가 공기 중 작은 먼지 입자(Staubteilchen)에 맺힌 것!"}, {"q": "Am Morgen glitzern flüssige Wassertropfen auf den Grashalmen, obwohl es nicht geregnet hat. Das ist:", "ko": "밤사이 비도 안 왔는데 풀잎에 물방울이 맺힌 것은?", "opts": ["Reif", "Tau", "Hagel", "Nebel"], "ans": 1, "exp": "0℃ 위에서 풀·나뭇잎에 물방울(flüssig)로 맺히면 Tau(이슬)!"}, {"q": "An kalten Herbstmorgen ist der Boden gefroren. Auf den Blättern sitzen kleine weiße Eiskristalle statt Tropfen. Das ist:", "ko": "땅이 언 추운 아침, 풀잎에 물방울 대신 작은 얼음 결정이 맺힌 것은?", "opts": ["Tau", "Nebel", "Reif", "Regen"], "ans": 2, "exp": "밤에 땅이 얼어(unter 0 °C) 물방울이 아닌 Eiskristalle이 맺히면 Reif(서리)!"}, {"q": "Welcher Satz stimmt über Reif?", "ko": "서리(Reif)에 대한 옳은 문장은?", "opts": ["Reif bildet sich nur über 15 °C.", "Bei Reif verwandelt sich Wasserdampf nicht zu Wassertropfen, sondern zu kleinen Eiskristallen.", "Reif fällt wie Regen aus den Wolken.", "Reif entsteht nur im Sommer mittags."], "ans": 1, "exp": "Tau=Wassertropfen | Reif=kleine Eiskristalle (nicht Wassertropfen)!"}]}, "waldboden": {"name": "숲의 땅 (Waldboden) 역할", "vars": [{"q": "Warum ist der Waldboden ein so wichtiger Süßwasserspeicher?", "ko": "왜 숲의 땅이 중요한 담수 저장고인가요?", "opts": ["Weil er aus Salzwasser besteht.", "Die nährstoffreiche Humusschicht saugt Wasser auf und speichert es in Hohlräumen.", "Weil im Wald nie Regen fällt.", "Weil Lehm dort ganz oben liegt."], "ans": 1, "exp": "영양 풍부한 부식토층(Humusschicht)이 물을 쭉 빨아들여 빈 공간(Hohlräume)에 저장하므로 가뭄 때도 나무를 지킵니다."}, {"q": "Wie hilft der Waldboden den Bäumen bei längerer Trockenheit?", "ko": "긴 가뭄 때 숲의 땅이 나무를 돕는 방식은?", "opts": ["Er kocht das Wasser.", "Die Bäume nutzen das in Hohlräumen unter der Erde gespeicherte Wasser.", "Er verwandelt Wasser in Hagel.", "Er pumpt Salzwasser aus dem Meer."], "ans": 1, "exp": "땅속 빈 공간에 저장해 둔 물로 나무들이 가뭄을 버팁니다."}]}, "quelle_lehm": {"name": "샘 형성 & 지층 (Lehm = 불투수층 / versickert!)", "vars": [{"q": "Welche Bodenschicht in der Quelle-Zeichnung ist WASSERUNDURCHLÄSSIG?", "ko": "[공책 오답 집중!] 다음 중 물이 통과할 수 없는 불투수층은?", "opts": ["Humus (Erde)", "Sand", "Kies (grob und fein)", "Lehm"], "ans": 3, "exp": "절대 헷갈리지 마세요! Humus·Sand·Kies는 투수층(wasserdurchlässig), Lehm(점토)은 불투수층(wasserundurchlässig)!"}, {"q": "Welche Reihenfolge der Schichten von OBEN nach UNTEN ist richtig?", "ko": "샘 지층의 위→아래 올바른 순서는?", "opts": ["Lehm → Kies → Sand → Humus", "Humus → Sand → Kies → Grundwasser → Lehm", "Sand → Lehm → Humus → Kies", "Kies → Humus → Lehm → Sand"], "ans": 1, "exp": "위에서부터 Humus(흙) → Sand → Kies(자갈) → 물 고임 → 바닥은 Lehm(점토)!"}, {"q": "Wähle das richtige Verb: „Das Regenwasser __________ durch Sand und Kies.“", "ko": "스며들다의 올바른 독일어 철자는?", "opts": ["verstickert", "versickert", "versichert", "versteckt"], "ans": 1, "exp": "공책 오타 주의! t가 아니라 versickern → versickert!"}, {"q": "Wo tritt das gesammelte Grundwasser als Quelle wieder hervor?", "ko": "점토층 위에 모인 지하수는 어디에서 샘으로 솟아나나요?", "opts": ["An einem Berghang", "Auf einem Wasserturm", "In den Wolken", "Mitten im Ozean"], "ans": 0, "exp": "Sie entspringt aus einem Berghang(산비탈)!"}]}, "weg_des_wassers": {"name": "물의 길 6단계 (Quelle → Meer / Rinnsal 철자!)", "vars": [{"q": "Wie schreibt man das kleine Wasser direkt nach der Quelle richtig?", "ko": "샘 다음의 작은 실개천의 정확한 철자는?", "opts": ["Rinsal", "Rinnsal", "Rinsaal", "Rinnzahl"], "ans": 1, "exp": "공책 오타 주의! Rinnsal (n 두 개)!"}, {"q": "Was folgt direkt nach einem Bach, wenn mehrere Bäche zusammenfließen?", "ko": "여러 시내(Bach)가 모이면 무엇이 되나요?", "opts": ["Rinnsal", "Quelle", "Fluss", "Meer"], "ans": 2, "exp": "Quelle → Rinnsal → Bach → Fluss → Strom → Meer!"}, {"q": "Was ist größer und breiter: ein Fluss oder ein Strom?", "ko": "Fluss와 Strom 중 더 넓고 깊은 큰 강은?", "opts": ["Fluss", "Strom", "Beide gleich", "Bach"], "ans": 1, "exp": "여러 Fluss가 모여 넓고 깊은 Strom이 되고 바다(Meer)로 흘러갑니다(mündet)."}]}, "trinkwasser_bayern": {"name": "바이에른 식수 경로 (Grundwasser / Wasserwerk / Pumpen)", "vars": [{"q": "Woher kommt der größte Teil des Trinkwassers in Bayern?", "ko": "바이에른 식수의 가장 큰 비율은 어디서 오나요?", "opts": ["Aus dem Meer (Salzwasser)", "Aus dem Grundwasser (Tiefbrunnen)", "Aus Regenpfützen", "Aus Wolken"], "ans": 1, "exp": "바이에른 식수 대부분은 지하수(Grundwasser)를 Tiefbrunnen으로 끌어올립니다."}, {"q": "Welches Wasser muss im Wasserwerk aufwendig gereinigt werden?", "ko": "어디서 온 물은 반드시 정수장(Wasserwerk)에서 정화해야 하나요?", "opts": ["Wasser aus Talsperren, Seen oder Flüssen", "Nur Eiswürfel", "Tiefes Grundwasser meistens nicht", "Nur Quellwasser aus den Bergen"], "ans": 0, "exp": "지표수(Talsperren, Seen, Flüsse)는 반드시 Wasserwerk 정화가 필요합니다."}, {"q": "Was sorgte früher für gleichmäßigen Wasserdruck und was übernimmt das heute meist?", "ko": "과거와 오늘날 수압을 유지하는 장치는?", "opts": ["Früher Pumpen, heute Wassertürme", "Früher Hochbehälter/Wassertürme, heute meist Pumpen", "Früher Regenwürmer, heute Wolken", "Früher Talsperren, heute Tiefbrunnen"], "ans": 1, "exp": "과거=Wasserturm/Hochbehälter → 오늘날=Pumpen!"}]}, "virtuelles_wasser": {"name": "가상 물 (Virtuelles Wasser)", "vars": [{"q": "Wie viel virtuelles Wasser verbraucht jeder Deutsche ungefähr am Tag?", "ko": "독일인 1명당 하루 가상 물 소비량은?", "opts": ["Etwa 40 Liter", "Etwa 400 Liter", "Etwa 4.000 Liter", "Etwa 40.000 Liter"], "ans": 2, "exp": "독일인 1인당 하루 약 4.000 Liter의 가상 물을 사용합니다."}, {"q": "Für welche Länder ist unser hoher Verbrauch an virtuellem Wasser besonders problematisch?", "ko": "가상 물 소비가 특히 어떤 나라에 문제를 일으키나요?", "opts": ["Für sehr kalte Länder", "Für wasserarme Länder, in denen Produkte für uns hergestellt werden", "Nur für Länder am Meer", "Für Länder mit zu viel Regen"], "ans": 1, "exp": "우리 물건이 물 부족 국가(wasserarme Länder)에서 만들어지기 때문에 물 부족이 심해집니다."}, {"q": "Ordne die ungefähre Menge virtuelles Wasser richtig zu: 1 T-Shirt = ?", "ko": "면 티셔츠 1장 만드는 데 드는 가상 물은?", "opts": ["860 Liter", "2.400 Liter", "2.750 Liter", "400.000 Liter"], "ans": 2, "exp": "바나나 1kg=860L | 햄버거=2.400L | 티셔츠=2.750L | 자동차≈400.000L!"}, {"q": "Wie kannst DU selbst virtuelles Wasser sparen?", "ko": "가상 물을 줄이는 올바른 행동은?", "opts": ["Jede Woche neue T-Shirts kaufen", "Produkte aus unserer Region kaufen & nicht ständig neue Kleidung kaufen", "Obst aus sehr trockenen Ländern kaufen", "Immer mit dem Auto fahren"], "ans": 1, "exp": "우리 지역 제품(regionale Produkte) 사기 & 새 옷 자주 사지 않기!"}]}, "wasser_sparen": {"name": "일상 물 절약 (Wasser sparen)", "vars": [{"q": "Was spart am meisten Wasser im Bad?", "ko": "욕실에서 물을 가장 크게 절약하는 방법은?", "opts": ["Jeden Tag ein volles Bad nehmen", "Duschen statt ein Vollbad zu nehmen", "Beim Zähneputzen Wasser laufen lassen", "Die große Spültaste drücken"], "ans": 1, "exp": "Ich dusche statt ein Vollbad zu nehmen!"}, {"q": "Womit sollte man Blumen im Garten am besten gießen?", "ko": "정원 꽃에 물 줄 때 가장 좋은 물은?", "opts": ["Mit Trinkwasser aus dem Bad", "Mit Regenwasser aus der Regentonne", "Mit warmem Wasser aus dem Wasserkocher", "Mit Salzwasser"], "ans": 1, "exp": "빗물통(Regentonne)에 모아 둔 Regenwasser로 물 주기!"}, {"q": "Wann sollte man die Spülmaschine einschalten?", "ko": "식기세척기는 언제 켜야 물을 아끼나요?", "opts": ["Schon bei 2 Tellern", "Erst wenn sie voll ist", "Jeden Abend leer", "Mit extra viel Wasser"], "ans": 1, "exp": "Ich stelle die Spülmaschine erst an, wenn sie voll ist."}]}, "transfer_alltag": {"name": "바이에른 실전 Transfer (김 서림 · 얼음 팽창)", "vars": [{"q": "Im Winter steigt man mit einer kalten Brille in ein warmes Zimmer. Die Brille beschlägt. Warum?", "ko": "겨울에 차가운 안경을 쓰고 따뜻한 방에 들어가면 왜 김이 서리나요?", "opts": ["Das Glas schmilzt.", "Warmer Wasserdampf aus der Raumluft kondensiert an den kalten Gläsern zu Wassertropfen.", "Es regnet im Zimmer.", "Die Brille verdunstet."], "ans": 1, "exp": "공기 중 수증기(Wasserdampf)가 차가운 유리에 닿아 식으며 응결(kondensieren)합니다!"}, {"q": "Warum friert ein Teich zuerst oben und am Rand zu?", "ko": "연못은 왜 가장자리와 위부터 얼기 시작하나요?", "opts": ["Weil Wasser zuerst an den Rändern gefriert (0 °C) und Eis leichter als flüssiges Wasser ist.", "Weil es unten heißer als 100 °C ist.", "Weil Fische das Eis hochdrücken.", "Weil Salzwasser unten bleibt."], "ans": 0, "exp": "물은 가장자리부터 얼며(0 °C), 얼면 부피가 커져 물 위에 뜹니다."}]}};
+const MATCH_ROUNDS = [{"title": "Round 1 · 상태 변화(Aggregatzustände) 짝짓기", "pairs": [["fest → flüssig (Wärme)", "schmelzen"], ["flüssig → fest (Kälte)", "gefrieren / erstarren"], ["flüssig → gasförmig (100 °C)", "verdampfen"], ["gasförmig → flüssig (Kälte)", "kondensieren"], ["flüssig → gasförmig (unter 100 °C)", "verdunsten"]]}, {"title": "Round 2 · 10L 양동이 & 지구 물 짝짓기", "pairs": [["10-Liter-Eimer (거의 전부)", "Salzwasser der Erde"], ["kleine Schüssel Eiswürfel", "Eis der Gletscher & Pole"], ["3 Teelöffel", "Grundwasser"], ["1 Teelöffel", "Bäche, Seen und Flüsse"], ["Anteil Süßwasser weltweit", "nur etwa 3 %"]]}, {"title": "Round 3 · 6가지 강수 & 숲의 땅 짝짓기", "pairs": [["Regentropfen durch -9 °C Schicht", "Hagel (Eiskörner)"], ["Eiskristalle in kalten Wolken", "Schnee (Schneeflocke)"], ["Tröpfchen an Staubteilchen in Luft", "Nebel"], ["Wassertropfen nachts am Gras (>0 °C)", "Tau"], ["Eiskristalle nachts am Gras (<0 °C)", "Reif"]]}, {"title": "Round 4 · 가상 물 & 식수·지층 짝짓기", "pairs": [["1 kg Bananen", "ca. 860 Liter"], ["1 Hamburger", "ca. 2.400 Liter"], ["1 T-Shirt", "ca. 2.750 Liter"], ["Lehm (점토층)", "wasserundurchlässige Schicht"], ["Tiefbrunnen in Bayern", "fördert Grundwasser"]]}];
+const ORDER_ROUNDS = [{"title": "순서 1 · 물의 순환 (Wasserkreislauf) 6단계", "items": ["1. Die Sonne erwärmt die obersten Schichten von Gewässern.", "2. Wasser verdunstet und steigt als Wasserdampf nach oben.", "3. In kühleren Luftschichten kondensiert er zu Wolken.", "4. Die Tropfen werden zu schwer: Niederschlag fällt.", "5. Ein Teil versickert bis zur Lehmschicht → Grundwasser.", "6. Über eine Quelle gelangt es wieder an die Oberfläche."]}, {"title": "순서 2 · 샘에서 바다까지 물의 길 (Der Weg des Wassers)", "items": ["1. Quelle (샘)", "2. Rinnsal (실개천 — nn 주의!)", "3. Bach (시내)", "4. Fluss (강)", "5. Strom (큰 강)", "6. Meer (바다로 흘러듦)"]}, {"title": "순서 3 · 샘이 생기는 지층 (위 → 아래)", "items": ["1. Humus / Erde (부식토 · 투수층)", "2. Sand (모래 · 투수층)", "3. Kies grob & fein (굵은·고운 자갈 · 투수층)", "4. Grundwasser (지하수 고임)", "5. Lehm (점토 · 불투수층!)"]}];
+const EXAM_ITEMS = [{"id": "q1a", "type": "tf", "pts": 1, "concept": "blauer_planet", "de": "1a) Die Erdoberfläche ist zu etwa 70 % mit Wasser bedeckt.", "ko": "지구 표면의 약 70%가 물로 덮여 있다.", "ans": "richtig", "exp": "지구 표면의 약 70%가 물이라 '푸른 행성(blauer Planet)'이라고 부릅니다."}, {"id": "q1b", "type": "tf", "pts": 1, "concept": "blauer_planet", "de": "1b) Das Eis an Nordpol und Südpol ist Salzwasser.", "ko": "북극과 남극의 얼음은 소금물(Salzwasser)이다.", "ans": "falsch", "exp": "함정! 극지방과 빙하의 얼음은 담수(Süßwasser)입니다."}, {"id": "q1c", "type": "tf", "pts": 1, "concept": "eimer_modell", "de": "1c) Im 10-Liter-Eimer-Modell entspricht das Grundwasser etwa 3 Teelöffeln.", "ko": "10L 양동이 비유에서 지하수는 티스푼 3개 분량이다.", "ans": "richtig", "exp": "지하수=3 Teelöffel, 강·호수·시내=1 Teelöffel!"}, {"id": "q1d", "type": "tf", "pts": 1, "concept": "blauer_planet", "de": "1d) Ohne Trinkwasser kann der Mensch etwa einen Monat überleben.", "ko": "사람은 마실 물 없이 약 한 달 동안 살 수 있다.", "ans": "falsch", "exp": "물 없이는 약 3~4일만 살 수 있습니다."}, {"id": "q2a", "type": "mc", "pts": 1, "concept": "phase_transitions", "de": "2a) Was passiert beim Übergang von fest (Eis) → flüssig (Wasser)?", "ko": "얼음이 물로 변할 때의 이름은?", "opts": ["schmelzen (Wärme)", "gefrieren (Kälte)", "kondensieren (Kälte)", "verdampfen (Wärme)"], "ans": 0, "exp": "고체→액체는 열을 받아 schmelzen(녹기)!"}, {"id": "q2b", "type": "mc", "pts": 1, "concept": "phase_transitions", "de": "2b) Wasserdampf kühlt ab und wird wieder zu flüssigem Wasser. Wie heißt das?", "ko": "수증기가 식어 다시 액체 물이 되는 현상은?", "opts": ["verdunsten", "schmelzen", "kondensieren", "erstarren"], "ans": 2, "exp": "기체→액체(Kälte) = kondensieren(응결)!"}, {"id": "q2c", "type": "mc", "pts": 1, "concept": "verdunsten_vs_verdampfen", "de": "2c) Nasse Wäsche trocknet an einem warmen Tag. Welcher Begriff ist richtig?", "ko": "젖은 빨래가 따뜻한 날 마르는 현상은?", "opts": ["Verdampfen (100 °C mit Blasen)", "Verdunsten (unter 100 °C)", "Kondensieren", "Gefrieren"], "ans": 1, "exp": "100℃ 아래서 천천히 날아가는 것은 Verdunsten!"}, {"id": "q2d", "type": "mc", "pts": 2, "concept": "teilchen_temp", "de": "2d) Welche Aussage über Gefrierpunkt (0 °C) und Siedepunkt (100 °C) stimmt?", "ko": "어는점(0℃)과 끓는점(100℃)에 대한 옳은 설명은?", "opts": ["Beim Gefrieren zieht sich Wasser zusammen; es kocht bei 50 °C.", "Wasser gefriert zuerst an den Rändern bei 0 °C und dehnt sich aus (mehr Volumen); es kocht bei 100 °C.", "Bei 0 °C bilden sich Dampfblasen im Wasser.", "Im festen Zustand fliegen Wasserteilchen weit auseinander."], "ans": 1, "exp": "0℃에서 가장자리부터 얼며 부피가 커지고(mehr Volumen), 100℃에서 끓습니다!"}, {"id": "q3a", "type": "mc", "pts": 2, "concept": "wasserkreislauf", "de": "3a) Welche Reihenfolge zeigt den Wasserkreislauf richtig?", "ko": "물의 순환 올바른 순서는?", "opts": ["Niederschlag → Sonne erwärmt → Verdunstung → Wolken", "Sonne erwärmt → Verdunstung → Kondensation (Wolken) → Niederschlag → Versickern / Grundwasser → Quelle", "Quelle → Wolken → Lehm → Verdampfen", "Grundwasser → Regen → Sonne erwärmt → Schnee"], "ans": 1, "exp": "태양 가열 → 증발 → 응결(구름) → 강수 → 스며듦/지하수 → 샘!"}, {"id": "q3b", "type": "mc", "pts": 2, "concept": "verdunstung_faktoren", "de": "3b) Welche 3 Faktoren beschleunigen die Verdunstung im Freien?", "ko": "야외 증발을 빠르게 하는 3가지 요인은?", "opts": ["Lufttemperatur, Sonneneinstrahlung, Windstärke", "Lehm, Kies, Sand", "Mondlicht, Regen, Tiefe", "Salzwasser, Frost, Dunkelheit"], "ans": 0, "exp": "기온(Lufttemperatur), 햇빛(Sonneneinstrahlung), 바람 세기(Windstärke)!"}, {"id": "q4a", "type": "mc", "pts": 1, "concept": "regen_schnee_hagel", "de": "4a) Regentropfen fallen durch eine -9 °C kalte Luftschicht und werden zu Eiskörnern:", "ko": "-9℃ 공기층을 통과해 큰 얼음 알갱이로 떨어지는 것은?", "opts": ["Schnee", "Tau", "Hagel", "Reif"], "ans": 2, "exp": "빗방울이 급냉해 큰 얼음 알갱이가 되면 Hagel(우박)!"}, {"id": "q4b", "type": "mc", "pts": 1, "concept": "nebel_tau_reif", "de": "4b) Nachts verdichtet Wasserdampf an kleinen Staubteilchen in der Luft → schlechte Sicht:", "ko": "공기 중 작은 먼지 입자에 물방울이 맺혀 앞이 잘 안 보이는 것은?", "opts": ["Tau", "Reif", "Nebel", "Hagel"], "ans": 2, "exp": "Staubteilchen + 물방울 + 시야 흐림 = Nebel(안개)!"}, {"id": "q4c", "type": "mc", "pts": 1, "concept": "nebel_tau_reif", "de": "4c) Kalte Herbstnacht, der Boden friert: Auf den Grashalmen bilden sich kleine Eiskristalle:", "ko": "땅이 얼 만큼 추운 밤 풀잎에 작은 얼음 결정이 생기는 것은?", "opts": ["Tau", "Reif", "Nebel", "Regen"], "ans": 1, "exp": "땅이 얼 때(0℃ 이하) 풀잎의 Eiskristalle = Reif(서리)! (물방울은 Tau)"}, {"id": "q4d", "type": "mc", "pts": 1, "concept": "regen_schnee_hagel", "de": "4d) In hohen, sehr kalten Luftschichten wird Wasserdampf zu feinen Eiskristallen → Flocken:", "ko": "높은 상공에서 수증기가 얼음 결정이 되어 눈송이로 내리는 것은?", "opts": ["Schnee", "Hagel", "Tau", "Nebel"], "ans": 0, "exp": "고공의 Eiskristalle → Schneeflocke = Schnee(눈)!"}, {"id": "q4e", "type": "mc", "pts": 2, "concept": "waldboden", "de": "4e) Warum ist der Waldboden ein großer Süßwasserspeicher?", "ko": "숲의 땅이 훌륭한 담수 저장고인 이유는?", "opts": ["Die Humusschicht saugt Wasser auf und speichert es in Hohlräumen unter der Erde.", "Weil dort nur Salzwasser fließt.", "Weil unter Bäumen keine Wolken sind.", "Weil Bäume das Wasser sofort verdampfen."], "ans": 0, "exp": "Humusschicht(부식토층)이 물을 흡수해 땅속 빈 공간(Hohlräume)에 저장합니다!"}, {"id": "q5a", "type": "mc", "pts": 2, "concept": "quelle_lehm", "de": "5a) [함정 주의!] Welche Schicht bei einer Quelle ist wasserundurchlässig?", "ko": "샘이 생길 때 물이 통과하지 못하는 불투수층은?", "opts": ["Humus (Erde)", "Sand", "Kies", "Lehm"], "ans": 3, "exp": "공책에 잘못 적었던 포인트! Lehm(점토)만 wasserundurchlässig(불투수층)입니다!"}, {"id": "q5b", "type": "mc", "pts": 1, "concept": "quelle_lehm", "de": "5b) Welcher Satz ist sprachlich und sachlich richtig?", "ko": "철자와 뜻이 모두 맞는 문장은?", "opts": ["Das Regenwasser verstickert durch die Lehmschicht.", "Das Regenwasser versickert durch die wasserdurchlässigen Schichten bis zur Lehmschicht.", "Das Regenwasser kondensiert im Kies.", "Die Quelle entsteht im Salzwasser."], "ans": 1, "exp": "versickert(스며든다) + wasserdurchlässig(투수층 통과) → Lehmschicht(불투수층)에서 멈춤!"}, {"id": "q5c", "type": "mc", "pts": 2, "concept": "weg_des_wassers", "de": "5c) Welcher Weg des Wassers ist richtig geschrieben und geordnet?", "ko": "샘에서 바다까지 순서와 철자가 모두 맞는 것은?", "opts": ["Quelle → Rinsal → Bach → Fluss → Strom → Meer", "Quelle → Rinnsal → Bach → Fluss → Strom → Meer", "Quelle → Bach → Rinnsal → Strom → Fluss → Meer", "Rinnsal → Quelle → Fluss → Bach → Meer → Strom"], "ans": 1, "exp": "Quelle → Rinnsal(nn 두 개!) → Bach → Fluss → Strom → Meer!"}, {"id": "q6a", "type": "mc", "pts": 2, "concept": "trinkwasser_bayern", "de": "6a) Woher kommt der größte Teil des Trinkwassers in Bayern und wie wird es gefördert?", "ko": "바이에른 식수의 대부분과 끌어올리는 방식은?", "opts": ["Aus dem Grundwasser mit Tiefbrunnen (meist keine Reinigung nötig)", "Aus dem Meer mit Wassertürmen", "Aus Hagel und Schnee mit Eimern", "Nur aus Talsperren ohne Überprüfung"], "ans": 0, "exp": "바이에른 식수 대부분은 지하수(Grundwasser)를 깊은 우물(Tiefbrunnen)로 퍼 올립니다!"}, {"id": "q6b", "type": "mc", "pts": 2, "concept": "trinkwasser_bayern", "de": "6b) Welches Wasser muss ins Wasserwerk? Und was ersetzt heute meist den Hochbehälter/Wasserturm?", "ko": "정수장이 꼭 필요한 물과 오늘날 급수탑을 대신하는 것은?", "opts": ["Wasser aus Talsperren, Seen oder Flüssen | heute meist Pumpen", "Nur Quellwasser | heute meist Regentonnen", "Nur Grundwasser | heute meist Bäche", "Wasser aus Wolken | heute meist Eis"], "ans": 0, "exp": "댐·호수·강물 → Wasserwerk 정화 필수 | 과거 Wasserturm → 오늘날 Pumpen!"}, {"id": "q7a", "type": "mc", "pts": 2, "concept": "virtuelles_wasser", "de": "7a) Wie viel virtuelles Wasser verbraucht jeder Deutsche am Tag? Und wie viel steckt in 1 T-Shirt?", "ko": "독일인 하루 가상 물 소비량과 티셔츠 1장의 가상 물은?", "opts": ["400 L am Tag | 860 L pro T-Shirt", "4.000 L am Tag | 2.750 L pro T-Shirt", "40.000 L am Tag | 2.400 L pro T-Shirt", "10 L am Tag | 400.000 L pro T-Shirt"], "ans": 1, "exp": "독일인 하루 4.000 L | 티셔츠 2.750 L (햄버거 2.400 L, 바나나 1kg 860 L)!"}, {"id": "q7b", "type": "mc", "pts": 2, "concept": "wasser_sparen", "de": "7b) Welche Kombination enthält NUR echte Wasserspartipps (Alltag + Virtuell)?", "ko": "진짜 물 절약 팁으로만 짝지어진 것은?", "opts": ["Vollbad statt Dusche + jeden Tag neue Kleidung kaufen", "Spartaste an der Toilette drücken + regionale Produkte kaufen", "Beim Zähneputzen Wasser laufen lassen + Spülmaschine halb voll starten", "Blumen mit warmem Leitungswasser gießen + Obst aus Wüstenländern kaufen"], "ans": 1, "exp": "변기 절수 버튼(Spartaste) + 지역 제품(regionale Produkte) 구매!"}, {"id": "q8_pencil", "type": "pencil", "pts": 3, "concept": "quelle_lehm", "de": "8. [✏️ 애플펜슬 서술/도표] Zeichne oder beschrifte die 5 Schichten einer Quelle (oben → unten) und erkläre in 1–2 Sätzen, warum dort eine Quelle entsteht!", "ko": "애플펜슬로 샘의 5개 지층(위→아래)을 적고/그리고, 왜 샘이 생기는지 독일어로 1~2문장 써보세요.", "model": "Oben → Unten: Humus (Erde) → Sand → Kies → Grundwasser → Lehm (wasserundurchlässig). Erklärung: Regenwasser versickert durch durchlässige Schichten, stößt auf die wasserundurchlässige Lehmschicht, sammelt sich dort und tritt am Berghang als Quelle hervor."}, {"id": "q9_pencil", "type": "pencil", "pts": 3, "concept": "transfer_alltag", "de": "9. [✏️ 애플펜슬 바이에른 응용] Warum beschlagen die Fensterscheiben im Winter von innen, wenn man lange im warmen Auto sitzt? (Nutze die Wörter: Wasserdampf, kalt, kondensieren)", "ko": "겨울에 따뜻한 차 안에 오래 있으면 창문 안쪽에 왜 김이 서릴까요? (제시어 활용)", "model": "Unsere warme Atemluft enthält unsichtbaren Wasserdampf. Trifft er auf die kalte Autoscheibe, kühlt er ab und kondensiert zu vielen kleinen Wassertröpfchen."}, {"id": "q10_pencil", "type": "pencil", "pts": 3, "concept": "wasser_sparen", "de": "10. [✏️ 애플펜슬 작문] Schreibe 3 Wasserspartipps in der Ich-Form auf!", "ko": "일상에서 물을 아끼는 방법 3가지를 'Ich ...' 문장으로 써보세요.", "model": "1. Ich dusche statt ein Vollbad zu nehmen.\n2. Beim Zähneputzen drehe ich immer den Wasserhahn zu.\n3. Ich stelle die Spülmaschine erst an, wenn sie voll ist. (oder: Spartaste / Regentonne / Wasserkocher)"}];
+
+const STAGE_TEXTS = {
+  1: "☀️ <b>1. Sonne (태양):</b> Die Sonne erwärmt die obersten Schichten von Meeren, Seen und Flüssen. (태양이 물 표면을 데웁니다.)",
+  2: "💨 <b>2. Verdunstung (증발):</b> Wasser verdunstet und steigt als unsichtbarer Wasserdampf nach oben. (기온·햇빛·바람이 셀수록 빠름!)",
+  3: "☁️ <b>3. Kondensation (응결):</b> In kühleren Luftschichten kondensiert der Wasserdampf zu winzigen Tröpfchen → Wolken entstehen.",
+  4: "🌧️ <b>4. Niederschlag (강수):</b> Tropfen werden zu schwer → Regen, Schnee oder Hagel fällt auf die Erde.",
+  5: "🪨 <b>5. Versickern & Lehmschicht:</b> Regenwasser <b>versickert</b> durch Humus, Sand, Kies und stößt auf die <b>wasserundurchlässige Lehmschicht</b> (불투수층!).",
+  6: "🏞️ <b>6. Quelle → Meer:</b> Am Berghang tritt das Wasser als <b>Quelle</b> hervor → <b>Rinnsal</b> (nn!) → Bach → Fluss → Strom → Meer!"
+};
+
+const STORAGE_KEY = "hsu_wasser_4b_state_v1";
+let state = loadState();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { weak: {}, pencilScore: {} };
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateWeakBadge();
+}
+function addWeakConcept(conceptId) {
+  if (!conceptId || !DRILL_BANK[conceptId]) return;
+  if (!state.weak[conceptId]) state.weak[conceptId] = { wrong: 0, streak: 0, mastered: false };
+  state.weak[conceptId].wrong += 1;
+  state.weak[conceptId].streak = 0;
+  state.weak[conceptId].mastered = false;
+  saveState();
+}
+function updateWeakBadge() {
+  const activeWeak = Object.values(state.weak).filter(v => !v.mastered).length;
+  document.getElementById("weakBadge").textContent = activeWeak;
+}
+
+function toggleKo() {
+  document.body.classList.toggle("hide-ko");
+  const btn = document.getElementById("toggleKoBtn");
+  const hidden = document.body.classList.contains("hide-ko");
+  btn.textContent = hidden ? "🇰🇷 한국어 힌트 OFF" : "🇰🇷 한국어 힌트 ON";
+  btn.classList.toggle("active", !hidden);
+}
+
+function switchTab(id, el) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  if (el) el.classList.add("active");
+  if (id === "drill") renderWeakOverview();
+}
+
+function showStage(n) {
+  document.getElementById("stageInfo").innerHTML = STAGE_TEXTS[n] || "";
+}
+
+// Render Corrections
+function renderCorrections() {
+  const el = document.getElementById("corrList");
+  el.innerHTML = CORRECTIONS.map((c, i) => `
+    <div class="corr-item">
+      <b>${i+1}. ${c.source}</b><br>
+      ❌ <s>${c.wrong}</s> → ✅ <b style="color:#15803d">${c.right}</b><br>
+      <span style="color:#475569">${c.reason}</span>
+    </div>
+  `).join("");
+}
+
+// Match Game
+let curMatchIdx = 0;
+let matchSelLeft = null;
+let matchedPairs = [];
+let shuffledRight = [];
+
+function initMatchTabs() {
+  const t = document.getElementById("matchTabs");
+  t.innerHTML = MATCH_ROUNDS.map((r, i) =>
+    `<button class="btn ${i===0?'':'sec'}" style="padding:6px 11px;font-size:.82rem" onclick="loadMatchRound(${i})">${r.title}</button>`
+  ).join("");
+  loadMatchRound(0);
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function loadMatchRound(idx) {
+  curMatchIdx = idx;
+  matchSelLeft = null;
+  matchedPairs = [];
+  const pairs = MATCH_ROUNDS[idx].pairs;
+  shuffledRight = shuffle(pairs.map((p, i) => ({ text: p[1], id: i })));
+  document.getElementById("matchMsg").textContent = "";
+  Array.from(document.getElementById("matchTabs").children).forEach((b, i) => {
+    b.className = "btn " + (i === idx ? "" : "sec");
+    b.style.padding = "6px 11px";
+    b.style.fontSize = ".82rem";
+  });
+  renderMatchBoard();
+}
+function renderMatchBoard() {
+  const pairs = MATCH_ROUNDS[curMatchIdx].pairs;
+  const wrap = document.getElementById("matchBoardWrap");
+  wrap.innerHTML = `
+    <div class="match-board" id="matchBoard">
+      <svg class="match-lines" id="matchSvg"></svg>
+      <div class="match-col" id="mLeft">
+        ${pairs.map((p, i) => {
+          const isDone = matchedPairs.some(m => m.l === i);
+          const isSel = matchSelLeft === i;
+          return `<button class="m-btn ${isDone?'done':''} ${isSel?'sel':''}" id="ml-${i}" onclick="pickMatchLeft(${i})">${p[0]}</button>`;
+        }).join("")}
+      </div>
+      <div class="match-col" id="mRight">
+        ${shuffledRight.map((r, j) => {
+          const isDone = matchedPairs.some(m => m.rId === r.id);
+          return `<button class="m-btn ${isDone?'done':''}" id="mr-${j}" onclick="pickMatchRight(${j}, ${r.id})">${r.text}</button>`;
+        }).join("")}
+      </div>
+    </div>
+  `;
+  drawMatchLines();
+}
+function pickMatchLeft(i) {
+  if (matchedPairs.some(m => m.l === i)) return;
+  matchSelLeft = i;
+  renderMatchBoard();
+}
+function pickMatchRight(j, rId) {
+  if (matchSelLeft === null) return;
+  if (matchedPairs.some(m => m.rId === rId)) return;
+  if (matchSelLeft === rId) {
+    matchedPairs.push({ l: matchSelLeft, rIdx: j, rId: rId });
+    matchSelLeft = null;
+    renderMatchBoard();
+    if (matchedPairs.length === MATCH_ROUNDS[curMatchIdx].pairs.length) {
+      document.getElementById("matchMsg").textContent = "🎉 완벽합니다! 모든 짝을 다 맞혔어요!";
+    }
+  } else {
+    const btn = document.getElementById("mr-" + j);
+    btn.classList.add("err");
+    setTimeout(() => btn.classList.remove("err"), 450);
+  }
+}
+function drawMatchLines() {
+  const board = document.getElementById("matchBoard");
+  const svg = document.getElementById("matchSvg");
+  if (!board || !svg) return;
+  const br = board.getBoundingClientRect();
+  let lines = "";
+  matchedPairs.forEach(m => {
+    const lb = document.getElementById("ml-" + m.l);
+    const rb = document.getElementById("mr-" + m.rIdx);
+    if (lb && rb) {
+      const lr = lb.getBoundingClientRect();
+      const rr = rb.getBoundingClientRect();
+      const x1 = lr.right - br.left;
+      const y1 = lr.top + lr.height / 2 - br.top;
+      const x2 = rr.left - br.left;
+      const y2 = rr.top + rr.height / 2 - br.top;
+      lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>`;
+    }
+  });
+  svg.innerHTML = lines;
+}
+
+// Order Game
+let curOrderIdx = 0;
+let orderShuffled = [];
+let orderStep = 0;
+
+function initOrderTabs() {
+  const t = document.getElementById("orderTabs");
+  t.innerHTML = ORDER_ROUNDS.map((r, i) =>
+    `<button class="btn ${i===0?'':'sec'}" style="padding:6px 11px;font-size:.82rem" onclick="loadOrderRound(${i})">${r.title}</button>`
+  ).join("");
+  loadOrderRound(0);
+}
+function loadOrderRound(idx) {
+  curOrderIdx = idx;
+  orderStep = 0;
+  const items = ORDER_ROUNDS[idx].items;
+  orderShuffled = shuffle(items.map((txt, i) => ({ txt: txt.replace(/^\d+\.\s*/, ""), idx: i })));
+  document.getElementById("orderMsg").textContent = "";
+  Array.from(document.getElementById("orderTabs").children).forEach((b, i) => {
+    b.className = "btn " + (i === idx ? "" : "sec");
+    b.style.padding = "6px 11px";
+    b.style.fontSize = ".82rem";
+  });
+  renderOrder();
+}
+function renderOrder() {
+  const pickedEl = document.getElementById("orderPicked");
+  pickedEl.textContent = `진행: ${orderStep} / ${orderShuffled.length} 단계`;
+  const list = document.getElementById("orderList");
+  list.innerHTML = orderShuffled.map((it, pos) => {
+    const done = it.idx < orderStep;
+    return `<button class="ord-btn ${done?'picked':''}" id="ord-${pos}" onclick="pickOrder(${pos}, ${it.idx})">${done ? "✅ " + (it.idx+1) + ". " : ""}${it.txt}</button>`;
+  }).join("");
+}
+function pickOrder(pos, idx) {
+  if (idx < orderStep) return;
+  if (idx === orderStep) {
+    orderStep++;
+    renderOrder();
+    if (orderStep === orderShuffled.length) {
+      document.getElementById("orderMsg").style.color = "#16a34a";
+      document.getElementById("orderMsg").textContent = "🏆 순서 완벽 정복!";
+    }
+  } else {
+    const btn = document.getElementById("ord-" + pos);
+    btn.style.borderColor = "#dc2626";
+    btn.style.background = "#fee2e2";
+    document.getElementById("orderMsg").style.color = "#dc2626";
+    document.getElementById("orderMsg").textContent = "앗, 더 먼저 일어나야 할 단계가 있어요!";
+    setTimeout(() => renderOrder(), 550);
+  }
+}
+
+// Exam + Apple Pencil Canvas
+let examAnswers = {};
+let examGraded = false;
+
+function renderExam() {
+  const c = document.getElementById("examContainer");
+  c.innerHTML = EXAM_ITEMS.map(item => {
+    if (item.type === "tf") {
+      const val = examAnswers[item.id];
+      return `
+        <div class="q-card" id="card-${item.id}">
+          <div class="q-head"><span>${item.de}</span><span class="q-pts">${item.pts} P</span></div>
+          <div class="ko-hint">${item.ko}</div>
+          <div class="opts" style="grid-template-columns:1fr 1fr">
+            <button class="opt-btn ${val==='richtig'?'selected':''}" onclick="setAns('${item.id}','richtig')">⭕ richtig (O)</button>
+            <button class="opt-btn ${val==='falsch'?'selected':''}" onclick="setAns('${item.id}','falsch')">❌ falsch (X)</button>
+          </div>
+          <div class="exp-box" id="exp-${item.id}">${item.exp}</div>
+        </div>`;
+    } else if (item.type === "mc") {
+      const val = examAnswers[item.id];
+      return `
+        <div class="q-card" id="card-${item.id}">
+          <div class="q-head"><span>${item.de}</span><span class="q-pts">${item.pts} P</span></div>
+          <div class="ko-hint">${item.ko}</div>
+          <div class="opts">
+            ${item.opts.map((op, idx) => `
+              <button class="opt-btn ${val===idx?'selected':''}" onclick="setAns('${item.id}',${idx})">${String.fromCharCode(97+idx)}) ${op}</button>
+            `).join("")}
+          </div>
+          <div class="exp-box" id="exp-${item.id}">${item.exp}</div>
+        </div>`;
+    } else {
+      const sc = state.pencilScore[item.id];
+      return `
+        <div class="q-card" id="card-${item.id}">
+          <div class="q-head"><span>${item.de}</span><span class="q-pts">${item.pts} P</span></div>
+          <div class="ko-hint">${item.ko}</div>
+          <div class="pencil-box">
+            <div class="pencil-bar">
+              <button class="tool-btn active" onclick="setPadTool('${item.id}','pen',this)">✏️ 펜</button>
+              <button class="tool-btn" onclick="setPadTool('${item.id}','hl',this)">🖍️ 형광펜</button>
+              <button class="tool-btn" onclick="setPadTool('${item.id}','eraser',this)">🧽 지우개</button>
+              <button class="tool-btn" onclick="clearPad('${item.id}')">🗑️ 전체 지우기</button>
+              <button class="tool-btn" style="margin-left:auto;background:#e0f2fe" onclick="document.getElementById('model-${item.id}').classList.toggle('show')">👀 모범답안 확인</button>
+            </div>
+            <canvas class="draw-pad" id="pad-${item.id}"></canvas>
+            <div class="exp-box" id="model-${item.id}"><b>모범답안:</b><br>${item.model.replace(/\n/g,'<br>')}</div>
+            <div style="display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap">
+              <span style="font-size:.84rem;font-weight:700">자체 채점:</span>
+              <button class="tool-btn ${sc===item.pts?'active':''}" onclick="setPencilScore('${item.id}', ${item.pts}, '${item.concept}', true)">⭕ 맞았어요 (${item.pts}P)</button>
+              <button class="tool-btn ${sc===0?'active':''}" onclick="setPencilScore('${item.id}', 0, '${item.concept}', false)">❌ 틀렸어요 (0P · 격파실 보내기)</button>
+            </div>
+          </div>
+        </div>`;
+    }
+  }).join("");
+  EXAM_ITEMS.filter(x => x.type === "pencil").forEach(x => setupCanvas("pad-" + x.id));
+  if (examGraded) applyGradeStyles();
+}
+
+function setAns(id, val) {
+  if (examGraded) return;
+  examAnswers[id] = val;
+  renderExam();
+}
+function setPencilScore(id, pts, concept, ok) {
+  state.pencilScore[id] = pts;
+  if (!ok) addWeakConcept(concept);
+  saveState();
+  renderExam();
+}
+
+// Canvas Drawing Setup (Apple Pencil + Touch + Mouse)
+const padConfigs = {};
+function setPadTool(id, tool, btn) {
+  padConfigs["pad-" + id] = tool;
+  btn.parentElement.querySelectorAll(".tool-btn").forEach((b, i) => { if (i < 3) b.classList.remove("active"); });
+  btn.classList.add("active");
+}
+function clearPad(id) {
+  const cv = document.getElementById("pad-" + id);
+  if (cv) cv.getContext("2d").clearRect(0, 0, cv.width, cv.height);
+}
+function setupCanvas(cid) {
+  const cv = document.getElementById(cid);
+  if (!cv) return;
+  const dpr = window.devicePixelRatio || 1;
+  const rect = cv.getBoundingClientRect();
+  cv.width = Math.max(rect.width, 600) * dpr;
+  cv.height = 190 * dpr;
+  const ctx = cv.getContext("2d");
+  ctx.scale(dpr, dpr);
+  padConfigs[cid] = padConfigs[cid] || "pen";
+  let drawing = false;
+
+  const getPos = e => {
+    const r = cv.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  cv.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    cv.setPointerCapture(e.pointerId);
+    drawing = true;
+    const p = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+  });
+  cv.addEventListener("pointermove", e => {
+    if (!drawing) return;
+    e.preventDefault();
+    const p = getPos(e);
+    const tool = padConfigs[cid];
+    if (tool === "eraser") {
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineWidth = 18;
+    } else if (tool === "hl") {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = "rgba(250, 204, 21, 0.35)";
+      ctx.lineWidth = 14;
+    } else {
+      ctx.globalCompositeOperation = "source-over";
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = e.pointerType === "pen" ? 2.2 : 2.6;
+    }
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  });
+  cv.addEventListener("pointerup", () => { drawing = false; });
+  cv.addEventListener("pointercancel", () => { drawing = false; });
+}
+
+function getBavariaNote(pts) {
+  if (pts >= 36.5) return "Note 1 (Sehr gut)";
+  if (pts >= 31) return "Note 2 (Gut)";
+  if (pts >= 24) return "Note 3 (Befriedigend)";
+  if (pts >= 17) return "Note 4 (Ausreichend)";
+  if (pts >= 9) return "Note 5 (Mangelhaft)";
+  return "Note 6 (Ungenügend)";
+}
+
+function gradeExam() {
+  examGraded = true;
+  let score = 0;
+  let wrongConcepts = new Set();
+  EXAM_ITEMS.forEach(item => {
+    if (item.type === "pencil") {
+      const sc = state.pencilScore[item.id];
+      if (typeof sc === "number") {
+        score += sc;
+        if (sc === 0) wrongConcepts.add(item.concept);
+      }
+    } else {
+      const ok = examAnswers[item.id] === item.ans;
+      if (ok) score += item.pts;
+      else {
+        wrongConcepts.add(item.concept);
+        addWeakConcept(item.concept);
+      }
+    }
+  });
+  applyGradeStyles();
+  const banner = document.getElementById("examResultBanner");
+  banner.style.display = "block";
+  const note = getBavariaNote(score);
+  banner.innerHTML = `
+    <div style="font-size:1.15rem;font-weight:800;color:#15803d">채점 완료: ${score} / 40 점 · ${note}</div>
+    <div style="margin-top:6px;font-size:.9rem">
+      ${wrongConcepts.size > 0
+        ? `틀린 개념 <b>${wrongConcepts.size}개</b>가 🔥 오답 격파실에 자동 등록되었습니다!`
+        : `🎉 모든 자동채점 문항을 맞혔어요! (애플펜슬 8~10번 자체 채점도 확인하세요)`}
+    </div>
+    <div style="margin-top:10px">
+      <button class="btn" onclick="switchTab('drill', document.querySelectorAll('.tab-btn')[2]); startDrill('weak')">🔥 틀린 문제 바로 변형 격파하러 가기</button>
+    </div>
+  `;
+  banner.scrollIntoView({ behavior: "smooth" });
+}
+
+function applyGradeStyles() {
+  EXAM_ITEMS.forEach(item => {
+    if (item.type === "pencil") return;
+    const card = document.getElementById("card-" + item.id);
+    const btns = card.querySelectorAll(".opt-btn");
+    btns.forEach((b, idx) => {
+      const key = item.type === "tf" ? (idx === 0 ? "richtig" : "falsch") : idx;
+      b.classList.remove("selected");
+      if (key === item.ans) b.classList.add("correct");
+      else if (examAnswers[item.id] === key) b.classList.add("wrong");
+    });
+    const exp = document.getElementById("exp-" + item.id);
+    if (exp) exp.classList.add("show");
+  });
+}
+
+function resetExam() {
+  examAnswers = {};
+  examGraded = false;
+  state.pencilScore = {};
+  saveState();
+  document.getElementById("examResultBanner").style.display = "none";
+  renderExam();
+}
+
+// Error Drill Arena (Twisted Variations)
+let drillQueue = [];
+let curDrill = null;
+
+function renderWeakOverview() {
+  const keys = Object.keys(state.weak);
+  const el = document.getElementById("weakOverview");
+  if (!keys.length) {
+    el.innerHTML = "현재 등록된 오답 개념이 없습니다. 모의고사를 풀거나 아래 <b>전체 17개 개념 무한 훈련</b>을 시작해 보세요!";
+    return;
+  }
+  el.innerHTML = keys.map(k => {
+    const info = state.weak[k];
+    const label = DRILL_BANK[k]?.name || k;
+    return `<span style="display:inline-block;margin:3px;padding:4px 9px;border-radius:99px;font-size:.8rem;font-weight:700;background:${info.mastered?'#dcfce7':'#fee2e2'};color:${info.mastered?'#166534':'#991b1b'}">
+      ${info.mastered ? '🏆 ' : '🔥 '}${label} (연속 ${info.streak}/2)
+    </span>`;
+  }).join("");
+}
+
+function clearWeak() {
+  state.weak = {};
+  saveState();
+  renderWeakOverview();
+  document.getElementById("drillStage").innerHTML = "";
+}
+
+function startDrill(mode) {
+  let cids = [];
+  if (mode === "weak") {
+    cids = Object.keys(state.weak).filter(k => !state.weak[k].mastered);
+    if (!cids.length) {
+      document.getElementById("drillStage").innerHTML = "<div class='stage-info'>🎉 지금 약점 개념이 0개입니다! <b>전체 17개 개념 무한 훈련</b>을 눌러 실력을 굳혀 보세요.</div>";
+      return;
+    }
+  } else {
+    cids = shuffle(Object.keys(DRILL_BANK));
+  }
+  drillQueue = [];
+  cids.forEach(cid => {
+    const vars = shuffle(DRILL_BANK[cid].vars);
+    vars.forEach((v, idx) => drillQueue.push({ cid, v, varNo: idx + 1 }));
+  });
+  drillQueue = shuffle(drillQueue);
+  nextDrill();
+}
+
+function nextDrill() {
+  const stage = document.getElementById("drillStage");
+  if (!drillQueue.length) {
+    stage.innerHTML = "<div class='stage-info'>🏆 준비된 변형 라운드를 모두 완료했습니다! 다시 버튼을 눌러 새 순서로 도전하세요.</div>";
+    renderWeakOverview();
+    return;
+  }
+  curDrill = drillQueue.shift();
+  const bank = DRILL_BANK[curDrill.cid];
+  const st = state.weak[curDrill.cid] || { streak: 0, mastered: false };
+  stage.innerHTML = `
+    <div class="q-card" style="border-color:#fb923c">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:.82rem;font-weight:800;color:#c2410c;background:#ffedd5;padding:3px 9px;border-radius:99px">개념: ${bank.name}</span>
+        <span style="font-size:.82rem;font-weight:800;color:#0369a1">격파 연속: ${st.streak} / 2</span>
+      </div>
+      <div style="font-weight:800;font-size:1.03rem">${curDrill.v.q}</div>
+      <div class="ko-hint">${curDrill.v.ko}</div>
+      <div class="opts" id="drillOpts">
+        ${curDrill.v.opts.map((op, i) => `<button class="opt-btn" onclick="answerDrill(${i}, this)">${op}</button>`).join("")}
+      </div>
+      <div id="drillFeedback" class="exp-box"></div>
+    </div>
+  `;
+}
+
+function answerDrill(idx, btn) {
+  const btns = document.querySelectorAll("#drillOpts .opt-btn");
+  btns.forEach(b => b.disabled = true);
+  const fb = document.getElementById("drillFeedback");
+  const ok = idx === curDrill.v.ans;
+  btns[curDrill.v.ans].classList.add("correct");
+  if (!state.weak[curDrill.cid]) state.weak[curDrill.cid] = { wrong: 0, streak: 0, mastered: false };
+
+  if (ok) {
+    state.weak[curDrill.cid].streak += 1;
+    if (state.weak[curDrill.cid].streak >= 2) state.weak[curDrill.cid].mastered = true;
+    fb.innerHTML = `✅ <b>정답!</b> ${curDrill.v.exp} ${state.weak[curDrill.cid].mastered ? '<br>🏆 <b>이 개념은 2연속 정답으로 완전 격파되었습니다!</b>' : '<br>👉 1번 더 다른 변형 문제를 맞히면 완전 격파!'}`;
+  } else {
+    btn.classList.add("wrong");
+    state.weak[curDrill.cid].wrong += 1;
+    state.weak[curDrill.cid].streak = 0;
+    state.weak[curDrill.cid].mastered = false;
+    // Push another twisted variation of the SAME concept back into queue!
+    const others = DRILL_BANK[curDrill.cid].vars.filter(x => x.q !== curDrill.v.q);
+    const pick = others.length ? others[Math.floor(Math.random() * others.length)] : curDrill.v;
+    drillQueue.splice(Math.min(2, drillQueue.length), 0, { cid: curDrill.cid, v: pick });
+    fb.innerHTML = `❌ <b>틀렸어요!</b> (연속 카운트 0으로 초기화 · 다른 변형 문제로 곧 다시 나옵니다!)<br>${curDrill.v.exp}`;
+  }
+  saveState();
+  renderWeakOverview();
+  fb.classList.add("show");
+  fb.innerHTML += `<div style="margin-top:10px"><button class="btn" onclick="nextDrill()">다음 변형 문제 ➡️</button></div>`;
+}
+
+// Flashcards
+let fcQueue = [];
+let fcDone = 0;
+function resetFlashcards() {
+  fcQueue = FLASHCARDS.map((_, i) => i);
+  fcDone = 0;
+  renderFlashcard();
+}
+function renderFlashcard() {
+  const card = document.getElementById("fcCard");
+  card.classList.remove("flipped");
+  const total = FLASHCARDS.length;
+  document.getElementById("fcProg").style.width = `${Math.round((fcDone / total) * 100)}%`;
+  if (!fcQueue.length) {
+    document.getElementById("fcStatus").textContent = `완료! ${total} / ${total}`;
+    document.getElementById("fcFront").innerHTML = "<h2>🎉 32장 메모리카드 전부 완료!</h2><p>위의 '전체 32장 다시 시작'을 누르면 반복할 수 있어요.</p>";
+    document.getElementById("fcBack").innerHTML = "<h2>🎉 Super gemacht!</h2>";
+    return;
+  }
+  const c = FLASHCARDS[fcQueue[0]];
+  document.getElementById("fcStatus").textContent = `남은 카드: ${fcQueue.length}장 (완료 ${fcDone}/${total})`;
+  document.getElementById("fcFront").innerHTML = `
+    <span style="font-size:.8rem;font-weight:800;color:#0369a1;background:#e0f2fe;padding:3px 10px;border-radius:99px;margin-bottom:10px">${c[0]} · ${c[1]}</span>
+    <div style="font-size:1.15rem;font-weight:800;line-height:1.4">${c[2]}</div>
+    <div class="ko-hint" style="margin-top:10px">${c[3]}</div>
+    <div style="font-size:.78rem;color:#94a3b8;margin-top:14px">👆 카드를 눌러 정답 확인</div>
+  `;
+  document.getElementById("fcBack").innerHTML = `
+    <span style="font-size:.8rem;font-weight:800;color:#15803d;background:#dcfce7;padding:3px 10px;border-radius:99px;margin-bottom:10px">${c[1]} 정답</span>
+    <div style="font-size:1.05rem;line-height:1.45">${c[4]}</div>
+    <div class="ko-hint" style="margin-top:10px">${c[5]}</div>
+  `;
+}
+function fcMark(known) {
+  if (!fcQueue.length) return;
+  const cur = fcQueue.shift();
+  if (known) fcDone++;
+  else fcQueue.push(cur);
+  renderFlashcard();
+}
+
+// Videos
+function renderVideos() {
+  document.getElementById("vidGrid").innerHTML = VIDEOS.map((v, i) => `
+    <div class="vid-card">
+      <div>
+        <span class="vid-tag">${v.topic} · ${v.duration}</span>
+        <div style="font-weight:800;font-size:1rem;margin-top:6px">${i+1}. ${v.title}</div>
+        <div style="font-size:.8rem;color:#64748b;margin-top:2px">${v.channel}</div>
+        <div style="font-size:.86rem;color:#334155;margin-top:6px">${v.ko}</div>
+      </div>
+      <a href="${v.url}" target="_blank" rel="noopener" class="btn" style="text-align:center;text-decoration:none;display:block">▶ 유튜브에서 보기</a>
+    </div>
+  `).join("");
+}
+
+// Init
+renderCorrections();
+initMatchTabs();
+initOrderTabs();
+renderExam();
+renderWeakOverview();
+updateWeakBadge();
+resetFlashcards();
+renderVideos();
+window.addEventListener("resize", drawMatchLines);
+</script>
+</body>
+</html>
