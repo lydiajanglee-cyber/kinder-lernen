@@ -133,6 +133,38 @@
     padding: 10px 12px;
   }
   .cheat-card b { display: block; color: #92400e; margin-bottom: 4px; font-size: .85rem; }
+  .pg-table-wrap {
+    margin-top: 10px;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+  }
+  .pg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .8rem;
+    min-width: 560px;
+  }
+  .pg-table th, .pg-table td {
+    padding: 8px 9px;
+    border-bottom: 1px solid #fef3c7;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.42;
+  }
+  .pg-table th {
+    background: #fef3c7;
+    color: #78350f;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .pg-table tr:last-child td { border-bottom: 0; }
+  .pg-num { font-weight: 800; color: #0369a1; white-space: nowrap; }
+  .badge-page {
+    background: #fef3c7;
+    color: #92400e;
+  }
 
   .mode-bar {
     display: flex;
@@ -387,7 +419,7 @@
 
   <div class="cheat-wrap open" id="cheatWrap">
     <button class="cheat-hdr" id="btnCheat" type="button">
-      <span>📌 엄마 보조 핵심 공식 치트시트 (부호 바꾸기 &amp; 방정식 역연산)</span>
+      <span>📌 2단원 핵심 개념 &amp; 교과서 연습문제 페이지표 (S. 40~69)</span>
       <span id="cheatArrow">▲ 접기</span>
     </button>
     <div class="cheat-body">
@@ -398,9 +430,10 @@
           +(−) → <b>−</b> &nbsp;|&nbsp; −(+) → <b>−</b> (부호 다르면 마이너스!)
         </div>
         <div class="cheat-card">
-          <b>2. 음수 덧셈 규칙</b>
+          <b>2. 음수 덧셈·뺄셈 규칙</b>
           • <b>같은 부호:</b> 숫자끼리 더하고 공통 부호 붙이기<br>
-          • <b>다른 부호:</b> 큰 수에서 작은 수 빼고 큰 쪽 부호
+          • <b>다른 부호:</b> 큰 수에서 작은 수 빼고 큰 쪽 부호<br>
+          • <b>뺄셈:</b> 빼는 수의 반대수를 더하기
         </div>
         <div class="cheat-card">
           <b>3. 방정식 역연산 (거꾸로 계산)</b>
@@ -408,6 +441,63 @@
           • x − a = b → <b>x = b + a</b><br>
           • a − x = b → <b>x = a − b</b> (빼는 수 구하기!)
         </div>
+      </div>
+      <div class="pg-table-wrap">
+        <table class="pg-table">
+          <thead>
+            <tr>
+              <th>소단원 (Lambacher 5)</th>
+              <th>학습 핵심 개념</th>
+              <th>개념 쪽</th>
+              <th>연습문제 쪽</th>
+              <th>뒤 해답 쪽</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>2-1. 자연수 덧셈·뺄셈 &amp; 기초 방정식</b><br><span style="color:#64748b;">Addieren &amp; Subtrahieren</span></td>
+              <td>Summand·Minuend·Subtrahend 용어, 세로셈, <b>역연산(Umkehraufgabe)으로 x·□ 방정식 풀기</b></td>
+              <td class="pg-num">S. 40~41</td>
+              <td><span class="pg-num">S. 42~44</span><br><span style="color:#64748b;font-size:.74rem;">방정식: S.42(8~9번), S.43(12번)</span></td>
+              <td class="pg-num">S. 226~227</td>
+            </tr>
+            <tr>
+              <td><b>2-2. 식과 괄호 계산</b><br><span style="color:#64748b;">Terme</span></td>
+              <td>괄호 우선·안쪽 괄호 먼저, 식의 종류(마지막 연산), 계산/구조 나무, 어림셈</td>
+              <td class="pg-num">S. 45~46</td>
+              <td><span class="pg-num">S. 46~49</span><br><span style="color:#64748b;font-size:.74rem;">Teste dich!: S.47, 49</span></td>
+              <td class="pg-num">S. 227</td>
+            </tr>
+            <tr>
+              <td><b>2-3. 음수 덧셈</b><br><span style="color:#64748b;">Addieren ganzer Zahlen</span></td>
+              <td>같은 부호 → 절댓값 합+공통 부호 / 다른 부호 → 절댓값 차+큰 쪽 부호</td>
+              <td class="pg-num">S. 50</td>
+              <td><span class="pg-num">S. 51~53</span><br><span style="color:#64748b;font-size:.74rem;">음수 방정식: S.53(19·23번)</span></td>
+              <td class="pg-num">S. 227~228</td>
+            </tr>
+            <tr>
+              <td><b>2-4. 음수 뺄셈</b><br><span style="color:#64748b;">Subtrahieren ganzer Zahlen</span></td>
+              <td>뺄셈 = 반대수 더하기, <b>−(−) → +</b> 부호 변환</td>
+              <td class="pg-num">S. 54</td>
+              <td><span class="pg-num">S. 55~57</span><br><span style="color:#64748b;font-size:.74rem;">음수 방정식: S.56(18번)</span></td>
+              <td class="pg-num">S. 228</td>
+            </tr>
+            <tr>
+              <td><b>2-5. 계산 법칙 &amp; 괄호 생략</b><br><span style="color:#64748b;">Rechengesetze</span></td>
+              <td>교환법칙(KG)·결합법칙(AG), 괄호 생략, <b>양의 항·음의 항 묶기</b></td>
+              <td class="pg-num">S. 58~59</td>
+              <td><span class="pg-num">S. 60~62</span><br><span style="color:#64748b;font-size:.74rem;">방정식: S.60(7번)</span></td>
+              <td class="pg-num">S. 228</td>
+            </tr>
+            <tr>
+              <td><b>2단원 종합 복습 &amp; 시험 대비</b><br><span style="color:#64748b;">Wiederholen · Rückblick · Teste dich!</span></td>
+              <td>전 유형 혼합, 오류 찾기, 음수 방정식 총정리</td>
+              <td class="pg-num">S. 68 (요약)</td>
+              <td><span class="pg-num">S. 63~65</span> (방정식 S.64 12번)<br><span class="pg-num">S. 69</span> (실전 10제)</td>
+              <td class="pg-num">S. 228</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -474,6 +564,15 @@ function loadState() {
 function saveState() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
 }
+
+const MODE_PAGES = {
+  add: "📖 교과서 개념 S.50 · 연습문제 S.51~53 · 해답 S.227",
+  sub: "📖 교과서 개념 S.54 · 연습문제 S.55~57 · 해답 S.228",
+  term: "📖 교과서 개념 S.45, 58~59 · 연습문제 S.46~49, 60~62 · 해답 S.227~228",
+  eq: "📖 방정식 연습문제: S.42(8~9), S.53(19·23), S.56(18), S.60(7), S.64(12), S.69(7) · 해답 S.226~228",
+  teste: "📖 교과서 요약 S.68 · Teste dich! S.69 · 해답 S.228",
+  wrong: "📖 틀린 문제 복습 모드 · 2단원 종합 S.63~65, 69"
+};
 
 let state = loadState();
 let currentProblem = null;
@@ -919,9 +1018,14 @@ function renderDrill() {
     </div>
   `).join("");
 
+  const pageBadgeText = MODE_PAGES[state.mode] || "";
+
   box.innerHTML = `
     <div class="drill-top">
-      <span class="badge">${escapeHtml(currentProblem.tagLabel)}</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span class="badge">${escapeHtml(currentProblem.tagLabel)}</span>
+        ${pageBadgeText ? `<span class="badge badge-page">${escapeHtml(pageBadgeText)}</span>` : ""}
+      </div>
       ${state.mode === "teste" ? `<span class="badge" style="background:#fef3c7;color:#92400e;">${testeIdx === 0 ? 10 : testeIdx} / 10번</span>` : ""}
     </div>
     <div class="q-de">${escapeHtml(currentProblem.promptDe)}</div>
