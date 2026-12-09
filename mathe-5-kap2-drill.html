@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>5. Klasse Gymnasium Bayern · 음수 덧셈·뺄셈 &amp; x 방정식 실전 드릴</title>
+<style>
+  :root {
+    --bg: #f0f9ff;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --accent: #0d9488;
+    --danger: #dc2626;
+    --warn: #d97706;
+    --ok: #16a34a;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, #0369a1, #0284c7, #0d9488);
+    color: #fff;
+    padding: 14px 16px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 3px 12px rgba(2,132,199,.25);
+  }
+  .hdr-top {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hdr-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .nav-pill {
+    color: #fff;
+    text-decoration: none;
+    background: rgba(255,255,255,.18);
+    padding: 7px 11px;
+    border-radius: 10px;
+    font-size: .83rem;
+    font-weight: 700;
+  }
+  .hdr-title { font-size: 1.1rem; font-weight: 800; }
+  .hdr-sub { font-size: .78rem; opacity: .92; }
+  .hdr-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .hdr-btn {
+    background: rgba(255,255,255,.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.32);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hdr-btn.active { background: #fff; color: var(--primary-dark); }
+
+  .wrap { max-width: 820px; margin: 14px auto 0; padding: 0 14px; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 1.28rem; font-weight: 900; line-height: 1.15; }
+  .stat-lbl { font-size: .74rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .c-blue { color: var(--primary); }
+  .c-ok { color: var(--ok); }
+  .c-warn { color: var(--warn); }
+  .c-bad { color: var(--danger); }
+
+  .cheat-wrap {
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .cheat-hdr {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .9rem;
+    font-weight: 800;
+    color: #78350f;
+    cursor: pointer;
+    text-align: left;
+  }
+  .cheat-body {
+    display: none;
+    padding: 0 14px 14px;
+    font-size: .86rem;
+    color: #451a03;
+    line-height: 1.55;
+  }
+  .cheat-wrap.open .cheat-body { display: block; }
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .cheat-card {
+    background: #fff;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .cheat-card b { display: block; color: #92400e; margin-bottom: 4px; font-size: .85rem; }
+
+  .mode-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .mode-btn {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: .84rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .mode-btn.active {
+    background: #0f172a;
+    color: #fff;
+    border-color: #0f172a;
+  }
+  .mode-btn.wrong-btn {
+    border-color: #fca5a5;
+    color: #b91c1c;
+    background: #fef2f2;
+  }
+  .mode-btn.wrong-btn.active {
+    background: #dc2626;
+    color: #fff;
+    border-color: #dc2626;
+  }
+
+  .drill-card {
+    background: var(--card);
+    border: 2px solid #bae6fd;
+    border-radius: 20px;
+    padding: 20px 18px;
+    box-shadow: 0 8px 24px rgba(2,132,199,.10);
+  }
+  .drill-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: #e0f2fe;
+    color: var(--primary-dark);
+  }
+  .q-de {
+    font-size: .86rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .q-ko {
+    font-size: .88rem;
+    font-weight: 700;
+    color: #92400e;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    border-radius: 10px;
+    padding: 6px 10px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .expr-box {
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: .5px;
+    text-align: center;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 20px 14px;
+    margin: 8px 0 14px;
+    color: #0f172a;
+    word-break: break-word;
+  }
+  .ans-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .sign-btn {
+    flex: 0 0 58px;
+    border: 2px solid #94a3b8;
+    background: #f1f5f9;
+    color: #0f172a;
+    border-radius: 14px;
+    font-size: 1.35rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .sign-btn:active { background: #e2e8f0; }
+  .ans-input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    text-align: center;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    outline: none;
+  }
+  .ans-input:focus { border-color: var(--primary); }
+  .submit-btn {
+    flex: 0 0 auto;
+    border: 0;
+    background: linear-gradient(135deg, #0284c7, #0d9488);
+    color: #fff;
+    border-radius: 14px;
+    padding: 0 20px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .sub-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .result-box {
+    margin-top: 14px;
+    border-radius: 16px;
+    padding: 14px;
+    display: none;
+  }
+  .result-box.show { display: block; }
+  .result-ok { background: #f0fdf4; border: 2px solid #86efac; }
+  .result-bad { background: #fef2f2; border: 2px solid #fca5a5; }
+  .res-title { font-size: 1.05rem; font-weight: 900; margin-bottom: 8px; }
+  .result-ok .res-title { color: #15803d; }
+  .result-bad .res-title { color: #b91c1c; }
+
+  .step-list {
+    display: grid;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .step-item {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: .9rem;
+    line-height: 1.48;
+  }
+  .step-de { font-weight: 800; color: #0f172a; }
+  .step-ko { font-size: .84rem; color: #92400e; margin-top: 2px; font-weight: 700; }
+
+  .next-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: 0;
+    border-radius: 14px;
+    background: #0f172a;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .scratch-wrap {
+    margin-top: 14px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    display: none;
+  }
+  .scratch-wrap.open { display: block; }
+  .scratch-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  canvas#scratchCanvas {
+    width: 100%;
+    height: 220px;
+    background: #fff;
+    background-image:
+      linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+      linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+    background-size: 24px 24px;
+    border: 1.5px solid #94a3b8;
+    border-radius: 12px;
+    touch-action: none;
+    display: block;
+  }
+
+  @media (max-width: 560px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .expr-box { font-size: 1.42rem; }
+    .ans-row { flex-wrap: wrap; }
+    .submit-btn { width: 100%; padding: 13px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-top">
+    <div class="hdr-left">
+      <a class="nav-pill" href="./index.html">← 허브로</a>
+      <a class="nav-pill" href="./mathe-5-anki.html?tag=Mathe_Kapitel_2">📘 2단원 Anki</a>
+      <div>
+        <div class="hdr-title">🔥 2단원 음수 덧셈·뺄셈 &amp; x 방정식 드릴</div>
+        <div class="hdr-sub">Lambacher Schweizer 5 · Kap. II 실전 계산 + 한독 엄마 보조 해설</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="hdr-btn active" id="btnToggleKo" type="button">🇰🇷 엄마 보조 ON</button>
+      <button class="hdr-btn" id="btnToggleScratch" type="button">✏️ 연습장</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats-grid">
+    <div class="stat-box"><div class="stat-num c-blue" id="stSolved">0</div><div class="stat-lbl">오늘 푼 문제</div></div>
+    <div class="stat-box"><div class="stat-num c-ok" id="stAcc">0%</div><div class="stat-lbl">정답률</div></div>
+    <div class="stat-box"><div class="stat-num c-warn" id="stCombo">0</div><div class="stat-lbl">연속 정답</div></div>
+    <div class="stat-box"><div class="stat-num c-bad" id="stWrong">0</div><div class="stat-lbl">오답 보관함</div></div>
+  </div>
+
+  <div class="cheat-wrap open" id="cheatWrap">
+    <button class="cheat-hdr" id="btnCheat" type="button">
+      <span>📌 엄마 보조 핵심 공식 치트시트 (부호 바꾸기 &amp; 방정식 역연산)</span>
+      <span id="cheatArrow">▲ 접기</span>
+    </button>
+    <div class="cheat-body">
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <b>1. 괄호 부호 바꾸기 4공식</b>
+          +(+) → <b>+</b> &nbsp;|&nbsp; −(−) → <b>+</b> (마이너스 둘이면 플러스!)<br>
+          +(−) → <b>−</b> &nbsp;|&nbsp; −(+) → <b>−</b> (부호 다르면 마이너스!)
+        </div>
+        <div class="cheat-card">
+          <b>2. 음수 덧셈 규칙</b>
+          • <b>같은 부호:</b> 숫자끼리 더하고 공통 부호 붙이기<br>
+          • <b>다른 부호:</b> 큰 수에서 작은 수 빼고 큰 쪽 부호
+        </div>
+        <div class="cheat-card">
+          <b>3. 방정식 역연산 (거꾸로 계산)</b>
+          • x + a = b → <b>x = b − a</b><br>
+          • x − a = b → <b>x = b + a</b><br>
+          • a − x = b → <b>x = a − b</b> (빼는 수 구하기!)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mode-bar" id="modeBar">
+    <button class="mode-btn active" data-mode="add" type="button">① 음수 덧셈</button>
+    <button class="mode-btn" data-mode="sub" type="button">② 음수 뺄셈</button>
+    <button class="mode-btn" data-mode="term" type="button">③ 괄호·연속 계산</button>
+    <button class="mode-btn" data-mode="eq" type="button">④ x 방정식</button>
+    <button class="mode-btn" data-mode="teste" type="button">⑤ 교과서 S.69 실전 10제</button>
+    <button class="mode-btn wrong-btn" data-mode="wrong" type="button" id="btnWrongMode">🔥 오답 격파실 (<span id="wrongBadge">0</span>)</button>
+  </div>
+
+  <div class="drill-card" id="drillBox"></div>
+
+  <div class="scratch-wrap" id="scratchWrap">
+    <div class="scratch-bar">
+      <span>✏️ 애플펜슬 / 손글씨 계산 연습장</span>
+      <div style="display:flex;gap:6px;">
+        <button class="mini-btn" id="btnPenBlack" type="button">검정</button>
+        <button class="mini-btn" id="btnPenBlue" type="button">파랑</button>
+        <button class="mini-btn" id="btnPenClear" type="button">지우기</button>
+      </div>
+    </div>
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = "kinder_mathe5_kap2_drill_v1";
+
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+
+function loadState() {
+  const def = {
+    mode: "add",
+    showKo: true,
+    todayDay: todayStr(),
+    solved: 0,
+    correct: 0,
+    combo: 0,
+    wrongList: []
+  };
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return def;
+    const st = Object.assign(def, JSON.parse(raw));
+    if (!Array.isArray(st.wrongList)) st.wrongList = [];
+    if (st.todayDay !== todayStr()) {
+      st.todayDay = todayStr();
+      st.solved = 0;
+      st.correct = 0;
+      st.combo = 0;
+    }
+    return st;
+  } catch (e) {
+    return def;
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+let state = loadState();
+let currentProblem = null;
+let checked = false;
+let testeIdx = 0;
+
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+function fmtSigned(n) {
+  return n >= 0 ? `(+${n})` : `(−${Math.abs(n)})`;
+}
+function fmtNum(n) {
+  return n < 0 ? `−${Math.abs(n)}` : `${n}`;
+}
+
+function genAddProblem() {
+  const sameSign = Math.random() < 0.45;
+  let a, b;
+  if (sameSign) {
+    a = -randInt(6, 89);
+    b = -randInt(6, 89);
+  } else {
+    a = randInt(8, 95);
+    b = -randInt(8, 95);
+    if (Math.random() < 0.5) [a, b] = [b, a];
+  }
+  const ans = a + b;
+  const absA = Math.abs(a), absB = Math.abs(b);
+  let steps;
+  if ((a < 0 && b < 0) || (a >= 0 && b >= 0)) {
+    const sign = a < 0 ? "−" : "+";
+    steps = [
+      {
+        de: `1. Gleiche Vorzeichen (${sign}): Beträge addieren → ${absA} + ${absB} = ${absA + absB}`,
+        ko: `1단계: 두 수의 부호가 같으므로 숫자끼리 더합니다 (${absA} + ${absB} = ${absA + absB}).`
+      },
+      {
+        de: `2. Gemeinsames Vorzeichen ${sign} geben → Ergebnis: ${fmtNum(ans)}`,
+        ko: `2단계: 공통 부호 '${sign}'를 그대로 붙이면 답은 ${fmtNum(ans)}입니다.`
+      }
+    ];
+  } else {
+    const big = Math.max(absA, absB), small = Math.min(absA, absB);
+    const bigSign = (absA >= absB ? a : b) < 0 ? "−" : "+";
+    steps = [
+      {
+        de: `1. Verschiedene Vorzeichen: kleineren Betrag vom größeren subtrahieren → ${big} − ${small} = ${big - small}`,
+        ko: `1단계: 부호가 서로 다르므로 큰 수 ${big}에서 작은 수 ${small}을 뺍니다 (= ${big - small}).`
+      },
+      {
+        de: `2. Vorzeichen der Zahl mit größerem Betrag (${bigSign}) → Ergebnis: ${fmtNum(ans)}`,
+        ko: `2단계: 절댓값이 더 큰 쪽의 부호 '${bigSign}'를 붙이면 답은 ${fmtNum(ans)}입니다.`
+      }
+    ];
+  }
+  return {
+    id: `add_${a}_${b}`,
+    tagLabel: "① 음수 덧셈 (Addieren)",
+    promptDe: "Berechne den Summenwert:",
+    promptKo: "부호 규칙을 확인하고 두 수의 합을 구하세요.",
+    expr: `${fmtSigned(a)} + ${fmtSigned(b)} = ?`,
+    answer: ans,
+    steps
+  };
+}
+
+function genSubProblem() {
+  const a = (Math.random() < 0.6 ? -1 : 1) * randInt(8, 85);
+  const b = (Math.random() < 0.65 ? -1 : 1) * randInt(8, 85);
+  const ans = a - b;
+  const oppB = -b;
+  const oppStr = oppB >= 0 ? `(+${oppB})` : `(−${Math.abs(oppB)})`;
+  return {
+    id: `sub_${a}_${b}`,
+    tagLabel: "② 음수 뺄셈 (Subtrahieren)",
+    promptDe: "Schreibe zuerst als Summe (Gegenzahl addieren) und berechne:",
+    promptKo: "빼는 수의 부호를 반대로 바꿔 덧셈으로 고친 뒤 계산하세요.",
+    expr: `${fmtSigned(a)} − ${fmtSigned(b)} = ?`,
+    answer: ans,
+    steps: [
+      {
+        de: `1. Gegenzahl addieren: ${fmtSigned(a)} − ${fmtSigned(b)} = ${fmtSigned(a)} + ${oppStr}`,
+        ko: b < 0
+          ? `1단계: 마이너스 두 개(− −)는 플러스로 변신! ${fmtNum(a)} + ${Math.abs(b)}으로 바뀝니다.`
+          : `1단계: (+${b})를 빼는 것은 (−${b})를 더하는 것과 같습니다.`
+      },
+      {
+        de: `2. Berechnen: ${fmtNum(a)} ${oppB >= 0 ? "+" : "−"} ${Math.abs(oppB)} = ${fmtNum(ans)}`,
+        ko: `2단계: 계산하면 ${fmtNum(ans)}입니다.`
+      }
+    ]
+  };
+}
+
+function genTermProblem() {
+  const kind = randInt(1, 3);
+  if (kind === 1) {
+    // 괄호 생략: (+a) +/- (-b) 또는 (-a) - (-b)
+    const a = (Math.random() < 0.65 ? -1 : 1) * randInt(15, 95);
+    const b = -randInt(12, 85);
+    const op = Math.random() < 0.55 ? "−" : "+";
+    const ans = op === "−" ? a - b : a + b;
+    const simp = op === "−" ? `${fmtNum(a)} + ${Math.abs(b)}` : `${fmtNum(a)} − ${Math.abs(b)}`;
+    return {
+      id: `term1_${a}_${op}_${b}`,
+      tagLabel: "③ 괄호 생략 계산",
+      promptDe: "Schreibe vereinfacht ohne Klammern und berechne:",
+      promptKo: "괄호를 먼저 풀어서 간단히 만든 뒤 계산하세요.",
+      expr: `${fmtSigned(a)} ${op} ${fmtSigned(b)} = ?`,
+      answer: ans,
+      steps: [
+        {
+          de: `1. Klammern weglassen: ${fmtSigned(a)} ${op} ${fmtSigned(b)} = ${simp}`,
+          ko: op === "−"
+            ? `1단계: 맨 앞 괄호를 빼고 −(−)를 +로 바꾸면 ${simp}가 됩니다.`
+            : `1단계: +(−)는 −로 바뀌므로 ${simp}가 됩니다.`
+        },
+        {
+          de: `2. Ergebnis: ${simp} = ${fmtNum(ans)}`,
+          ko: `2단계: 계산 결과는 ${fmtNum(ans)}입니다.`
+        }
+      ]
+    };
+  } else if (kind === 2) {
+    // 양의 항·음의 항 묶기
+    const p1 = randInt(11, 45), p2 = randInt(11, 45);
+    const m1 = randInt(12, 55), m2 = randInt(12, 55);
+    const ans = (p1 + p2) - (m1 + m2);
+    const expr = `−${m1} + ${p1} − ${m2} + ${p2} = ?`;
+    return {
+      id: `term2_${m1}_${p1}_${m2}_${p2}`,
+      tagLabel: "③ 양의 항·음의 항 묶기",
+      promptDe: "Fasse Plusglieder und Minusglieder geschickt zusammen:",
+      promptKo: "+가 붙은 수끼리, −가 붙은 수끼리 먼저 모아서 계산해 보세요.",
+      expr,
+      answer: ans,
+      steps: [
+        {
+          de: `1. Plusglieder: ${p1} + ${p2} = ${p1 + p2} | Minusglieder: ${m1} + ${m2} = ${m1 + m2}`,
+          ko: `1단계: 양의 항(+): ${p1} + ${p2} = ${p1 + p2} / 음의 항(−): ${m1} + ${m2} = ${m1 + m2}`
+        },
+        {
+          de: `2. ${p1 + p2} − ${m1 + m2} = ${fmtNum(ans)}`,
+          ko: `2단계: ${p1 + p2}에서 ${m1 + m2}을 빼면 ${fmtNum(ans)}입니다.`
+        }
+      ]
+    };
+  } else {
+    // 중첩 괄호: (a + b) - [c + d]
+    const a = -randInt(20, 90), b = randInt(10, 60);
+    const c = -randInt(25, 95), d = -randInt(10, 50);
+    const left = a + b;
+    const right = c + d;
+    const ans = left - right;
+    return {
+      id: `term3_${a}_${b}_${c}_${d}`,
+      tagLabel: "③ 겹괄호 계산",
+      promptDe: "Berechne schrittweise (innere Klammern zuerst):",
+      promptKo: "앞 괄호와 뒤 대괄호 안을 먼저 각각 계산한 뒤 빼세요.",
+      expr: `(${fmtNum(a)} + ${b}) − [${fmtNum(c)} + (${fmtNum(d)})] = ?`,
+      answer: ans,
+      steps: [
+        {
+          de: `1. Klammern einzeln: (${fmtNum(a)} + ${b}) = ${fmtNum(left)} und [${fmtNum(c)} + (${fmtNum(d)})] = ${fmtNum(right)}`,
+          ko: `1단계: 앞 괄호 = ${fmtNum(left)}, 뒤 대괄호 = ${fmtNum(right)}`
+        },
+        {
+          de: `2. ${fmtNum(left)} − (${fmtNum(right)}) = ${fmtNum(left)} + ${Math.abs(right)} = ${fmtNum(ans)}`,
+          ko: `2단계: ${fmtNum(left)} − (${fmtNum(right)})는 부호가 바뀌어 ${fmtNum(left)} + ${Math.abs(right)} = ${fmtNum(ans)}입니다.`
+        }
+      ]
+    };
+  }
+}
+
+function genEqProblem() {
+  const kind = randInt(1, 5);
+  let a, b, x, expr, steps;
+  if (kind === 1) {
+    // x + a = b
+    a = randInt(12, 85);
+    b = -randInt(10, 85);
+    x = b - a;
+    expr = `x + ${a} = ${fmtNum(b)}  →  x = ?`;
+    steps = [
+      { de: `1. Umkehraufgabe: x = ${fmtNum(b)} − ${a}`, ko: `1단계: +${a}를 반대로 넘겨 뺍니다 → x = ${fmtNum(b)} − ${a}` },
+      { de: `2. x = ${fmtNum(x)}`, ko: `2단계: 음수끼리 합치면 x = ${fmtNum(x)}입니다.` }
+    ];
+  } else if (kind === 2) {
+    // -a + x = b
+    a = -randInt(8, 65);
+    b = randInt(5, 65);
+    x = b - a;
+    expr = `${fmtNum(a)} + x = ${b}  →  x = ?`;
+    steps = [
+      { de: `1. Umkehraufgabe: x = ${b} − (${fmtNum(a)}) = ${b} + ${Math.abs(a)}`, ko: `1단계: ${fmtNum(a)}를 넘겨 빼면 −(−)가 +로 바뀌어 ${b} + ${Math.abs(a)}가 됩니다.` },
+      { de: `2. x = ${fmtNum(x)}`, ko: `2단계: x = ${fmtNum(x)}입니다.` }
+    ];
+  } else if (kind === 3) {
+    // x - a = b
+    a = randInt(12, 65);
+    b = -randInt(5, 65);
+    x = b + a;
+    expr = `x − ${a} = ${fmtNum(b)}  →  x = ?`;
+    steps = [
+      { de: `1. Umkehraufgabe: x = ${fmtNum(b)} + ${a}`, ko: `1단계: −${a}를 거꾸로 더합니다 → x = ${fmtNum(b)} + ${a}` },
+      { de: `2. x = ${fmtNum(x)}`, ko: `2단계: 계산하면 x = ${fmtNum(x)}입니다.` }
+    ];
+  } else if (kind === 4) {
+    // a - x = b (a negative)
+    a = -randInt(15, 75);
+    b = (Math.random() < 0.5 ? 1 : -1) * randInt(10, 75);
+    x = a - b;
+    expr = `${fmtNum(a)} − x = ${fmtNum(b)}  →  x = ?`;
+    steps = [
+      { de: `1. Subtrahend gesucht: x = ${fmtNum(a)} − (${fmtNum(b)})`, ko: `1단계: 빼는 수 x를 구할 때는 앞의 수에서 결과를 뺍니다: x = ${fmtNum(a)} − (${fmtNum(b)})` },
+      { de: `2. x = ${fmtNum(a)} ${b < 0 ? "+" : "−"} ${Math.abs(b)} = ${fmtNum(x)}`, ko: `2단계: 계산하면 x = ${fmtNum(x)}입니다.` }
+    ];
+  } else {
+    // x - (-a) = -b
+    a = randInt(9, 45);
+    b = -randInt(5, 50);
+    x = b - a;
+    expr = `x − (−${a}) = ${fmtNum(b)}  →  x = ?`;
+    steps = [
+      { de: `1. Erst vereinfachen: x + ${a} = ${fmtNum(b)}`, ko: `1단계: 먼저 −(−${a})를 +${a}로 고칩니다: x + ${a} = ${fmtNum(b)}` },
+      { de: `2. Umkehraufgabe: x = ${fmtNum(b)} − ${a} = ${fmtNum(x)}`, ko: `2단계: 역연산으로 x = ${fmtNum(b)} − ${a} = ${fmtNum(x)}입니다.` }
+    ];
+  }
+  return {
+    id: `eq_${kind}_${a}_${b}`,
+    tagLabel: "④ x 방정식 (Gleichung)",
+    promptDe: "Bestimme die Lösung x der Gleichung:",
+    promptKo: "거꾸로 계산(역연산)해서 x 값을 구하세요.",
+    expr,
+    answer: x,
+    steps
+  };
+}
+
+const TESTE_S69 = [
+  {
+    id: "s69_1",
+    tagLabel: "⑤ 교과서 S.69 · 1번 b)",
+    promptDe: "Teste dich! S.69 Nr. 1b: Berechne.",
+    promptKo: "교과서 69쪽 실전문제: 두 음수의 차를 구하세요.",
+    expr: "−3647 − 2938 = ?",
+    answer: -6585,
+    steps: [
+      { de: "1. Als Summe: (−3647) + (−2938)", ko: "1단계: 두 수 모두 부호가 마이너스(−)이므로 절댓값끼리 더합니다." },
+      { de: "2. 3647 + 2938 = 6585 → −6585", ko: "2단계: 3647 + 2938 = 6585에 공통 부호 −를 붙이면 −6585입니다." }
+    ]
+  },
+  {
+    id: "s69_2",
+    tagLabel: "⑤ 교과서 S.69 · 1번 d)",
+    promptDe: "Teste dich! S.69 Nr. 1d: Berechne.",
+    promptKo: "교과서 69쪽 실전문제: 마이너스 빼기 마이너스에 주의하세요!",
+    expr: "−10827 − (−2435) = ?",
+    answer: -8392,
+    steps: [
+      { de: "1. Vereinfachen: −10827 + 2435", ko: "1단계: −(−2435)는 +2435로 바뀝니다." },
+      { de: "2. 10827 − 2435 = 8392 → −8392", ko: "2단계: 절댓값 차이 8392에 큰 수의 부호 −를 붙이면 −8392입니다." }
+    ]
+  },
+  {
+    id: "s69_3",
+    tagLabel: "⑤ 교과서 S.69 · 1번 h)",
+    promptDe: "Teste dich! S.69 Nr. 1h: Berechne.",
+    promptKo: "교과서 69쪽 실전문제: 부호가 다른 덧셈으로 바꿔 계산하세요.",
+    expr: "−30076 + (−2983) = ?",
+    answer: -33059,
+    steps: [
+      { de: "1. Gleiche Vorzeichen (−): 30076 + 2983", ko: "1단계: 같은 음수끼리의 덧셈이므로 절댓값을 더합니다." },
+      { de: "2. Ergebnis: −33059", ko: "2단계: 30076 + 2983 = 33059, 공통 부호 − → −33059" }
+    ]
+  },
+  {
+    id: "s69_4",
+    tagLabel: "⑤ 교과서 S.69 · 6번 a)",
+    promptDe: "Teste dich! S.69 Nr. 6a: Innere Klammern zuerst!",
+    promptKo: "교과서 69쪽 실전문제: 안쪽 괄호부터 순서대로 계산하세요.",
+    expr: "(−122 + 59) − [−817 + (−174)] = ?",
+    answer: 928,
+    steps: [
+      { de: "1. (−122 + 59) = −63 und [−817 + (−174)] = −991", ko: "1단계: 앞 괄호는 −63, 뒤 대괄호는 −991입니다." },
+      { de: "2. −63 − (−991) = −63 + 991 = 928", ko: "2단계: −63 + 991 = 928입니다." }
+    ]
+  },
+  {
+    id: "s69_5",
+    tagLabel: "⑤ 교과서 S.69 · 6번 b)",
+    promptDe: "Teste dich! S.69 Nr. 6b: Berechne.",
+    promptKo: "교과서 69쪽 실전문제: 앞 괄호와 뒤 괄호를 각각 계산하세요.",
+    expr: "(100 − 205) + (−39 + 24) = ?",
+    answer: -120,
+    steps: [
+      { de: "1. (100 − 205) = −105 und (−39 + 24) = −15", ko: "1단계: 앞 괄호는 −105, 뒤 괄호는 −15입니다." },
+      { de: "2. −105 + (−15) = −120", ko: "2단계: −105와 −15를 더하면 −120입니다." }
+    ]
+  },
+  {
+    id: "s69_6",
+    tagLabel: "⑤ 교과서 S.69 · 7번 a)",
+    promptDe: "Teste dich! S.69 Nr. 7a: Löse die Gleichung (x = □).",
+    promptKo: "교과서 69쪽 방정식: x − 31 = −17에서 x를 구하세요.",
+    expr: "x − 31 = −17  →  x = ?",
+    answer: 14,
+    steps: [
+      { de: "1. Umkehraufgabe: x = −17 + 31", ko: "1단계: −31을 반대로 넘겨 더합니다: −17 + 31" },
+      { de: "2. x = 14", ko: "2단계: 31 − 17 = 14" }
+    ]
+  },
+  {
+    id: "s69_7",
+    tagLabel: "⑤ 교과서 S.69 · 7번 b)",
+    promptDe: "Teste dich! S.69 Nr. 7b: Löse die Gleichung.",
+    promptKo: "교과서 69쪽 방정식: −9 + x = 21에서 x를 구하세요.",
+    expr: "−9 + x = 21  →  x = ?",
+    answer: 30,
+    steps: [
+      { de: "1. Umkehraufgabe: x = 21 − (−9) = 21 + 9", ko: "1단계: −9를 빼면 +9로 바뀝니다: 21 + 9" },
+      { de: "2. x = 30", ko: "2단계: x = 30" }
+    ]
+  },
+  {
+    id: "s69_8",
+    tagLabel: "⑤ 교과서 S.69 · 7번 c)",
+    promptDe: "Teste dich! S.69 Nr. 7c: Löse die Gleichung.",
+    promptKo: "교과서 69쪽 방정식: x + 72 = −54에서 x를 구하세요.",
+    expr: "x + 72 = −54  →  x = ?",
+    answer: -126,
+    steps: [
+      { de: "1. Umkehraufgabe: x = −54 − 72", ko: "1단계: +72를 넘겨 뺍니다: −54 − 72" },
+      { de: "2. x = −126", ko: "2단계: 54 + 72 = 126, 부호 − → x = −126" }
+    ]
+  },
+  {
+    id: "s69_9",
+    tagLabel: "⑤ 교과서 S.69 · 7번 g)",
+    promptDe: "Teste dich! S.69 Nr. 7g: Löse die Gleichung (x = □).",
+    promptKo: "교과서 69쪽 방정식: −65 − x = 91에서 x를 구하세요.",
+    expr: "−65 − x = 91  →  x = ?",
+    answer: -156,
+    steps: [
+      { de: "1. Subtrahend gesucht: x = −65 − 91", ko: "1단계: 빼는 수 x = 앞의 수(−65) − 결과(91)" },
+      { de: "2. x = −156", ko: "2단계: −65 − 91 = −156" }
+    ]
+  },
+  {
+    id: "s69_10",
+    tagLabel: "⑤ 교과서 S.69 · 7번 h)",
+    promptDe: "Teste dich! S.69 Nr. 7h: Löse die Gleichung (x = □).",
+    promptKo: "교과서 69쪽 방정식: −62 − x = −36에서 x를 구하세요.",
+    expr: "−62 − x = −36  →  x = ?",
+    answer: -26,
+    steps: [
+      { de: "1. Subtrahend gesucht: x = −62 − (−36) = −62 + 36", ko: "1단계: 빼는 수 x = −62 − (−36) = −62 + 36" },
+      { de: "2. x = −26", ko: "2단계: 62 − 36 = 26, 큰 쪽 부호 − → x = −26" }
+    ]
+  }
+];
+
+function nextProblem() {
+  checked = false;
+  if (state.mode === "add") currentProblem = genAddProblem();
+  else if (state.mode === "sub") currentProblem = genSubProblem();
+  else if (state.mode === "term") currentProblem = genTermProblem();
+  else if (state.mode === "eq") currentProblem = genEqProblem();
+  else if (state.mode === "teste") {
+    currentProblem = TESTE_S69[testeIdx % TESTE_S69.length];
+    testeIdx = (testeIdx + 1) % TESTE_S69.length;
+  } else if (state.mode === "wrong") {
+    currentProblem = state.wrongList.length ? state.wrongList[0] : null;
+  }
+  clearScratchIfOpen();
+  renderAll();
+}
+
+function escapeHtml(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function parseUserNum(val) {
+  const cleaned = String(val || "")
+    .trim()
+    .replace(/[−–—]/g, "-")
+    .replace(/\s+/g, "");
+  if (!/^[+-]?\d+$/.test(cleaned)) return null;
+  return parseInt(cleaned, 10);
+}
+
+function renderStats() {
+  document.getElementById("stSolved").textContent = state.solved;
+  const acc = state.solved ? Math.round((state.correct / state.solved) * 100) : 0;
+  document.getElementById("stAcc").textContent = `${acc}%`;
+  document.getElementById("stCombo").textContent = state.combo;
+  document.getElementById("stWrong").textContent = state.wrongList.length;
+  document.getElementById("wrongBadge").textContent = state.wrongList.length;
+
+  document.querySelectorAll(".mode-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mode === state.mode);
+  });
+  const koBtn = document.getElementById("btnToggleKo");
+  koBtn.textContent = state.showKo ? "🇰🇷 엄마 보조 ON" : "🇰🇷 엄마 보조 OFF";
+  koBtn.classList.toggle("active", state.showKo);
+}
+
+function renderDrill() {
+  const box = document.getElementById("drillBox");
+  if (!currentProblem) {
+    box.innerHTML = `
+      <div style="text-align:center;padding:24px 10px;">
+        <h2 style="margin:0 0 8px;color:#15803d;">🎉 오답 보관함이 비었습니다!</h2>
+        <p style="color:#475569;margin:0 0 16px;">틀렸던 문제를 모두 완벽하게 격파했습니다.</p>
+        <button class="submit-btn" style="padding:12px 20px;" id="btnBackEq" type="button">④ x 방정식 계속 풀기</button>
+      </div>
+    `;
+    document.getElementById("btnBackEq").onclick = () => {
+      state.mode = "eq";
+      saveState();
+      nextProblem();
+    };
+    return;
+  }
+
+  const koPrompt = state.showKo
+    ? `<div class="q-ko">🇰🇷 ${escapeHtml(currentProblem.promptKo)}</div>`
+    : "";
+
+  const stepsHtml = currentProblem.steps.map(st => `
+    <div class="step-item">
+      <div class="step-de">${escapeHtml(st.de)}</div>
+      ${state.showKo ? `<div class="step-ko">↳ ${escapeHtml(st.ko)}</div>` : ""}
+    </div>
+  `).join("");
+
+  box.innerHTML = `
+    <div class="drill-top">
+      <span class="badge">${escapeHtml(currentProblem.tagLabel)}</span>
+      ${state.mode === "teste" ? `<span class="badge" style="background:#fef3c7;color:#92400e;">${testeIdx === 0 ? 10 : testeIdx} / 10번</span>` : ""}
+    </div>
+    <div class="q-de">${escapeHtml(currentProblem.promptDe)}</div>
+    ${koPrompt}
+    <div class="expr-box">${escapeHtml(currentProblem.expr)}</div>
+    <div class="ans-row">
+      <button class="sign-btn" id="btnFlipSign" type="button" title="마이너스(-) 부호 붙이기/빼기">+/−</button>
+      <input class="ans-input" id="ansInput" type="text" inputmode="text" autocomplete="off" placeholder="정답 숫자 입력 (예: -26)">
+      <button class="submit-btn" id="btnCheck" type="button">채점하기</button>
+    </div>
+    <div class="sub-actions">
+      <button class="mini-btn" id="btnShowOnly" type="button">👀 풀이만 바로 보기</button>
+      <button class="mini-btn" id="btnSkip" type="button">⏭ 다른 문제</button>
+    </div>
+    <div class="result-box" id="resBox">
+      <div class="res-title" id="resTitle"></div>
+      <div class="step-list">${stepsHtml}</div>
+      <button class="next-btn" id="btnNext" type="button">다음 문제 풀기 (Enter) →</button>
+    </div>
+  `;
+
+  const inp = document.getElementById("ansInput");
+  inp.focus();
+
+  document.getElementById("btnFlipSign").onclick = () => {
+    const v = inp.value.trim();
+    if (v.startsWith("-") || v.startsWith("−")) inp.value = v.slice(1);
+    else inp.value = "-" + v;
+    inp.focus();
+  };
+
+  function submitCheck(forceRevealOnly) {
+    if (checked) {
+      nextProblem();
+      return;
+    }
+    const resBox = document.getElementById("resBox");
+    const resTitle = document.getElementById("resTitle");
+
+    if (forceRevealOnly) {
+      checked = true;
+      resBox.className = "result-box show result-bad";
+      resTitle.textContent = `💡 정답은 ${fmtNum(currentProblem.answer)} 입니다. 아래 2단계 풀이를 같이 읽어 보세요!`;
+      return;
+    }
+
+    const userVal = parseUserNum(inp.value);
+    if (userVal === null) {
+      alert("숫자(음수는 앞에 -)를 입력해 주세요!");
+      inp.focus();
+      return;
+    }
+
+    checked = true;
+    state.solved += 1;
+
+    if (userVal === currentProblem.answer) {
+      state.correct += 1;
+      state.combo += 1;
+      if (state.mode === "wrong") {
+        state.wrongList = state.wrongList.filter(w => w.id !== currentProblem.id);
+      }
+      resBox.className = "result-box show result-ok";
+      resTitle.textContent = `✅ 정답입니다! (${fmtNum(currentProblem.answer)})`;
+    } else {
+      state.combo = 0;
+      if (!state.wrongList.some(w => w.id === currentProblem.id)) {
+        state.wrongList.push(currentProblem);
+      }
+      resBox.className = "result-box show result-bad";
+      resTitle.textContent = `❌ 아쉽네요! 내 답: ${fmtNum(userVal)} → 정답: ${fmtNum(currentProblem.answer)} (오답 보관함에 저장됨)`;
+    }
+    saveState();
+    renderStats();
+  }
+
+  document.getElementById("btnCheck").onclick = () => submitCheck(false);
+  document.getElementById("btnShowOnly").onclick = () => submitCheck(true);
+  document.getElementById("btnSkip").onclick = nextProblem;
+  document.getElementById("btnNext").onclick = nextProblem;
+
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      submitCheck(false);
+    }
+  });
+}
+
+function renderAll() {
+  renderStats();
+  renderDrill();
+}
+
+document.querySelectorAll(".mode-btn").forEach(btn => {
+  btn.onclick = () => {
+    state.mode = btn.dataset.mode;
+    if (state.mode === "teste") testeIdx = 0;
+    saveState();
+    nextProblem();
+  };
+});
+
+document.getElementById("btnToggleKo").onclick = () => {
+  state.showKo = !state.showKo;
+  saveState();
+  renderAll();
+};
+
+document.getElementById("btnCheat").onclick = () => {
+  const wrap = document.getElementById("cheatWrap");
+  const open = wrap.classList.toggle("open");
+  document.getElementById("cheatArrow").textContent = open ? "▲ 접기" : "▼ 펼치기";
+};
+
+// Canvas scratchpad
+let penColor = "#0f172a";
+const canvas = document.getElementById("scratchCanvas");
+const ctx = canvas.getContext("2d");
+let drawing = false;
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width) return;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(220 * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+}
+function clearScratchIfOpen() {
+  if (document.getElementById("scratchWrap").classList.contains("open")) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+function getPt(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+canvas.addEventListener("pointerdown", e => {
+  drawing = true;
+  canvas.setPointerCapture(e.pointerId);
+  const p = getPt(e);
+  ctx.strokeStyle = penColor;
+  ctx.lineWidth = e.pointerType === "pen" ? 2.4 : 2.8;
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+});
+canvas.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  const p = getPt(e);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+});
+canvas.addEventListener("pointerup", () => { drawing = false; });
+canvas.addEventListener("pointercancel", () => { drawing = false; });
+
+document.getElementById("btnToggleScratch").onclick = () => {
+  const wrap = document.getElementById("scratchWrap");
+  const open = wrap.classList.toggle("open");
+  document.getElementById("btnToggleScratch").classList.toggle("active", open);
+  if (open) setTimeout(resizeCanvas, 20);
+};
+document.getElementById("btnPenBlack").onclick = () => { penColor = "#0f172a"; };
+document.getElementById("btnPenBlue").onclick = () => { penColor = "#0284c7"; };
+document.getElementById("btnPenClear").onclick = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); };
+
+nextProblem();
+</script>
+</body>
+</html>
