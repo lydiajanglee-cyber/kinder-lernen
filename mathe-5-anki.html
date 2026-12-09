@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>5. Klasse Gymnasium Bayern · Mathe Anki</title>
+<style>
+  :root {
+    --bg: #f0f9ff;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --accent: #0d9488;
+    --danger: #dc2626;
+    --warn: #d97706;
+    --ok: #16a34a;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, #0369a1, #0284c7, #0d9488);
+    color: #fff;
+    padding: 14px 16px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 3px 12px rgba(2,132,199,.25);
+  }
+  .hdr-top {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hdr-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .back-link {
+    color: #fff;
+    text-decoration: none;
+    background: rgba(255,255,255,.18);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: .85rem;
+    font-weight: 700;
+  }
+  .hdr-title { font-size: 1.12rem; font-weight: 800; }
+  .hdr-sub { font-size: .78rem; opacity: .92; }
+  .hdr-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .hdr-btn {
+    background: rgba(255,255,255,.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.32);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: .82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hdr-btn.active { background: #fff; color: var(--primary-dark); }
+
+  .wrap { max-width: 820px; margin: 14px auto 0; padding: 0 14px; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .stat-num { font-size: 1.3rem; font-weight: 900; line-height: 1.15; }
+  .stat-lbl { font-size: .74rem; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .c-due { color: var(--danger); }
+  .c-new { color: var(--primary); }
+  .c-done { color: var(--ok); }
+  .c-streak { color: var(--warn); }
+
+  .progress-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+  }
+  .prog-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .prog-track {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    width: 0%;
+    transition: width .25s ease;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-weight: 800;
+    font-size: .92rem;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .chapters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .chap-btn {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 99px;
+    padding: 6px 11px;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chap-btn.active {
+    background: #0f172a;
+    color: #fff;
+    border-color: #0f172a;
+  }
+
+  .flashcard {
+    background: var(--card);
+    border: 2px solid #bae6fd;
+    border-radius: 20px;
+    padding: 20px 18px;
+    box-shadow: 0 8px 24px rgba(2,132,199,.10);
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .fc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: .74rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: #e0f2fe;
+    color: var(--primary-dark);
+  }
+  .badge.state-new { background: #dbeafe; color: #1d4ed8; }
+  .badge.state-learning { background: #fef3c7; color: #b45309; }
+  .badge.state-review { background: #dcfce7; color: #15803d; }
+
+  .fc-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mini-btn {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 6px 10px;
+    font-size: .78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mini-btn.on { background: #e0f2fe; border-color: var(--primary); color: var(--primary-dark); }
+
+  .fc-question {
+    font-size: 1.28rem;
+    font-weight: 800;
+    line-height: 1.48;
+    color: #0f172a;
+    margin: 6px 0 10px;
+    word-break: keep-all;
+  }
+  .fc-hint {
+    display: inline-block;
+    background: #fefce8;
+    border: 1px solid #fde047;
+    color: #854d0e;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: .86rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .fc-divider {
+    border: 0;
+    border-top: 2px dashed #cbd5e1;
+    margin: 14px 0;
+  }
+  .fc-answer {
+    font-size: 1.06rem;
+    line-height: 1.62;
+    color: #0f172a;
+    background: #f8fafc;
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 14px;
+    white-space: pre-line;
+  }
+
+  .reveal-btn {
+    width: 100%;
+    margin-top: 16px;
+    padding: 15px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0284c7, #0d9488);
+    color: #fff;
+    font-size: 1.08rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(2,132,199,.22);
+  }
+  .rate-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .rate-btn {
+    border: 0;
+    border-radius: 14px;
+    padding: 12px 6px;
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .rate-btn span.r-lbl { font-size: .95rem; }
+  .rate-btn span.r-sub { font-size: .74rem; opacity: .92; font-weight: 700; }
+  .r-again { background: #dc2626; }
+  .r-hard { background: #d97706; }
+  .r-good { background: #16a34a; }
+  .r-easy { background: #0284c7; }
+
+  .scratch-wrap {
+    margin-top: 14px;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    display: none;
+  }
+  .scratch-wrap.open { display: block; }
+  .scratch-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  canvas#scratchCanvas {
+    width: 100%;
+    height: 220px;
+    background: #fff;
+    background-image:
+      linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+      linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+    background-size: 24px 24px;
+    border: 1.5px solid #94a3b8;
+    border-radius: 12px;
+    touch-action: none;
+    display: block;
+  }
+
+  .done-card {
+    background: #fff;
+    border: 2px solid #86efac;
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-align: center;
+  }
+  .done-card h2 { margin: 0 0 8px; font-size: 1.35rem; color: #15803d; }
+  .done-card p { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
+  .action-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: .95rem;
+  }
+  .btn-ghost {
+    background: #f1f5f9;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: .95rem;
+  }
+
+  .browse-box {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    font-size: .95rem;
+    margin-bottom: 12px;
+  }
+  .list-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+  }
+  .list-q { font-weight: 800; font-size: .96rem; margin-bottom: 4px; }
+  .list-a { font-size: .88rem; color: #334155; white-space: pre-line; line-height: 1.5; }
+  .list-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: .74rem;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .backup-bar {
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  @media (max-width: 560px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .rate-grid { grid-template-columns: repeat(2, 1fr); }
+    .fc-question { font-size: 1.12rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-top">
+    <div class="hdr-left">
+      <a class="back-link" href="./index.html">← 허브로</a>
+      <div>
+        <div class="hdr-title">📘 Mathe 5. Klasse Bayern · Anki</div>
+        <div class="hdr-sub">Lambacher Schweizer 5 완본 전체 · 간격반복(SM-2) 암기 카드</div>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button class="hdr-btn" id="btnToggleHint" type="button">🇰🇷 힌트 ON</button>
+      <button class="hdr-btn" id="btnToggleScratch" type="button">✏️ 연습장</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats-grid">
+    <div class="stat-box"><div class="stat-num c-due" id="stDue">0</div><div class="stat-lbl">오늘 복습</div></div>
+    <div class="stat-box"><div class="stat-num c-new" id="stNew">0</div><div class="stat-lbl">새 카드</div></div>
+    <div class="stat-box"><div class="stat-num c-done" id="stDone">0</div><div class="stat-lbl">오늘 완료</div></div>
+    <div class="stat-box"><div class="stat-num c-streak" id="stStreak">0일</div><div class="stat-lbl">연속 학습</div></div>
+  </div>
+
+  <div class="progress-card">
+    <div class="prog-row">
+      <span id="progLabel">선택 단원 숙련도</span>
+      <span id="progCount">0 / 0</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabStudy" type="button">🧠 오늘 암기하기</button>
+    <button class="tab-btn" id="tabBrowse" type="button">📖 전체 카드 검색 (<span id="totalBadge">0</span>)</button>
+  </div>
+
+  <div class="chapters" id="chapterBar"></div>
+
+  <div id="studyView"></div>
+
+  <div class="scratch-wrap" id="scratchWrap">
+    <div class="scratch-bar">
+      <span>✏️ 애플펜슬 / 손글씨 계산 연습장 (모눈종이)</span>
+      <div style="display:flex;gap:6px;">
+        <button class="mini-btn" id="btnPenBlack" type="button">검정</button>
+        <button class="mini-btn" id="btnPenBlue" type="button">파랑</button>
+        <button class="mini-btn" id="btnPenClear" type="button">지우기</button>
+      </div>
+    </div>
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+
+  <div id="browseView" style="display:none;">
+    <div class="browse-box">
+      <input class="search-input" id="searchInput" type="search" placeholder="독일어 용어, 한국어 뜻, 기호 검색 (예: Dreisatz, 넓이, Quersumme)...">
+      <div id="browseList"></div>
+    </div>
+  </div>
+
+  <div class="backup-bar">
+    <button class="mini-btn" id="btnExport" type="button">💾 학습 기록 내보내기</button>
+    <button class="mini-btn" id="btnImport" type="button">📂 기록 불러오기</button>
+    <input id="fileImport" type="file" accept=".json" style="display:none;">
+    <button class="mini-btn" id="btnReset" type="button" style="color:#b91c1c;">🗑 기록 초기화</button>
+  </div>
+</div>
+
+<script>
+const CHAPTERS = [{"tag": "Mathe_Kapitel_1", "label": "I. 자연수·정수", "de": "Natürliche und ganze Zahlen"}, {"tag": "Mathe_Kapitel_2", "label": "II. 덧셈·뺄셈", "de": "Addition und Subtraktion"}, {"tag": "Mathe_Kapitel_3", "label": "III. 도형·각", "de": "Geometrische Figuren & Winkel"}, {"tag": "Mathe_Kapitel_4", "label": "IV. 곱셈·나눗셈", "de": "Multiplikation, Division & Potenzen"}, {"tag": "Mathe_Kapitel_5", "label": "V. 단위·비례식", "de": "Größen, Dreisatz & Maßstab"}, {"tag": "Mathe_Kapitel_6", "label": "VI. 넓이·겉넓이", "de": "Flächen, Umfang, Netz & Quader"}, {"tag": "Mathe_Kapitel_Strategien", "label": "전략", "de": "Strategisch vorgehen"}, {"tag": "Mathe_Kapitel_Bezeichnungen", "label": "기호·표기", "de": "Mathematische Bezeichnungen"}];
+const CARDS = [{"id": "m5_001", "tag": "Mathe_Kapitel_1", "q": "Was sind Vorgänger und Nachfolger einer Zahl?", "hint": "앞의 수 / 다음 수", "a": "Vorgänger = die Zahl direkt davor, Nachfolger = die Zahl direkt danach.\nBsp.: 5 < 6 < 7 → 5 ist der Vorgänger von 6, 7 ist der Nachfolger von 6."}, {"id": "m5_002", "tag": "Mathe_Kapitel_1", "q": "Vorgänger und Nachfolger von 100 000?", "hint": "앞의 수·다음 수", "a": "Vorgänger: 99 999\nNachfolger: 100 001"}, {"id": "m5_003", "tag": "Mathe_Kapitel_1", "q": "Was bedeutet Dezimalsystem?", "hint": "십진법", "a": "Die einzelnen Ziffern einer Zahl haben unterschiedliche Bedeutung, je nachdem an welcher Stelle der Zahl sie stehen.\nBsp.: 732 hat 7 Hunderter, 3 Zehner, 2 Einer."}, {"id": "m5_004", "tag": "Mathe_Kapitel_1", "q": "Schreibe 273 mit H, Z, E.", "hint": "자릿값 표기", "a": "273: 2H 7Z 3E"}, {"id": "m5_005", "tag": "Mathe_Kapitel_1", "q": "Was ist die Quersumme einer Zahl?", "hint": "각 자리 숫자의 합", "a": "Die Summe ihrer Ziffern.\nBsp.: Quersumme von 147: 1 + 4 + 7 = 12"}, {"id": "m5_006", "tag": "Mathe_Kapitel_1", "q": "Kleinste dreistellige Zahl mit Quersumme 10?", "hint": "자리수 합", "a": "109\n(Hunderterziffer 1, Zehner- und Einerziffer zusammen 9 → Zehnerziffer 0)"}, {"id": "m5_007", "tag": "Mathe_Kapitel_1", "q": "Schreibe in Ziffern: dreihundert Milliarden zwanzig Millionen dreiundachtzigtausendvierhundertneunzig", "hint": "큰 수 쓰기", "a": "300 020 083 490"}, {"id": "m5_008", "tag": "Mathe_Kapitel_1", "q": "6000 Mio. km mit einer Zehnerpotenz?", "hint": "10의 거듭제곱", "a": "6000 Mio. km = 6 000 000 000 km = 6 · 1 000 000 000 km = 6 · 10⁹ km"}, {"id": "m5_009", "tag": "Mathe_Kapitel_1", "q": "40 Billionen km mit einer Zehnerpotenz?", "hint": "10의 거듭제곱", "a": "40 000 000 000 000 km = 4 · 10¹³ km"}, {"id": "m5_010", "tag": "Mathe_Kapitel_1", "q": "Was ist das Zweiersystem (Binärsystem)?", "hint": "이진법", "a": "Ein Stellenwertsystem mit der Grundzahl 2 – Grundlage für Computer.\nNur zwei Ziffern: 0 und 1.\nDer Wert verdoppelt sich von Stelle zu Stelle (im Zehnersystem: verzehnfacht)."}, {"id": "m5_011", "tag": "Mathe_Kapitel_1", "q": "(111)₂ im Zehnersystem?", "hint": "이진수 → 십진수", "a": "1 · 4 + 1 · 2 + 1 · 1 = 7\nMan sagt „eins eins eins im Zweiersystem“ (nicht: einhundertelf)."}, {"id": "m5_012", "tag": "Mathe_Kapitel_1", "q": "(1101)₂ im Zehnersystem?", "hint": "이진수 → 십진수", "a": "1 · 8 + 1 · 4 + 0 · 2 + 1 · 1 = 13"}, {"id": "m5_013", "tag": "Mathe_Kapitel_1", "q": "Was ist eine Zahlenmenge?", "hint": "수의 집합", "a": "Zahlen mit gemeinsamen Eigenschaften werden zu einer Menge zusammengefasst.\nGeschweifte Klammern (Mengenklammern) fassen sie zusammen: {2; 4; 6; 8; 10; 12; …}\nDie Pünktchen zeigen, dass es sinngemäß weitergeht."}, {"id": "m5_014", "tag": "Mathe_Kapitel_1", "q": "Was bedeuten ℕ und ℕ₀?", "hint": "자연수 집합", "a": "ℕ = {1; 2; 3; 4; …} Menge der natürlichen Zahlen\nℕ₀ = {0; 1; 2; 3; …} natürliche Zahlen mit der 0"}, {"id": "m5_015", "tag": "Mathe_Kapitel_1", "q": "Was ist ℤ?", "hint": "정수 집합", "a": "Die Menge der ganzen Zahlen: positive ganze Zahlen, negative ganze Zahlen und die 0.\nℤ = {…; −3; −2; −1; 0; 1; 2; 3; …}"}, {"id": "m5_016", "tag": "Mathe_Kapitel_1", "q": "Was bedeuten x ∈ M und x ∉ M?", "hint": "원소이다 / 원소가 아니다", "a": "x ∈ M: „x ist ein Element der Menge M“ (gehört zu M)\nx ∉ M: „x ist kein Element der Menge M“\nBsp.: 6 ∈ V(2); 19 ∉ V(2); 34 ∈ ℕ₀"}, {"id": "m5_017", "tag": "Mathe_Kapitel_1", "q": "Was ist V(2)?", "hint": "배수의 집합", "a": "Die Menge der Vielfachen der Zahl 2:\nV(2) = {2; 4; 6; 8; …}"}, {"id": "m5_018", "tag": "Mathe_Kapitel_1", "q": "Was ist T(30)?", "hint": "약수의 집합", "a": "Die Menge aller Zahlen, durch die 30 ohne Rest teilbar ist:\nT(30) = {1; 2; 3; 5; 6; 10; 15; 30}"}, {"id": "m5_019", "tag": "Mathe_Kapitel_1", "q": "Gib T(42) an.", "hint": "약수의 집합", "a": "T(42) = {1; 2; 3; 6; 7; 14; 21; 42}"}, {"id": "m5_020", "tag": "Mathe_Kapitel_1", "q": "Wann ist eine Zahl durch 2 teilbar?", "hint": "2의 배수 판별", "a": "Wenn ihre Einerziffer 0, 2, 4, 6 oder 8 ist.\nBsp.: 438 ist durch 2 teilbar, 5433 nicht."}, {"id": "m5_021", "tag": "Mathe_Kapitel_1", "q": "Wann ist eine Zahl durch 5 teilbar?", "hint": "5의 배수 판별", "a": "Wenn ihre Einerziffer 0 oder 5 ist.\nBsp.: 6755 und 460 sind durch 5 teilbar."}, {"id": "m5_022", "tag": "Mathe_Kapitel_1", "q": "Wann ist eine Zahl durch 10 teilbar?", "hint": "10의 배수 판별", "a": "Wenn ihre Einerziffer 0 ist.\nBsp.: 450 = 45 · 10"}, {"id": "m5_023", "tag": "Mathe_Kapitel_1", "q": "Wann ist eine Zahl durch 4 teilbar?", "hint": "4의 배수 판별", "a": "Wenn die aus den letzten beiden Ziffern gebildete Zahl durch 4 teilbar ist.\nBsp.: 548 ist durch 4 teilbar (48), 730 nicht (30)."}, {"id": "m5_024", "tag": "Mathe_Kapitel_1", "q": "Wann ist eine Zahl durch 3 teilbar?", "hint": "3의 배수 판별", "a": "Wenn ihre Quersumme durch 3 teilbar ist.\nBsp.: 7542: 7 + 5 + 4 + 2 = 18 → durch 3 teilbar"}, {"id": "m5_025", "tag": "Mathe_Kapitel_1", "q": "Wann ist eine Zahl durch 9 teilbar?", "hint": "9의 배수 판별", "a": "Wenn ihre Quersumme durch 9 teilbar ist.\nBsp.: 7542: 7 + 5 + 4 + 2 = 18 → durch 9 teilbar"}, {"id": "m5_026", "tag": "Mathe_Kapitel_1", "q": "Ist 6516 durch 4 teilbar?", "hint": "4의 배수 판별", "a": "Ja, weil 16 durch 4 teilbar ist."}, {"id": "m5_027", "tag": "Mathe_Kapitel_1", "q": "Ist 111 111 eine Primzahl?", "hint": "소수 판별", "a": "Nein. Die Quersumme ist 6, also ist 111 111 durch 3 teilbar."}, {"id": "m5_028", "tag": "Mathe_Kapitel_1", "q": "Was ist eine Primzahl?", "hint": "소수", "a": "Eine Zahl, die durch keine andere Zahl außer durch sich selbst und durch 1 teilbar ist.\nDie Zahl 1 ist keine Primzahl.\nBsp.: 101 ist eine Primzahl (nur Teiler 1 und 101)."}, {"id": "m5_029", "tag": "Mathe_Kapitel_1", "q": "Wie widerlegt man eine allgemeine Aussage?", "hint": "반례로 반박하기", "a": "Es genügt ein einziges Gegenbeispiel.\nBsp.: „Jede Zahl ist durch 2 teilbar, wenn ihre Quersumme durch 2 teilbar ist“ ist falsch – z. B. 11."}, {"id": "m5_030", "tag": "Mathe_Kapitel_1", "q": "Reichen zutreffende Beispiele als Beweis für eine allgemeine Aussage?", "hint": "예시만으로 증명?", "a": "Nein. Zutreffende Beispiele reichen nicht.\nBsp.: 4, 8, 44 haben Quersumme durch 4 teilbar und sind durch 4 teilbar – aber 13 (Quersumme 4) ist nicht durch 4 teilbar."}, {"id": "m5_031", "tag": "Mathe_Kapitel_1", "q": "Wie rundet man?", "hint": "반올림 규칙", "a": "Steht rechts von der Rundungsstelle eine 0, 1, 2, 3 oder 4 → abrunden.\nEine 5, 6, 7, 8 oder 9 → aufrunden."}, {"id": "m5_032", "tag": "Mathe_Kapitel_1", "q": "2329 auf Hunderter runden", "hint": "백의 자리 반올림", "a": "2329 ≈ 2300"}, {"id": "m5_033", "tag": "Mathe_Kapitel_1", "q": "7453 auf Hunderter runden", "hint": "백의 자리 반올림", "a": "7453 ≈ 7500"}, {"id": "m5_034", "tag": "Mathe_Kapitel_1", "q": "Welche Zahlen ergeben auf Zehner gerundet 2300?", "hint": "반올림 범위", "a": "2295, 2296, …, 2304"}, {"id": "m5_035", "tag": "Mathe_Kapitel_1", "q": "Worauf achtet man beim Zeichnen eines Zahlenstrahls?", "hint": "수직선 그리기", "a": "Die Abstände zwischen aufeinanderfolgenden natürlichen Zahlen müssen gleich groß sein."}, {"id": "m5_036", "tag": "Mathe_Kapitel_1", "q": "Was sind negative Zahlen?", "hint": "음수", "a": "Zahlen unter Null, mit Minuszeichen geschrieben, z. B. −3.\nDie natürlichen Zahlen (größer Null) sind positive Zahlen."}, {"id": "m5_037", "tag": "Mathe_Kapitel_1", "q": "Was ist eine Zahlengerade?", "hint": "수직선 – 음수 포함", "a": "Der Zahlenstrahl, erweitert um die Zahlen „unter Null“."}, {"id": "m5_038", "tag": "Mathe_Kapitel_1", "q": "Was sind Vorzeichen?", "hint": "부호", "a": "+ und −. Statt 3 kann man auch +3 schreiben.\nDie 0 ist weder positiv noch negativ und wird ohne Vorzeichen geschrieben."}, {"id": "m5_039", "tag": "Mathe_Kapitel_1", "q": "Wo liegen positive und negative Zahlen auf der Zahlengeraden?", "hint": "수직선 위치", "a": "Positive Zahlen rechts von der 0, negative Zahlen links von der 0."}, {"id": "m5_040", "tag": "Mathe_Kapitel_1", "q": "Wann gilt a < b auf der Zahlengeraden?", "hint": "크기 비교", "a": "Wenn a links von b liegt. Die weiter rechts liegende Zahl ist größer.\nBsp.: −4 < −2 < −1 < 0 < 3"}, {"id": "m5_041", "tag": "Mathe_Kapitel_1", "q": "Was ist größer: −4 oder −7?", "hint": "음수 비교", "a": "−4 > −7, denn −4 liegt rechts von −7."}, {"id": "m5_042", "tag": "Mathe_Kapitel_1", "q": "Vergleiche −3 und 13.", "hint": "음수·양수 비교", "a": "−3 < 13, denn eine negative Zahl ist stets kleiner als eine positive Zahl."}, {"id": "m5_043", "tag": "Mathe_Kapitel_1", "q": "Vergleiche −7361 und −7359.", "hint": "음수 비교", "a": "|−7361| > |−7359|, also hat −7361 einen größeren Abstand von 0.\nDaher: −7361 < −7359"}, {"id": "m5_044", "tag": "Mathe_Kapitel_1", "q": "Was ist die Gegenzahl?", "hint": "반대수", "a": "Die Zahl, die auf der Zahlengeraden bezüglich der 0 symmetrisch liegt.\nBsp.: 4 ist die Gegenzahl zu −4; −3 ist die Gegenzahl zu 3."}, {"id": "m5_045", "tag": "Mathe_Kapitel_1", "q": "Was ist der Betrag einer Zahl?", "hint": "절댓값", "a": "Der Abstand einer ganzen Zahl a von der 0. Schreibweise |a|.\n|−8| = 8; |+8| = 8; |0| = 0\nZahl und Gegenzahl haben den gleichen Betrag; |a| ist nie negativ."}, {"id": "m5_046", "tag": "Mathe_Kapitel_1", "q": "Was ist eine nicht negative Zahl?", "hint": "음이 아닌 수", "a": "Die positiven Zahlen und die Null zusammen."}, {"id": "m5_047", "tag": "Mathe_Kapitel_1", "q": "Was sind Koordinaten eines Punktes?", "hint": "좌표", "a": "Jeder Punkt im Koordinatensystem lässt sich durch ein Zahlenpaar beschreiben.\nBsp.: P(−3|2): −3 ist die x-Koordinate, 2 die y-Koordinate."}, {"id": "m5_048", "tag": "Mathe_Kapitel_2", "q": "Was bedeutet Addieren am Zahlenstrahl?", "hint": "덧셈 – 수직선", "a": "Nach rechts gehen.\nBsp.: 2 + 4 = 6 – von 2 aus 4 Einheiten nach rechts."}, {"id": "m5_049", "tag": "Mathe_Kapitel_2", "q": "Was bedeutet Subtrahieren am Zahlenstrahl?", "hint": "뺄셈 – 수직선", "a": "Nach links gehen.\nBsp.: 5 − 3 = 2 – von 5 aus 3 Einheiten nach links."}, {"id": "m5_050", "tag": "Mathe_Kapitel_2", "q": "Wie heißen die Teile von 2 + 4 = 6?", "hint": "덧셈 용어", "a": "2 = 1. Summand, 4 = 2. Summand, 6 = Wert der Summe.\n2 + 4 heißt Summe. Die Summanden werden addiert. Rechenart: Addition."}, {"id": "m5_051", "tag": "Mathe_Kapitel_2", "q": "Wie heißen die Teile von 5 − 3 = 2?", "hint": "뺄셈 용어", "a": "5 = Minuend, 3 = Subtrahend, 2 = Wert der Differenz.\n5 − 3 heißt Differenz. Der Subtrahend wird vom Minuenden subtrahiert. Rechenart: Subtraktion."}, {"id": "m5_052", "tag": "Mathe_Kapitel_2", "q": "Wie addiert man schriftlich?", "hint": "세로셈 덧셈", "a": "Zahlen so untereinander schreiben, dass Einer unter Einern, Zehner unter Zehnern usw. stehen.\nDann Einer, Zehner, Hunderter … addieren; Übertrag auf die nächste Stelle.\nBsp.: 3918 + 891 = 4809"}, {"id": "m5_053", "tag": "Mathe_Kapitel_2", "q": "Was ist eine Gleichung?", "hint": "방정식", "a": "Eine Aufgabe mit Platzhalter, z. B. x + 17 = 52 oder 13 − □ = 9.\nDie fehlende Zahl heißt Lösung der Gleichung."}, {"id": "m5_054", "tag": "Mathe_Kapitel_2", "q": "Wie löst man x + 17 = 52 mit der Umkehraufgabe?", "hint": "역연산", "a": "Umkehraufgabe: 52 − 17 = x\nLösung: x = 35"}, {"id": "m5_055", "tag": "Mathe_Kapitel_2", "q": "Löse x − 5 = 14.", "hint": "방정식", "a": "Umkehraufgabe: 14 + 5 = x → x = 19"}, {"id": "m5_056", "tag": "Mathe_Kapitel_2", "q": "Löse 13 − □ = 9.", "hint": "방정식", "a": "Umkehraufgabe: 13 − 9 = □ → □ = 4"}, {"id": "m5_057", "tag": "Mathe_Kapitel_2", "q": "Rechnen mit der Null: 18 + 0, 15 − 15, 29 − 0?", "hint": "0의 계산", "a": "18 + 0 = 18\n15 − 15 = 0\n29 − 0 = 29"}, {"id": "m5_058", "tag": "Mathe_Kapitel_2", "q": "Was ist ein Term?", "hint": "식", "a": "Ein Rechenausdruck aus Zahlen, Rechenoperationen und eventuell Klammern.\nStatt Zahlen können auch Platzhalter vorkommen.\nBsp.: 36 : (48 − 30);  (x + 5) : 3"}, {"id": "m5_059", "tag": "Mathe_Kapitel_2", "q": "Was legt die Art eines Terms fest?", "hint": "식의 종류", "a": "Die zuletzt ausgeführte Rechenart.\nBsp.: (35 − 7) + [(88 + 12) − 9] – der Term ist eine Summe."}, {"id": "m5_060", "tag": "Mathe_Kapitel_2", "q": "Rechenbaum und Gliederungsbaum – Unterschied?", "hint": "계산 나무 / 구조 나무", "a": "Rechenbaum: zeigt die Rechenschritte von oben nach unten.\nGliederungsbaum: umgekehrte Richtung – die Art des Terms steht oben."}, {"id": "m5_061", "tag": "Mathe_Kapitel_2", "q": "In welcher Reihenfolge berechnet man Terme mit Strichrechnungen?", "hint": "계산 순서", "a": "– Ohne Klammern: von links nach rechts.\n– Mit Klammern: zuerst das, was in der Klammer steht.\n– Innere Klammern zuerst.\nBsp.: (45 − 8) + [(76 + 32) − 9] = 37 + [108 − 9] = 37 + 99 = 136"}, {"id": "m5_062", "tag": "Mathe_Kapitel_2", "q": "30 − 20 + 5 und 30 − (20 + 5)?", "hint": "괄호의 효과", "a": "30 − 20 + 5 = 10 + 5 = 15\n30 − (20 + 5) = 30 − 25 = 5"}, {"id": "m5_063", "tag": "Mathe_Kapitel_2", "q": "Was ist eine Überschlagsrechnung?", "hint": "어림셈", "a": "Man ermittelt das Ergebnis ungefähr mit Zahlen, die man leicht im Kopf rechnen kann (Rundungsregeln nicht nötig). Gut zur Ergebniskontrolle.\nBsp.: 2407 + 1273 − 426 ≈ 2400 + 1300 − 400 = 3300 (exakt 3254)"}, {"id": "m5_064", "tag": "Mathe_Kapitel_2", "q": "Wie addiert man zwei ganze Zahlen mit gleichen Vorzeichen?", "hint": "같은 부호 덧셈", "a": "1. Beträge addieren.\n2. Der Summe das gemeinsame Vorzeichen geben.\nBsp.: (−6) + (−8) = −(6 + 8) = −14"}, {"id": "m5_065", "tag": "Mathe_Kapitel_2", "q": "Wie addiert man zwei ganze Zahlen mit verschiedenen Vorzeichen?", "hint": "다른 부호 덧셈", "a": "1. Den kleineren Betrag vom größeren subtrahieren.\n2. Vorzeichen des Summanden mit dem größeren Betrag.\nBsp.: 6 + (−8) = −(8 − 6) = −2;  (−6) + 8 = +(8 − 6) = 2"}, {"id": "m5_066", "tag": "Mathe_Kapitel_2", "q": "Was bedeutet Subtrahieren einer ganzen Zahl?", "hint": "정수의 뺄셈", "a": "Dasselbe wie Addieren ihrer Gegenzahl.\nBsp.: (−6) − 8 = (−6) + (−8) = −14\n(−6) − (−8) = (−6) + 8 = 2"}, {"id": "m5_067", "tag": "Mathe_Kapitel_2", "q": "Was sagt das Kommutativgesetz der Addition (KG)?", "hint": "덧셈의 교환법칙", "a": "In einer Summe darf man die Reihenfolge der Summanden vertauschen: a + b = b + a\nBsp.: −12 + 32 = 32 + (−12)"}, {"id": "m5_068", "tag": "Mathe_Kapitel_2", "q": "Was sagt das Assoziativgesetz der Addition (AG)?", "hint": "덧셈의 결합법칙", "a": "Bei mehr als zwei Summanden darf man Klammern beliebig setzen: (a + b) + c = a + (b + c)\nBsp.: [−19 + (−67)] + (−33) = −19 + [(−67) + (−33)]"}, {"id": "m5_069", "tag": "Mathe_Kapitel_2", "q": "Wie kann man Terme mit nur Strichrechnungen auffassen?", "hint": "합으로 보기", "a": "Stets als Summen.\nBsp.: 12 − 9 + 8 − 11 = 12 + (−9) + 8 + (−11)"}, {"id": "m5_070", "tag": "Mathe_Kapitel_2", "q": "Was beachtet man beim Vertauschen in mehrgliedrigen Summen?", "hint": "항 바꾸기", "a": "Die Glieder dürfen vertauscht werden – Vor- und Rechenzeichen müssen mitgenommen werden.\nBsp.: 9 − 15 + 31 = 9 + 31 − 15 = 40 − 15 = 25"}, {"id": "m5_071", "tag": "Mathe_Kapitel_2", "q": "(−985) − (−37) = ?", "hint": "정수 뺄셈", "a": "−985 + 37 = −948"}, {"id": "m5_072", "tag": "Mathe_Kapitel_2", "q": "−372 − (−34) − 12 = ?", "hint": "정수 계산", "a": "−372 + (+34) + (−12) = −350"}, {"id": "m5_073", "tag": "Mathe_Kapitel_3", "q": "Was ist eine Strecke?", "hint": "선분", "a": "Eine Strecke ist von zwei Punkten begrenzt."}, {"id": "m5_074", "tag": "Mathe_Kapitel_3", "q": "Was ist eine Halbgerade (Strahl)?", "hint": "반직선", "a": "Sie hat einen Anfangspunkt, aber keinen Endpunkt."}, {"id": "m5_075", "tag": "Mathe_Kapitel_3", "q": "Was ist eine Gerade?", "hint": "직선", "a": "Sie hat keinen Anfangspunkt und keinen Endpunkt.\n(Geraden und Halbgeraden haben deshalb keine Länge.)"}, {"id": "m5_076", "tag": "Mathe_Kapitel_3", "q": "Wie bezeichnet man Strecke, Halbgerade und Gerade?", "hint": "표기법", "a": "Strecke AB: AB mit Strich darüber; ihre Länge: |AB|\nHalbgerade mit Anfangspunkt F durch G: [FG\nGerade durch P und Q: PQ (z. B. g = PQ)\nPunkte: große Buchstaben (A, B, C …); Strecken, Halbgeraden, Geraden: kleine Buchstaben (g, h, k …)"}, {"id": "m5_077", "tag": "Mathe_Kapitel_3", "q": "Was bedeutet R ∈ h?", "hint": "점이 직선 위에 있다", "a": "Der Punkt R liegt auf der Geraden h (sprich: R ist Element von h).\nR ∉ g: R liegt nicht auf g."}, {"id": "m5_078", "tag": "Mathe_Kapitel_3", "q": "Wie viele gemeinsame Punkte können zwei verschiedene Geraden haben?", "hint": "교점", "a": "Höchstens einen – den Schnittpunkt der beiden Geraden."}, {"id": "m5_079", "tag": "Mathe_Kapitel_3", "q": "Wann sind zwei Geraden senkrecht zueinander?", "hint": "수직", "a": "Wenn sie einen rechten Winkel einschließen.\ng ist senkrecht (orthogonal) zu h; g ist eine Senkrechte oder ein Lot zu h.\nSchreibweise: g ⊥ h"}, {"id": "m5_080", "tag": "Mathe_Kapitel_3", "q": "Wann sind zwei Geraden parallel?", "hint": "평행", "a": "Wenn sie beide senkrecht zu einer dritten Geraden k sind.\nSchreibweise: g ∥ h\nParallelen haben keinen Schnittpunkt."}, {"id": "m5_081", "tag": "Mathe_Kapitel_3", "q": "Wie liegen waagerechte und lotrechte Linien zueinander?", "hint": "수평선·연직선", "a": "Sie sind zueinander senkrecht."}, {"id": "m5_082", "tag": "Mathe_Kapitel_3", "q": "Was ist der Abstand zweier Punkte P und Q?", "hint": "두 점 사이 거리", "a": "Die Länge |PQ| der Strecke PQ."}, {"id": "m5_083", "tag": "Mathe_Kapitel_3", "q": "Was ist der Abstand eines Punktes P von einer Geraden g?", "hint": "점과 직선 사이 거리", "a": "Die Länge der zu g senkrechten Verbindungsstrecke von P bis g (Lotstrecke)."}, {"id": "m5_084", "tag": "Mathe_Kapitel_3", "q": "Was ist der Abstand zweier Parallelen g und h?", "hint": "평행선 사이 거리", "a": "Die Länge einer zu g und h senkrechten Verbindungsstrecke."}, {"id": "m5_085", "tag": "Mathe_Kapitel_3", "q": "Was ist ein Kreis?", "hint": "원", "a": "Alle Punkte eines Kreises haben von seinem Mittelpunkt den gleichen Abstand. Dieser Abstand heißt Radius.\nSchreibweise: k(M; r) – Kreis um M mit Radius r.\nP ∈ k(M; r): P liegt auf dem Kreis."}, {"id": "m5_086", "tag": "Mathe_Kapitel_3", "q": "Ein Kreis hat den Radius 2 cm. Wie groß ist der Durchmesser?", "hint": "지름", "a": "4 cm"}, {"id": "m5_087", "tag": "Mathe_Kapitel_3", "q": "Sekante, Passante, Tangente – was ist was?", "hint": "할선 / 만나지 않는 직선 / 접선", "a": "Sekante: schneidet den Kreis in genau zwei Punkten.\nPassante: hat keinen Punkt mit dem Kreis gemeinsam.\nTangente: berührt den Kreis, genau ein gemeinsamer Punkt."}, {"id": "m5_088", "tag": "Mathe_Kapitel_3", "q": "Wie steht eine Tangente zum Radius?", "hint": "접선과 반지름", "a": "Sie steht senkrecht auf der Verbindungsstrecke von Berührpunkt und Kreismittelpunkt."}, {"id": "m5_089", "tag": "Mathe_Kapitel_3", "q": "Wie viele Schnittpunkte können zwei unterschiedliche Kreise haben?", "hint": "두 원의 교점", "a": "Keinen, einen oder zwei."}, {"id": "m5_090", "tag": "Mathe_Kapitel_3", "q": "Wie entsteht ein Winkel?", "hint": "각", "a": "Man dreht eine Halbgerade um ihren Anfangspunkt S.\nS heißt Scheitel, g und h heißen Schenkel des Winkels."}, {"id": "m5_091", "tag": "Mathe_Kapitel_3", "q": "Wie bezeichnet man Winkel?", "hint": "각의 표기", "a": "∢(g, h) – lies: Winkel g, h – oder ∢ASB (A liegt auf dem 1. Schenkel, dann Scheitel S, dann B).\nOft mit griechischen Buchstaben: α, β, γ, δ, ε, φ … z. B. α = ∢ASB = 30°"}, {"id": "m5_092", "tag": "Mathe_Kapitel_3", "q": "In welche Richtung wird bei Winkeln gedreht?", "hint": "회전 방향", "a": "Entgegen dem Uhrzeigersinn.\nBei ∢(g, h) beginnt die Drehung bei g und endet bei h."}, {"id": "m5_093", "tag": "Mathe_Kapitel_3", "q": "Worin misst man die Größe eines Winkels?", "hint": "각의 단위", "a": "In Grad (°), mit einer Kreisskala.\nDie Größe gibt an, wie weit man den 1. Schenkel drehen muss, um ihn in den 2. zu überführen."}, {"id": "m5_094", "tag": "Mathe_Kapitel_3", "q": "Viertel-, Halb- und Volldrehung in Grad?", "hint": "회전과 각도", "a": "Vierteldrehung: 90° (rechter Winkel)\nHalbdrehung: 180°\nVolldrehung: 360°"}, {"id": "m5_095", "tag": "Mathe_Kapitel_3", "q": "Welche Winkelarten gibt es?", "hint": "각의 종류", "a": "spitz: kleiner als 90°\nrecht: 90°\nstumpf: zwischen 90° und 180°\ngestreckt: 180°\nüberstumpf: zwischen 180° und 360°\nVollwinkel: 360°"}, {"id": "m5_096", "tag": "Mathe_Kapitel_3", "q": "Welche Skala am Geodreieck benutzt man?", "hint": "각도기 눈금", "a": "Die Skala, die beim ersten Schenkel mit 0° beginnt."}, {"id": "m5_097", "tag": "Mathe_Kapitel_3", "q": "Wie misst man einen überstumpfen Winkel mit dem Geodreieck?", "hint": "우각 재기", "a": "1. Möglichkeit: in 180° + Rest zerlegen, z. B. α = 180° + 55° = 235°\n2. Möglichkeit: den Winkel messen, der zum Vollwinkel fehlt, z. B. α = 360° − 125° = 235°"}, {"id": "m5_098", "tag": "Mathe_Kapitel_3", "q": "Was ist ein Trapez?", "hint": "사다리꼴", "a": "Ein Viereck mit zwei parallelen Seiten."}, {"id": "m5_099", "tag": "Mathe_Kapitel_3", "q": "Was ist ein Parallelogramm?", "hint": "평행사변형", "a": "Ein Viereck, bei dem die gegenüberliegenden Seiten jeweils parallel sind."}, {"id": "m5_100", "tag": "Mathe_Kapitel_3", "q": "Was ist ein Rechteck?", "hint": "직사각형", "a": "Ein Parallelogramm mit rechten Winkeln."}, {"id": "m5_101", "tag": "Mathe_Kapitel_3", "q": "Was ist eine Raute?", "hint": "마름모", "a": "Ein Viereck, bei dem die gegenüberliegenden Seiten jeweils parallel und alle Seiten gleich lang sind."}, {"id": "m5_102", "tag": "Mathe_Kapitel_3", "q": "Was ist ein Quadrat?", "hint": "정사각형", "a": "Eine Raute mit rechten Winkeln."}, {"id": "m5_103", "tag": "Mathe_Kapitel_3", "q": "Was ist ein Drachenviereck?", "hint": "연꼴", "a": "Ein Viereck, das symmetrisch zu einer seiner Diagonalen ist."}, {"id": "m5_104", "tag": "Mathe_Kapitel_3", "q": "Was ist ein gleichschenkliges Trapez bzw. Dreieck?", "hint": "이등변 사다리꼴·삼각형", "a": "Hat ein Trapez oder Dreieck eine Symmetrieachse, sind die Schenkel gleich lang → gleichschenklig."}, {"id": "m5_105", "tag": "Mathe_Kapitel_3", "q": "Ist jede Raute ein Parallelogramm? Ist jedes Parallelogramm eine Raute?", "hint": "포함 관계", "a": "Jede Raute ist ein Parallelogramm: gegenüberliegende Seiten parallel – Raute ist ein spezielles Parallelogramm.\nNicht jedes Parallelogramm ist eine Raute: nicht alle vier Seiten müssen gleich lang sein."}, {"id": "m5_106", "tag": "Mathe_Kapitel_3", "q": "Ist jedes Quadrat eine Raute?", "hint": "정사각형과 마름모", "a": "Ja. Jedes Quadrat hat vier gleich lange Seiten und ist somit eine Raute."}, {"id": "m5_107", "tag": "Mathe_Kapitel_3", "q": "Ist jedes Rechteck ein Trapez?", "hint": "직사각형과 사다리꼴", "a": "Ja. In jedem Rechteck sind die gegenüberliegenden Seiten parallel – also ist es ein Trapez."}, {"id": "m5_108", "tag": "Mathe_Kapitel_3", "q": "Kann ein Viereck zu mehreren Vierecksarten gehören?", "hint": "여러 종류", "a": "Ja, meist. Z. B. ist eine Raute auch ein Parallelogramm und ein Trapez."}, {"id": "m5_109", "tag": "Mathe_Kapitel_3", "q": "Wie bezeichnet man ein Viereck ABCD?", "hint": "사각형 이름 붙이기", "a": "Durch seine Eckpunkte; man durchläuft das Viereck dabei gegen den Uhrzeigersinn."}, {"id": "m5_110", "tag": "Mathe_Kapitel_4", "q": "Wie heißen die Teile von 3 · 7 = 21?", "hint": "곱셈 용어", "a": "3 = 1. Faktor, 7 = 2. Faktor, 21 = Wert des Produkts.\n3 · 7 heißt Produkt. Die Faktoren werden multipliziert. Rechenart: Multiplikation."}, {"id": "m5_111", "tag": "Mathe_Kapitel_4", "q": "Wie heißen die Teile von 21 : 7 = 3?", "hint": "나눗셈 용어", "a": "21 = Dividend, 7 = Divisor, 3 = Wert des Quotienten.\n21 : 7 heißt Quotient. Rechenart: Division."}, {"id": "m5_112", "tag": "Mathe_Kapitel_4", "q": "Wie schreibt man 7 + 7 + 7 kürzer?", "hint": "같은 수의 덧셈", "a": "7 + 7 + 7 = 3 · 7"}, {"id": "m5_113", "tag": "Mathe_Kapitel_4", "q": "Wie hängen Division und Multiplikation zusammen?", "hint": "역연산", "a": "Die Division ist die Umkehrung der Multiplikation.\nBsp.: 21 : 7 = 3, denn 3 · 7 = 21"}, {"id": "m5_114", "tag": "Mathe_Kapitel_4", "q": "Was ist 21 : 5?", "hint": "나머지", "a": "21 : 5 = 4 Rest 1"}, {"id": "m5_115", "tag": "Mathe_Kapitel_4", "q": "Was ergibt a · 0 und a · 1?", "hint": "0과 1의 곱셈", "a": "a · 0 = 0 · a = 0\na · 1 = 1 · a = a\nBsp.: 7 · 0 = 0;  6 · 1 = 6"}, {"id": "m5_116", "tag": "Mathe_Kapitel_4", "q": "Was ergibt a : 1 und 0 : a?", "hint": "0과 1의 나눗셈", "a": "a : 1 = a\n0 : a = 0 (für a ≠ 0)\nBsp.: 9 : 1 = 9;  0 : 5 = 0"}, {"id": "m5_117", "tag": "Mathe_Kapitel_4", "q": "Kann man durch 0 dividieren?", "hint": "0으로 나누기", "a": "Nein! Durch 0 kann man nicht dividieren.\n21 : 0 – es gibt keine Zahl, die mit 0 multipliziert 21 ergibt.\n0 : 0 wäre nicht eindeutig."}, {"id": "m5_118", "tag": "Mathe_Kapitel_4", "q": "Löse x · 7 = 112.", "hint": "방정식 – 역연산", "a": "Umkehraufgabe: 112 : 7 = x → x = 16"}, {"id": "m5_119", "tag": "Mathe_Kapitel_4", "q": "Löse x : 4 = 6.", "hint": "방정식 – 역연산", "a": "Umkehraufgabe: 6 · 4 = x → x = 24"}, {"id": "m5_120", "tag": "Mathe_Kapitel_4", "q": "Was gilt für den Rest bei der schriftlichen Division?", "hint": "나머지 규칙", "a": "Wenn die Division nicht aufgeht, bleibt ein Rest, der stets kleiner als der Divisor ist.\n(Die Verfahren funktionieren nur in Stellenwertsystemen, nicht z. B. bei römischen Zahlen.)"}, {"id": "m5_121", "tag": "Mathe_Kapitel_4", "q": "Wie vereinfacht man 56 000 : 800?", "hint": "끝자리 0 지우기", "a": "Bei Dividend und Divisor gleich viele Endnullen weglassen:\n56 000 : 800 = 560 : 8 = 70"}, {"id": "m5_122", "tag": "Mathe_Kapitel_4", "q": "Was sagen Klammerregel und Punkt-vor-Strich-Regel?", "hint": "괄호 우선 / 곱셈·나눗셈 우선", "a": "Klammerregel: Rechnungen in Klammern werden zuerst ausgeführt.\nPunkt vor Strich: · und : werden vor + und − ausgeführt."}, {"id": "m5_123", "tag": "Mathe_Kapitel_4", "q": "4 + 6 · 7 und (4 + 6) · 7?", "hint": "계산 순서", "a": "4 + 6 · 7 = 4 + 42 = 46\n(4 + 6) · 7 = 10 · 7 = 70"}, {"id": "m5_124", "tag": "Mathe_Kapitel_4", "q": "27 − (15 : 3) und (27 − 15) : 3?", "hint": "계산 순서", "a": "27 − (15 : 3) = 27 − 5 = 22\n(27 − 15) : 3 = 12 : 3 = 4"}, {"id": "m5_125", "tag": "Mathe_Kapitel_4", "q": "In welcher Reihenfolge rechnet man in Termen?", "hint": "전체 계산 순서", "a": "– Was in Klammern steht, wird zuerst berechnet.\n– Punktrechnung vor Strichrechnung.\n– Potenzieren vor Multiplizieren oder Dividieren.\nBsp.: 40 : (3 · 2³ − 16) + 6 = 40 : 8 + 6 = 11"}, {"id": "m5_126", "tag": "Mathe_Kapitel_4", "q": "Was bedeutet Potenzieren?", "hint": "거듭제곱", "a": "Mehrfaches Multiplizieren einer Zahl mit sich selbst: a · a · a · a · a = a⁵\nDer Exponent (hier 5) gibt an, wie oft die Basis a als Faktor auftritt.\nBsp.: 2 · 2 · 2 · 2 · 2 · 2 · 2 = 2⁷ = 128"}, {"id": "m5_127", "tag": "Mathe_Kapitel_4", "q": "(−3)⁴ und −3⁴?", "hint": "거듭제곱과 부호", "a": "(−3)⁴ = (−3) · (−3) · (−3) · (−3) = 81\n−3⁴ = −81"}, {"id": "m5_128", "tag": "Mathe_Kapitel_4", "q": "(−4)², −2³ und (−1)³?", "hint": "거듭제곱과 부호", "a": "(−4)² = (−4) · (−4) = +16\n−2³ = −2 · 2 · 2 = −8\n(−1)³ = (−1) · (−1) · (−1) = −1"}, {"id": "m5_129", "tag": "Mathe_Kapitel_4", "q": "4 · 10⁴ = ?", "hint": "10의 거듭제곱", "a": "4 · 10 000 = 40 000"}, {"id": "m5_130", "tag": "Mathe_Kapitel_4", "q": "Was bedeutet Faktorisieren?", "hint": "인수분해", "a": "Eine natürliche Zahl (keine Primzahl) als Produkt anderer natürlicher Zahlen darstellen.\nBsp.: 80 = 2 · 40 = 4 · 20 = 5 · 16 = 8 · 10"}, {"id": "m5_131", "tag": "Mathe_Kapitel_4", "q": "Wann ist eine Zahl vollständig faktorisiert?", "hint": "완전 인수분해", "a": "Wenn alle Faktoren Primzahlen sind. Egal wie man beginnt – es ergeben sich immer die gleichen Primfaktoren (eindeutig).\nBsp.: 80 = 2 · 2 · 2 · 2 · 5"}, {"id": "m5_132", "tag": "Mathe_Kapitel_4", "q": "Was ist die Primfaktorzerlegung?", "hint": "소인수분해", "a": "Jede natürliche Zahl größer als 1 ist entweder eine Primzahl oder lässt sich in ein Produkt aus Primzahlen zerlegen. Zu jeder Zahl gehört eine eindeutig festgelegte Primfaktorzerlegung.\nIn Potenzschreibweise: 80 = 2 · 2 · 2 · 2 · 5 = 2⁴ · 5"}, {"id": "m5_133", "tag": "Mathe_Kapitel_4", "q": "Primfaktorzerlegung von 20 und 48?", "hint": "소인수분해", "a": "20 = 4 · 5 = 2 · 2 · 5 = 2² · 5\n48 = 6 · 8 = 2 · 3 · 2 · 2 · 2 = 2⁴ · 3"}, {"id": "m5_134", "tag": "Mathe_Kapitel_4", "q": "Primfaktorzerlegung von 720?", "hint": "소인수분해", "a": "720 = 72 · 10 = 8 · 9 · 2 · 5 = 2⁴ · 3² · 5"}, {"id": "m5_135", "tag": "Mathe_Kapitel_4", "q": "Wie multipliziert/dividiert man zwei ganze Zahlen?", "hint": "부호 규칙", "a": "1. Beträge multiplizieren (dividieren).\n2. Gleiche Vorzeichen → +, verschiedene Vorzeichen → −.\nBsp.: (−8) · (−4) = 32;  (−12) · 4 = −48;  (−8) : (−4) = 2;  12 : (−4) = −3"}, {"id": "m5_136", "tag": "Mathe_Kapitel_4", "q": "(−24) : (−1) und −30 : 5?", "hint": "정수 나눗셈", "a": "(−24) : (−1) = 24\n−30 : 5 = −6"}, {"id": "m5_137", "tag": "Mathe_Kapitel_4", "q": "Was sagen KG und AG der Multiplikation?", "hint": "곱셈의 교환·결합법칙", "a": "KG: a · b = b · a\nAG: (a · b) · c = a · (b · c)\nBsp.: (−5) · 17 · (−20) = (−5) · (−20) · 17"}, {"id": "m5_138", "tag": "Mathe_Kapitel_4", "q": "Was sagt das Distributivgesetz (DG)?", "hint": "분배법칙", "a": "(a + b) · c = a · c + b · c\n(a + b) : c = a : c + b : c (für c ≠ 0)\nBsp.: (−4) · (8 + 10) = (−4) · 8 + (−4) · 10"}, {"id": "m5_139", "tag": "Mathe_Kapitel_4", "q": "Berechne 8 · 13 + 8 · 27 geschickt.", "hint": "분배법칙 – 묶기", "a": "8 · (13 + 27) = 8 · 40 = 320 (Ausklammern)"}, {"id": "m5_140", "tag": "Mathe_Kapitel_4", "q": "Berechne −32 · 99 vorteilhaft.", "hint": "분배법칙", "a": "−32 · (100 − 1) = −3200 + 32 = −3168 (DG)"}, {"id": "m5_141", "tag": "Mathe_Kapitel_4", "q": "Berechne (6300 + 360 − 27) : 9 vorteilhaft.", "hint": "분배법칙 – 나눗셈", "a": "6300 : 9 + 360 : 9 − 27 : 9 = 700 + 40 − 3 = 737"}, {"id": "m5_142", "tag": "Mathe_Kapitel_4", "q": "Wozu dient ein Baumdiagramm?", "hint": "수형도", "a": "Wenn man mehrmals hintereinander auswählen oder entscheiden muss: Die Gesamtzahl aller Möglichkeiten ist die Anzahl der verschiedenen Wege durch den Baum."}, {"id": "m5_143", "tag": "Mathe_Kapitel_4", "q": "Was ist das Zählprinzip?", "hint": "곱의 법칙", "a": "Bei einem „regelmäßigen“ Baumdiagramm erhält man die Gesamtzahl durch Multiplikation der Anzahlen der Möglichkeiten bei den Einzelentscheidungen.\nBsp.: 2 T-Shirts und 2 Hosen → 2 · 2 = 4 Möglichkeiten"}, {"id": "m5_144", "tag": "Mathe_Kapitel_4", "q": "Wann darf man das Zählprinzip nicht verwenden?", "hint": "곱의 법칙 조건", "a": "Bei einem unregelmäßigen Baumdiagramm – dann muss man die Wege abzählen."}, {"id": "m5_145", "tag": "Mathe_Kapitel_4", "q": "4 T-Shirts, 2 Hosen, 3 Pullover – wie viele Kombinationen?", "hint": "경우의 수", "a": "4 · 2 · 3 = 24"}, {"id": "m5_146", "tag": "Mathe_Kapitel_4", "q": "Drei Kinder auf drei Stühlen – wie viele Möglichkeiten?", "hint": "경우의 수", "a": "3 · 2 · 1 = 6"}, {"id": "m5_147", "tag": "Mathe_Kapitel_4", "q": "4 T-Shirts und 3 Jeans – wie viele Möglichkeiten?", "hint": "경우의 수", "a": "4 · 3 = 12 (Zählprinzip)"}, {"id": "m5_148", "tag": "Mathe_Kapitel_5", "q": "Wie wird eine Größe angegeben?", "hint": "양 = 수치 + 단위", "a": "Durch eine Maßzahl und eine Maßeinheit.\nBsp.: 3 kg – 3 ist die Maßzahl, kg die Maßeinheit."}, {"id": "m5_149", "tag": "Mathe_Kapitel_5", "q": "Welche Grundeinheiten gibt es?", "hint": "기본 단위", "a": "Länge: Meter (m)\nMasse: Kilogramm (kg)\nGeldwert: Euro (€)\nZeitdauer: Sekunde (s)"}, {"id": "m5_150", "tag": "Mathe_Kapitel_5", "q": "Gewicht oder Masse?", "hint": "무게와 질량", "a": "Im Alltag sagt man oft Gewicht, wenn man Masse meint."}, {"id": "m5_151", "tag": "Mathe_Kapitel_5", "q": "Was kann man mit einem Geodreieck messen?", "hint": "삼각자로 재는 것", "a": "Längen und Winkelgrößen."}, {"id": "m5_152", "tag": "Mathe_Kapitel_5", "q": "Schreibe 312 cm mit gemischten Einheiten.", "hint": "단위 섞어 쓰기", "a": "312 cm = 3 m 1 dm 2 cm"}, {"id": "m5_153", "tag": "Mathe_Kapitel_5", "q": "Schreibe 12 070 m mit gemischten Einheiten.", "hint": "단위 섞어 쓰기", "a": "12 070 m = 12 km 70 m"}, {"id": "m5_154", "tag": "Mathe_Kapitel_5", "q": "Schreibe 2,509 m mit gemischten Einheiten.", "hint": "단위 섞어 쓰기", "a": "2,509 m = 2 m 5 dm 9 mm"}, {"id": "m5_155", "tag": "Mathe_Kapitel_5", "q": "Ordne: 0,719 m; 85 cm; 7,4 dm; 830 mm", "hint": "길이 비교", "a": "Alles in mm: 719 mm; 850 mm; 740 mm; 830 mm\n0,719 m < 7,4 dm < 830 mm < 85 cm"}, {"id": "m5_156", "tag": "Mathe_Kapitel_5", "q": "Was bedeutet Maßstab 1 : 200?", "hint": "축척", "a": "Die Länge in der Wirklichkeit ist das 200-Fache der Länge im Plan.\nWirklichkeit = Plan · 200\nPlan = Wirklichkeit : 200"}, {"id": "m5_157", "tag": "Mathe_Kapitel_5", "q": "Verkleinerung 1 : 200 und Vergrößerung 200 : 1?", "hint": "축소·확대", "a": "1 : 200 → 1 cm auf dem Plan ≙ 200 cm in der Wirklichkeit\n200 : 1 → 200 cm auf dem Plan ≙ 1 cm in der Wirklichkeit"}, {"id": "m5_158", "tag": "Mathe_Kapitel_5", "q": "Karte 1 : 25 000, Abstand 30 cm. Wirklichkeit?", "hint": "축척 계산", "a": "30 cm · 25 000 = 750 000 cm = 7,5 km"}, {"id": "m5_159", "tag": "Mathe_Kapitel_5", "q": "12 km in Wirklichkeit, Karte 1 : 20 000. Abstand auf der Karte?", "hint": "축척 계산", "a": "12 km : 20 000 = 1 200 000 cm : 20 000 = 60 cm"}, {"id": "m5_160", "tag": "Mathe_Kapitel_5", "q": "Welche Masseneinheiten gibt es?", "hint": "질량 단위", "a": "1 t = 1000 kg\n1 kg = 1000 g\n1 g = 1000 mg\nFür mg, g und kg: Das 1000-Fache einer Einheit ergibt die nächstgrößere Einheit."}, {"id": "m5_161", "tag": "Mathe_Kapitel_5", "q": "Wie viel sind 1 Pfund und 1 Zentner?", "hint": "파운드·첸트너", "a": "1 Pfd. = 500 g\n1 Ztr. = 50 kg"}, {"id": "m5_162", "tag": "Mathe_Kapitel_5", "q": "½ kg, ¼ kg, ¾ kg in Gramm?", "hint": "분수 kg", "a": "½ kg = 1000 g : 2 = 500 g\n¼ kg = 1000 g : 4 = 250 g\n¾ kg = (¼ kg) · 3 = 750 g"}, {"id": "m5_163", "tag": "Mathe_Kapitel_5", "q": "4 kg 25 g in kg?", "hint": "쉼표 표기", "a": "4 kg 25 g = 4025 g = 4,025 kg"}, {"id": "m5_164", "tag": "Mathe_Kapitel_5", "q": "153½ kg in t?", "hint": "톤으로", "a": "153½ kg = 153 500 g = 0,1535 t"}, {"id": "m5_165", "tag": "Mathe_Kapitel_5", "q": "1,420 t = ? kg", "hint": "톤 → kg", "a": "1,420 t = 1420 kg = 1 t 420 kg"}, {"id": "m5_166", "tag": "Mathe_Kapitel_5", "q": "Was ist der Unterschied zwischen Zeitdauer und Zeitpunkt?", "hint": "시간의 길이 / 시각", "a": "Zeitdauer: wie lange, z. B. eine Unterrichtsstunde dauert 45 Minuten.\nZeitpunkt: wann, z. B. der Unterricht beginnt um 8:00 Uhr."}, {"id": "m5_167", "tag": "Mathe_Kapitel_5", "q": "Welche Zeiteinheiten gibt es?", "hint": "시간 단위", "a": "1 d = 24 h\n1 h = 60 min\n1 min = 60 s\nGrundeinheit: die Sekunde (1 s)"}, {"id": "m5_168", "tag": "Mathe_Kapitel_5", "q": "Warum schreibt man Zeiten wie 2:12:23 h mit Doppelpunkten?", "hint": "시간 표기", "a": "Die Zeiteinheiten passen nicht ins dezimale Stellenwertsystem (60er-Einteilung, von den Babyloniern). Doppelpunkte unterscheiden sie von der Kommaschreibweise."}, {"id": "m5_169", "tag": "Mathe_Kapitel_5", "q": "½ h, ¼ h, ¾ h in Minuten?", "hint": "분수 시간", "a": "½ h = 30 min\n¼ h = 15 min\n¾ h = 45 min"}, {"id": "m5_170", "tag": "Mathe_Kapitel_5", "q": "7 h 45 min in Minuten?", "hint": "분으로", "a": "(7 · 60) min + 45 min = 465 min"}, {"id": "m5_171", "tag": "Mathe_Kapitel_5", "q": "Wie viele Wochen sind 108 d?", "hint": "주로", "a": "108 : 7 = 15 Rest 3 → 15 Wochen 3 Tage"}, {"id": "m5_172", "tag": "Mathe_Kapitel_5", "q": "47 min 50 s + 38 min 42 s = ?", "hint": "시간 덧셈", "a": "85 min 92 s = 86 min 32 s = 1 h 26 min 32 s"}, {"id": "m5_173", "tag": "Mathe_Kapitel_5", "q": "Zeitdauer von 7:55 Uhr bis 9:20 Uhr?", "hint": "경과 시간", "a": "7:55 bis 8:00 Uhr: 5 min; 8:00 bis 9:20 Uhr: 1 h 20 min\nzusammen: 1 h 25 min"}, {"id": "m5_174", "tag": "Mathe_Kapitel_6", "q": "Welche Flächeneinheiten gibt es?", "hint": "넓이 단위", "a": "Ein Quadrat mit Seitenlänge … hat den Flächeninhalt …\n1 mm → 1 mm²\n1 cm → 1 cm²\n1 dm → 1 dm²\n1 m → 1 m²\n10 m → 1 a (Ar)\n100 m → 1 ha (Hektar)\n1 km → 1 km²"}, {"id": "m5_175", "tag": "Mathe_Kapitel_6", "q": "Was ist 1 Ar (a)?", "hint": "아르", "a": "Der Flächeninhalt eines Quadrats mit der Seitenlänge 10 m."}, {"id": "m5_176", "tag": "Mathe_Kapitel_6", "q": "Was ist 1 Hektar (ha)?", "hint": "헥타르", "a": "Der Flächeninhalt eines Quadrats mit der Seitenlänge 100 m."}, {"id": "m5_177", "tag": "Mathe_Kapitel_6", "q": "9 cm² in mm²?", "hint": "넓이 단위 변환", "a": "9 cm² = 900 mm²"}, {"id": "m5_178", "tag": "Mathe_Kapitel_6", "q": "12 ha in km²?", "hint": "넓이 단위 변환", "a": "12 ha = 0,12 km²"}, {"id": "m5_179", "tag": "Mathe_Kapitel_6", "q": "8320 m² in gemischten Einheiten?", "hint": "단위 섞어 쓰기", "a": "8320 m² = 83 a 20 m²"}, {"id": "m5_180", "tag": "Mathe_Kapitel_6", "q": "14 360 cm² in gemischten Einheiten?", "hint": "단위 섞어 쓰기", "a": "14 360 cm² = 1 m² 43 dm² 60 cm²"}, {"id": "m5_181", "tag": "Mathe_Kapitel_6", "q": "Grundstück 25 m × 35 m – Flächeninhalt?", "hint": "직사각형 넓이", "a": "A = 25 m · 35 m = 875 m²"}, {"id": "m5_182", "tag": "Mathe_Kapitel_6", "q": "Welches Rechteck hat bei gleichem Umfang den größten Flächeninhalt?", "hint": "둘레·넓이", "a": "Das Quadrat.\nUnd: Unter allen Rechtecken mit gleichem Flächeninhalt hat das Quadrat den kleinsten Umfang."}, {"id": "m5_183", "tag": "Mathe_Kapitel_6", "q": "Wie bestimmt man den Flächeninhalt eines rechtwinkligen Dreiecks (5 cm, 10 cm)?", "hint": "삼각형 넓이", "a": "Zum Rechteck ergänzen – das Dreieck hat den halben Flächeninhalt:\nA = (5 cm · 10 cm) : 2 = 50 cm² : 2 = 25 cm²\n(oder zerlegen und zu einem Rechteck 2,5 cm · 10 cm zusammensetzen)"}, {"id": "m5_184", "tag": "Mathe_Kapitel_6", "q": "Was gilt für die Diagonalen eines Drachenvierecks?", "hint": "연꼴의 대각선", "a": "Sie sind senkrecht zueinander; eine der beiden Diagonalen halbiert die andere.\nFlächeninhalt = Hälfte des Produkts aus den Längen der Diagonalen."}, {"id": "m5_185", "tag": "Mathe_Kapitel_6", "q": "Wie zeichnet man ein Schrägbild?", "hint": "겨냥도", "a": "Als Vorderseite die Fläche wählen, die man mit den wahren Maßen zeichnen will.\nDie nach hinten verlaufenden Kanten werden in Richtung der Diagonalen des Karogitters gezeichnet."}, {"id": "m5_186", "tag": "Mathe_Kapitel_6", "q": "Gesamtlänge aller Kanten eines Quaders 4 cm × 3 cm × 2,5 cm?", "hint": "모서리 길이의 합", "a": "l = 4 · 4 cm + 4 · 3 cm + 4 · 2,5 cm = 38 cm"}, {"id": "m5_187", "tag": "Mathe_Kapitel_6", "q": "Wie berechnet man den Oberflächeninhalt eines Körpers?", "hint": "겉넓이", "a": "Man addiert den Inhalt aller Teilflächen, die den Körper begrenzen.\nQuader (Bsp.): O = 2 · (4 mm · 15 mm + 4 mm · 20 mm + 15 mm · 20 mm) = 880 mm²\nWürfel (Bsp.): O = 6 · 12 mm · 12 mm = 864 mm²"}, {"id": "m5_188", "tag": "Mathe_Kapitel_6", "q": "Was ist eine quadratische Säule?", "hint": "정사각기둥", "a": "Ein Quader, dessen Grundfläche ein Quadrat ist."}, {"id": "m5_189", "tag": "Mathe_Kapitel_6", "q": "Ein Würfel hat O = 216 cm². Kantenlänge?", "hint": "겉넓이 → 모서리", "a": "216 cm² : 6 = 36 cm² → a = 6 cm"}, {"id": "m5_190", "tag": "Mathe_Kapitel_Strategien", "q": "Strategie: Veranschaulichen durch eine Skizze – Beispiel?", "hint": "그림으로 나타내기", "a": "50 m Zaun, Stäbe alle 2 m: Anhand der Figur erkennt man, dass es einen Stab mehr gibt als Abstände.\n50 : 2 + 1 = 26 Stäbe"}, {"id": "m5_191", "tag": "Mathe_Kapitel_Strategien", "q": "Strategie: Zerlegen und Ergänzen von Figuren", "hint": "나누고 채우기", "a": "Die Figur in Teilfiguren zerlegen und/oder zu bekannten Figuren (z. B. Rechteck) ergänzen, dann die Flächeninhalte bestimmen."}, {"id": "m5_192", "tag": "Mathe_Kapitel_Strategien", "q": "Strategie: Systematisches Probieren", "hint": "체계적으로 시도하기", "a": "Einen Wert annehmen, nachrechnen, je nach Ergebnis höher oder niedriger ansetzen – so lange, bis es passt. Versuche übersichtlich in eine Tabelle eintragen."}, {"id": "m5_193", "tag": "Mathe_Kapitel_Strategien", "q": "Rückwärtsarbeiten oder Vorwärtsarbeiten?", "hint": "거꾸로 풀기 / 앞으로 풀기", "a": "Rückwärtsarbeiten: Der Endzustand ist bekannt → schrittweise auf den Anfangszustand zurückschließen.\nVorwärtsarbeiten: Der Anfangszustand ist bekannt → Schritt für Schritt bis zum Ende rechnen."}, {"id": "m5_194", "tag": "Mathe_Kapitel_Bezeichnungen", "q": "Was bedeutet a ≈ b?", "hint": "약", "a": "a ungefähr gleich b, z. B. 768 ≈ 770"}, {"id": "m5_195", "tag": "Mathe_Kapitel_Bezeichnungen", "q": "Was bedeuten a ≤ b und a ≥ b?", "hint": "이하 / 이상", "a": "a ≤ b: a kleiner b oder gleich b, z. B. 2 ≤ 3, 4 ≤ 4\na ≥ b: a größer b oder gleich b, z. B. 6 ≥ 1, 6 ≥ 6"}, {"id": "m5_196", "tag": "Mathe_Kapitel_Bezeichnungen", "q": "Was bedeutet a < b < c?", "hint": "사이에 있다", "a": "b liegt zwischen a und c, z. B. −21 < −5 < 11"}, {"id": "m5_197", "tag": "Mathe_Kapitel_Bezeichnungen", "q": "Wohin zeigt die Spitze bei < und >?", "hint": "부등호", "a": "Die Spitze zeigt immer auf die kleinere Zahl."}, {"id": "m5_198", "tag": "Mathe_Kapitel_1", "q": "Was ist der Koordinatenursprung?", "hint": "원점", "a": "Der Punkt O(0|0), in dem sich die x-Achse und die y-Achse im rechten Winkel schneiden."}, {"id": "m5_199", "tag": "Mathe_Kapitel_1", "q": "Was ist die Längeneinheit am Zahlenstrahl?", "hint": "단위 길이", "a": "Der Abstand zwischen zwei aufeinanderfolgenden Zahlen am Zahlenstrahl."}, {"id": "m5_200", "tag": "Mathe_Kapitel_1", "q": "In welcher Reihenfolge liest und schreibt man Koordinaten P(x|y)?", "hint": "좌표 순서", "a": "Immer zuerst die x-Koordinate (1. Koordinate, waagerecht nach rechts/links), dann die y-Koordinate (2. Koordinate, senkrecht nach oben/unten).\nBsp.: P(4|2) → 4 nach rechts, 2 nach oben."}, {"id": "m5_201", "tag": "Mathe_Kapitel_1", "q": "Wie heißen die großen Stufenzahlen und wie viele Nullen haben sie?", "hint": "큰 수와 0의 개수", "a": "Million = 6 Nullen (10⁶)\nMilliarde = 9 Nullen (10⁹)\nBillion = 12 Nullen (10¹²)\nBilliarde = 15 Nullen (10¹⁵)\nTrillion = 18 Nullen (10¹⁸)\nTrilliarde = 21 Nullen (10²¹)\nQuadrillion = 24 Nullen (10²⁴)\nQuadrilliarde = 27 Nullen (10²⁷)\nBeachte: Im amerikanischen Englisch bedeutet „one billion“ nur eine Milliarde."}, {"id": "m5_202", "tag": "Mathe_Kapitel_1", "q": "Wann schreibt man große Zahlwörter klein zusammen und wann getrennt?", "hint": "큰 수 띄어쓰기", "a": "Unter einer Million schreibt man Zahlwörter klein und zusammen (z. B. achthundertviertausenddreihundertzwölf).\nÜber einer Million schreibt man sie getrennt (z. B. sechs Millionen vierhundertachttausend)."}, {"id": "m5_203", "tag": "Mathe_Kapitel_1", "q": "Was bedeuten die römischen Zahlzeichen I, V, X, L, C, D, M?", "hint": "로마 숫자", "a": "I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000.\nDie römische Zahlschreibweise bildet kein Stellenwertsystem: Jedes Zeichen hat immer denselben Wert."}, {"id": "m5_204", "tag": "Mathe_Kapitel_1", "q": "Welche Regeln gelten für das Schreiben römischer Zahlen?", "hint": "로마 숫자 규칙", "a": "1. V, L und D werden nie wiederholt; ein Zahlzeichen steht höchstens dreimal hintereinander.\n2. Man schreibt die Zeichen in absteigender Reihenfolge und addiert: VI = 5 + 1 = 6, XII = 12.\n3. Steht I, X oder C links von einem seiner beiden jeweils nächstgrößeren Zeichen, so subtrahiert man: IV = 5 − 1 = 4, XLIX = (50 − 10) + (10 − 1) = 49, MCMLXX = 1000 + (1000 − 100) + 50 + 10 + 10 = 1970."}, {"id": "m5_205", "tag": "Mathe_Kapitel_2", "q": "Wie vereinfacht man Schreibweisen bei Summen und Differenzen ganzer Zahlen?", "hint": "부호 괄호 생략", "a": "Das Pluszeichen als Vorzeichen darf weggelassen werden; steht eine negative Zahl am Anfang, darf auch ihre Klammer entfallen:\n(+5) + (+4) = 5 + 4\n(+5) − (+4) = 5 − 4\n(+5) + (−4) = (+5) − (+4) = 5 − 4\n(+5) − (−4) = (+5) + (+4) = 5 + 4\n(−5) + (−4) = −5 + (−4)"}, {"id": "m5_206", "tag": "Mathe_Kapitel_2", "q": "Was sind Plusglieder und Minusglieder?", "hint": "양의 항 / 음의 항", "a": "In einer vereinfachten Summe wie 3 − 9 + 4 − 7 (kurz für (+3) + (−9) + (+4) + (−7)) heißen die Glieder mit + davor (hier 3 und 4) Plusglieder, die mit − davor (hier 9 und 7) Minusglieder.\nTipp: Erst alle Plusglieder zusammenfassen und davon die Summe aller Minusglieder abziehen."}, {"id": "m5_207", "tag": "Mathe_Kapitel_2", "q": "Gelten Kommutativ- und Assoziativgesetz auch für die Subtraktion?", "hint": "뺄셈의 법칙", "a": "Nein! Für das Subtrahieren gelten weder KG noch AG.\nMan kann jedoch durch Bilden von Gegenzahlen jede Differenz in eine Summe verwandeln und dann die Gesetze anwenden."}, {"id": "m5_208", "tag": "Mathe_Kapitel_3", "q": "Welche Bedeutung hat eine Länge |AB| im Unterschied zur Strecke AB?", "hint": "선분과 길이 표기", "a": "AB (mit Strich darüber) bezeichnet die Strecke als geometrische Figur (z. B. AB ≠ CD).\n|AB| bezeichnet die Länge der Strecke (z. B. |AB| = |CD| = 2,8 cm)."}, {"id": "m5_209", "tag": "Mathe_Kapitel_3", "q": "Was sind konzentrische Kreise?", "hint": "동심원", "a": "Kreise mit demselben Mittelpunkt M (aber meist unterschiedlichen Radien)."}, {"id": "m5_210", "tag": "Mathe_Kapitel_3", "q": "Was ist eine Diagonale im Viereck?", "hint": "대각선", "a": "Eine Strecke, die im Viereck zwei gegenüberliegende Eckpunkte miteinander verbindet."}, {"id": "m5_211", "tag": "Mathe_Kapitel_3", "q": "Wie zeichnet man einen Winkel gegebener Größe mit dem Geodreieck?", "hint": "각도기 그리기", "a": "1. Zuerst den 1. Schenkel g und den Scheitel S zeichnen.\n2. Geodreieck mit dem Nullpunkt an S und der Kante an g anlegen (Skala wählen, die bei g mit 0° beginnt).\n3. Bei der gewünschten Gradzahl eine Markierung setzen und durch S und die Markierung den 2. Schenkel h zeichnen."}, {"id": "m5_212", "tag": "Mathe_Kapitel_3", "q": "Welche Längeneinheit gilt im Koordinatensystem, wenn nichts anderes angegeben ist?", "hint": "좌표평면 기본 단위", "a": "Alle Koordinatensysteme haben die Längeneinheit 1 cm, wenn nicht ausdrücklich eine andere Längeneinheit festgelegt wird."}, {"id": "m5_213", "tag": "Mathe_Kapitel_4", "q": "Gelten Kommutativ- und Assoziativgesetz auch für die Division?", "hint": "나눗셈의 법칙", "a": "Nein! Weder KG noch AG gelten für die Division.\nBsp.: 4 : 2 = 2, aber 2 : 4 ergibt keine ganze Zahl.\n(18 : 6) : 3 = 3 : 3 = 1, aber 18 : (6 : 3) = 18 : 2 = 9."}, {"id": "m5_214", "tag": "Mathe_Kapitel_4", "q": "Was bedeuten Ausmultiplizieren und Ausklammern?", "hint": "전개하기 / 공통인수로 묶기", "a": "Ausmultiplizieren: Durch Anwenden des Distributivgesetzes Klammern auflösen, z. B. (5 + 4) · 3 = 5 · 3 + 4 · 3.\nAusklammern: Umgekehrt einen gemeinsamen Faktor vor eine Klammer ziehen, z. B. 235 · 5 − 35 · 5 = (235 − 35) · 5 = 200 · 5 = 1000."}, {"id": "m5_215", "tag": "Mathe_Kapitel_4", "q": "Welche Quadratzahlen sollte man bis 400 auswendig können?", "hint": "제곱수 1²~20²", "a": "1² = 1, 2² = 4, 3² = 9, 4² = 16, 5² = 25, 6² = 36, 7² = 49, 8² = 64, 9² = 81, 10² = 100\n11² = 121, 12² = 144, 13² = 169, 14² = 196, 15² = 225, 16² = 256, 17² = 289, 18² = 324, 19² = 361, 20² = 400"}, {"id": "m5_216", "tag": "Mathe_Kapitel_4", "q": "Was bedeuten Basis, Exponent und Potenz – und was gilt für a¹ und 10⁰?", "hint": "거듭제곱 용어", "a": "In a⁵ (sprich: „a hoch fünf“) ist a die Basis (Grundzahl), 5 die Hochzahl (Exponent) und a⁵ die Potenz.\nVereinbarungen: a¹ = a (z. B. 10¹ = 10) und 10⁰ = 1."}, {"id": "m5_217", "tag": "Mathe_Kapitel_4", "q": "Welche zwei Zahlen sind Primzahlzwillinge?", "hint": "쌍둥이 소수", "a": "Zwei Primzahlen, zwischen denen nur eine einzige Zahl liegt (Abstand 2), z. B. 3 und 5, 5 und 7, 11 und 13, 17 und 19."}, {"id": "m5_218", "tag": "Mathe_Kapitel_4", "q": "Wie prüft man das Ergebnis einer schriftlichen Division (Probe)?", "hint": "나눗셈 검산", "a": "Durch die zugehörige Multiplikationsaufgabe (Quotient · Divisor = Dividend, bei Rest: + Rest).\nBsp.: 852 : 6 = 142 → Probe: 142 · 6 = 852."}, {"id": "m5_219", "tag": "Mathe_Kapitel_5", "q": "Welche Längeneinheiten gibt es und wie rechnet man sie um?", "hint": "길이 단위와 환산", "a": "1 km = 1000 m\n1 m = 10 dm\n1 dm = 10 cm\n1 cm = 10 mm\nFür mm, cm, dm und m gilt: Das 10-Fache einer Einheit ergibt jeweils die nächstgrößere Einheit.\n(½ m = 50 cm, ¼ m = 25 cm, ¾ m = 75 cm)"}, {"id": "m5_220", "tag": "Mathe_Kapitel_5", "q": "Welche Geldeinheit gibt es und wie lautet die Umrechnung?", "hint": "화폐 단위", "a": "1 € (Euro) = 100 ct (Cent)"}, {"id": "m5_221", "tag": "Mathe_Kapitel_5", "q": "Wie addiert und subtrahiert man Größen?", "hint": "크기의 덧셈과 뺄셈", "a": "Man muss die Größen vorher in dieselbe Maßeinheit umrechnen. Danach werden die Maßzahlen addiert bzw. subtrahiert und die Maßeinheit wird beibehalten.\nBsp.: 25 cm + 1,2 m = 25 cm + 120 cm = 145 cm = 1,45 m."}, {"id": "m5_222", "tag": "Mathe_Kapitel_5", "q": "Wie multipliziert und dividiert man eine Größe mit einer Zahl?", "hint": "크기 × 수 / 크기 : 수", "a": "Man multipliziert (bzw. dividiert) die Maßzahl mit der Zahl und behält die Maßeinheit bei.\nBsp.: 4 · 30 cm = (4 · 30) cm = 120 cm;  7,3 kg : 25 = 7300 g : 25 = (7300 : 25) g = 292 g."}, {"id": "m5_223", "tag": "Mathe_Kapitel_5", "q": "Was ergibt der Quotient zweier Größen der gleichen Art (z. B. 180 cm : 45 cm)?", "hint": "같은 단위 나눗셈", "a": "Eine reine Zahl (ohne Maßeinheit). Sie gibt an, wie oft die kleinere Größe in der größeren enthalten ist.\nBsp.: 180 cm : 45 cm = 180 : 45 = 4 (Teile);  5 h 40 min : 20 min = 340 min : 20 min = 17."}, {"id": "m5_224", "tag": "Mathe_Kapitel_5", "q": "Was bedeutet Rechnen mit Dreisatz (Schlussrechnung) und was bedeutet ≙?", "hint": "3단 비례식 / 대응 기호", "a": "Aus drei gegebenen Werten berechnet man den unbekannten vierten Wert – meist über den Schluss auf die Einheit (1) oder einen gemeinsamen Teiler.\nDas Zeichen ≙ bedeutet „entspricht“.\nBsp.: 5 Stück Kuchen ≙ 10,50 € → (:5) 1 Stück ≙ 2,10 € → (·3) 3 Stück ≙ 6,30 €."}, {"id": "m5_225", "tag": "Mathe_Kapitel_5", "q": "Wann darf man den Dreisatz anwenden?", "hint": "비례식 적용 조건", "a": "Nur wenn dem Doppelten, Dreifachen, der Hälfte … der einen Größe auch das Doppelte, Dreifache, die Hälfte … der anderen Größe entspricht."}, {"id": "m5_226", "tag": "Mathe_Kapitel_6", "q": "Was gibt der Flächeninhalt A einer Figur an?", "hint": "넓이의 뜻과 기호", "a": "Er gibt an, wie groß eine Fläche ist (Bezeichnung A von lat. area).\nMan misst ihn durch Auslegen mit Einheitsquadraten (z. B. 12 Kästchen oder cm²)."}, {"id": "m5_227", "tag": "Mathe_Kapitel_6", "q": "Wie rechnet man Flächeneinheiten um (Umrechnungszahl)?", "hint": "넓이 단위 환산표", "a": "Die Umrechnungszahl zwischen benachbarten Flächeneinheiten ist 100:\n1 km² = 100 ha\n1 ha = 100 a\n1 a = 100 m²\n1 m² = 100 dm²\n1 dm² = 100 cm²\n1 cm² = 100 mm²"}, {"id": "m5_228", "tag": "Mathe_Kapitel_6", "q": "Wie lauten die Formeln für den Flächeninhalt A von Rechteck und Quadrat?", "hint": "직사각형·정사각형 넓이 공식", "a": "Rechteck: A = a · b („Länge mal Breite“, a und b in derselben Längeneinheit!)\nQuadrat: A = a · a = a²"}, {"id": "m5_229", "tag": "Mathe_Kapitel_6", "q": "Was ist der Umfang U und wie lauten die Formeln für Rechteck und Quadrat?", "hint": "둘레의 뜻과 공식", "a": "Der Umfang U gibt die Länge der Randlinie einer Figur an.\nRechteck: U = 2 · a + 2 · b = 2 · (a + b)\nQuadrat: U = 4 · a"}, {"id": "m5_230", "tag": "Mathe_Kapitel_6", "q": "Auf welche drei Arten bestimmt man den Flächeninhalt beliebiger Figuren?", "hint": "도형 넓이 구하기 3단계", "a": "(1) Die Figur in Rechtecke zerlegen,\n(2) die geeignet zerlegte Figur zu einem Rechteck neu zusammensetzen (Flächeninhalt bleibt gleich!) oder\n(3) die Figur geeignet zu einem Rechteck ergänzen (und das Ergänzte abziehen)."}, {"id": "m5_231", "tag": "Mathe_Kapitel_6", "q": "Was ist das Netz eines geometrischen Körpers?", "hint": "전개도", "a": "Wird die Oberfläche eines geometrischen Körpers aufgeschnitten und in einer Ebene ausgebreitet, so erhält man ein Netz des Körpers (alle Flächen in wahrer Größe)."}, {"id": "m5_232", "tag": "Mathe_Kapitel_6", "q": "Wie zeichnet man das Schrägbild eines Quaders in 3 Schritten und was bleibt erhalten?", "hint": "겨냥도 3단계와 성질", "a": "1. Vorderfläche in wahrer Größe zeichnen.\n2. Nach hinten verlaufende Kanten schräg (meist entlang Kästchendiagonalen), parallel und verkürzt (1 cm ≈ 1 Kästchendiagonale) zeichnen; verdeckte Kanten gestrichelt.\n3. Endpunkte zur hinteren Fläche verbinden.\nBeachte: Im Original parallele Kanten sind auch im Schrägbild parallel; senkrechte Kanten müssen im Schrägbild nicht senkrecht stehen."}, {"id": "m5_233", "tag": "Mathe_Kapitel_6", "q": "Wie lauten die Formeln für den Oberflächeninhalt O von Quader und Würfel?", "hint": "직육면체·정육면체 겉넓이 공식", "a": "Quader (Kanten a, b, c):\nO = 2 · a · b + 2 · a · c + 2 · b · c = 2 · (a · b + a · c + b · c)\nWürfel (Kantenlänge a):\nO = 6 · a · a = 6 · a²"}, {"id": "m5_234", "tag": "Mathe_Kapitel_Bezeichnungen", "q": "Was ist der Unterschied zwischen a = b, a ≈ b, a < b, a ≤ b, a > b und a ≥ b?", "hint": "수와 크기 관계 기호", "a": "a = b: a gleich b\na ≈ b: a ungefähr gleich b (z. B. 768 ≈ 770)\na < b: a kleiner b\na ≤ b: a kleiner b oder gleich b (z. B. 2 ≤ 3, 4 ≤ 4)\na > b: a größer b\na ≥ b: a größer b oder gleich b (z. B. 6 ≥ 1, 6 ≥ 6)"}];
+const STORE_KEY = "kinder_mathe5_anki_v1";
+const NEW_LIMIT_PER_DAY = 20;
+
+const CHAPTER_LABEL = Object.fromEntries(CHAPTERS.map(c => [c.tag, c.label]));
+
+function todayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function defaultState() {
+  return {
+    selectedTag: "ALL",
+    showHint: true,
+    dailyNewCap: NEW_LIMIT_PER_DAY,
+    streak: 0,
+    lastStudyDay: "",
+    todayDay: todayStr(),
+    todayDone: 0,
+    todayNewIntroduced: 0,
+    cards: {}
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const st = Object.assign(defaultState(), parsed);
+    if (!st.cards || typeof st.cards !== "object") st.cards = {};
+    const today = todayStr();
+    if (st.todayDay !== today) {
+      // check streak continuity
+      if (st.lastStudyDay) {
+        const prev = new Date(st.lastStudyDay + "T00:00:00");
+        const cur = new Date(today + "T00:00:00");
+        const diffDays = Math.round((cur - prev) / 86400000);
+        if (diffDays > 1) st.streak = 0;
+      }
+      st.todayDay = today;
+      st.todayDone = 0;
+      st.todayNewIntroduced = 0;
+    }
+    return st;
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let sessionNewIds = [];
+let sessionAgainQueue = [];
+let currentCard = null;
+let answerShown = false;
+let activeTab = "study";
+let extraNewUnlocked = 0;
+
+function getCardState(id) {
+  return state.cards[id] || { status: "new", ease: 2.5, interval: 0, reps: 0, due: 0 };
+}
+
+function formatInterval(days) {
+  if (days < 1) {
+    const mins = Math.max(1, Math.round(days * 1440));
+    return `${mins}분`;
+  }
+  if (days < 30) return `${Math.round(days)}일`;
+  const months = Math.round(days / 30);
+  return `${months}개월`;
+}
+
+// SM-2 preview & update (grade: 0=Again, 1=Hard, 2=Good, 3=Easy)
+function computeNext(cs, grade) {
+  const now = Date.now();
+  const dayMs = 86400000;
+  let ease = cs.ease || 2.5;
+  let interval = cs.interval || 0;
+  let reps = cs.reps || 0;
+
+  if (grade === 0) {
+    // Again: re-queue in session + reset reps
+    return {
+      status: "learning",
+      ease: Math.max(1.3, +(ease - 0.2).toFixed(2)),
+      interval: 0,
+      reps: 0,
+      due: now + 60000,
+      label: "1분 뒤",
+      requeue: true
+    };
+  }
+
+  if (cs.status === "new" || reps === 0) {
+    if (grade === 1) {
+      interval = 0.5; // 12h -> 1d next
+      reps = 1;
+    } else if (grade === 2) {
+      interval = 1;
+      reps = 1;
+    } else {
+      interval = 4;
+      reps = 2;
+      ease = +(ease + 0.15).toFixed(2);
+    }
+  } else if (reps === 1) {
+    if (grade === 1) {
+      interval = Math.max(1, Math.round(interval * 1.2));
+      ease = Math.max(1.3, +(ease - 0.15).toFixed(2));
+    } else if (grade === 2) {
+      interval = 6;
+    } else {
+      interval = 8;
+      ease = +(ease + 0.15).toFixed(2);
+    }
+    reps += 1;
+  } else {
+    if (grade === 1) {
+      interval = Math.max(1, Math.round(interval * 1.2));
+      ease = Math.max(1.3, +(ease - 0.15).toFixed(2));
+    } else if (grade === 2) {
+      interval = Math.max(1, Math.round(interval * ease));
+    } else {
+      ease = +(ease + 0.15).toFixed(2);
+      interval = Math.max(2, Math.round(interval * ease * 1.3));
+    }
+    reps += 1;
+  }
+
+  return {
+    status: "review",
+    ease,
+    interval,
+    reps,
+    due: now + interval * dayMs,
+    label: formatInterval(interval),
+    requeue: false
+  };
+}
+
+function filteredCards() {
+  if (state.selectedTag === "ALL") return CARDS;
+  return CARDS.filter(c => c.tag === state.selectedTag);
+}
+
+function getQueues() {
+  const now = Date.now();
+  const pool = filteredCards();
+  const due = [];
+  const news = [];
+  for (const c of pool) {
+    const cs = getCardState(c.id);
+    if (cs.status === "new") {
+      news.push(c);
+    } else if (cs.due <= now) {
+      due.push({ card: c, due: cs.due });
+    }
+  }
+  due.sort((a, b) => a.due - b.due);
+
+  const remainNewQuota = Math.max(0, (state.dailyNewCap + extraNewUnlocked) - state.todayNewIntroduced);
+  const availNew = news.slice(0, remainNewQuota);
+  return {
+    dueCards: due.map(x => x.card),
+    newCards: availNew,
+    allNewCount: news.length
+  };
+}
+
+function pickNextCard() {
+  // Check session Again queue first if due or if nothing else left
+  const { dueCards, newCards } = getQueues();
+  if (dueCards.length > 0) return dueCards[0];
+  if (newCards.length > 0) return newCards[0];
+  if (sessionAgainQueue.length > 0) {
+    const nextId = sessionAgainQueue.shift();
+    const found = CARDS.find(c => c.id === nextId);
+    if (found && (state.selectedTag === "ALL" || found.tag === state.selectedTag)) {
+      return found;
+    }
+  }
+  return null;
+}
+
+function speakGerman(text) {
+  if (!("speechSynthesis" in window)) {
+    alert("이 브라우저는 독일어 음성 읽기를 지원하지 않습니다.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const clean = text.replace(/<[^>]+>/g, " ").replace(/\|/g, " ");
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = "de-DE";
+  u.rate = 0.95;
+  window.speechSynthesis.speak(u);
+}
+
+function renderChapters() {
+  const bar = document.getElementById("chapterBar");
+  const counts = {};
+  for (const c of CARDS) counts[c.tag] = (counts[c.tag] || 0) + 1;
+  let htmlStr = `<button class="chap-btn ${state.selectedTag === "ALL" ? "active" : ""}" data-tag="ALL">전체 (${CARDS.length})</button>`;
+  for (const ch of CHAPTERS) {
+    const cnt = counts[ch.tag] || 0;
+    if (!cnt) continue;
+    const act = state.selectedTag === ch.tag ? "active" : "";
+    htmlStr += `<button class="chap-btn ${act}" data-tag="${ch.tag}">${ch.label} (${cnt})</button>`;
+  }
+  bar.innerHTML = htmlStr;
+  bar.querySelectorAll(".chap-btn").forEach(btn => {
+    btn.onclick = () => {
+      state.selectedTag = btn.dataset.tag;
+      saveState();
+      answerShown = false;
+      currentCard = pickNextCard();
+      renderAll();
+    };
+  });
+}
+
+function renderStats() {
+  const { dueCards, newCards } = getQueues();
+  const pool = filteredCards();
+  let mastered = 0;
+  for (const c of pool) {
+    const cs = getCardState(c.id);
+    if (cs.status === "review" && cs.reps >= 1) mastered++;
+  }
+  document.getElementById("stDue").textContent = dueCards.length + sessionAgainQueue.length;
+  document.getElementById("stNew").textContent = newCards.length;
+  document.getElementById("stDone").textContent = state.todayDone;
+  document.getElementById("stStreak").textContent = `${state.streak}일`;
+  document.getElementById("totalBadge").textContent = CARDS.length;
+
+  const pct = pool.length ? Math.round((mastered / pool.length) * 100) : 0;
+  document.getElementById("progLabel").textContent =
+    (state.selectedTag === "ALL" ? "전체 단원" : (CHAPTER_LABEL[state.selectedTag] || state.selectedTag)) + ` 숙련도 (${pct}%)`;
+  document.getElementById("progCount").textContent = `${mastered} / ${pool.length}`;
+  document.getElementById("progFill").style.width = `${pct}%`;
+
+  const hintBtn = document.getElementById("btnToggleHint");
+  hintBtn.textContent = state.showHint ? "🇰🇷 힌트 ON" : "🇰🇷 힌트 OFF";
+  hintBtn.classList.toggle("active", state.showHint);
+}
+
+function escapeHtml(s) {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderStudy() {
+  const box = document.getElementById("studyView");
+  if (!currentCard) currentCard = pickNextCard();
+
+  if (!currentCard) {
+    const { allNewCount } = getQueues();
+    box.innerHTML = `
+      <div class="done-card">
+        <h2>🎉 오늘 목표 완료!</h2>
+        <p>선택한 단원에서 지금 복습할 카드와 오늘치 새 카드를 모두 마쳤습니다.<br>
+        남은 새 카드: <b>${allNewCount}장</b></p>
+        <div class="action-row">
+          ${allNewCount > 0 ? `<button class="btn-primary" id="btnMoreNew" type="button">새 카드 10장 더 공부하기</button>` : ""}
+          <button class="btn-ghost" id="btnSwitchBrowse" type="button">전체 카드 목록 보기</button>
+        </div>
+      </div>
+    `;
+    const btnMore = document.getElementById("btnMoreNew");
+    if (btnMore) {
+      btnMore.onclick = () => {
+        extraNewUnlocked += 10;
+        currentCard = pickNextCard();
+        answerShown = false;
+        renderAll();
+      };
+    }
+    const btnSw = document.getElementById("btnSwitchBrowse");
+    if (btnSw) {
+      btnSw.onclick = () => switchTab("browse");
+    }
+    return;
+  }
+
+  const cs = getCardState(currentCard.id);
+  const stateLabel = cs.status === "new" ? "새 카드" : (cs.status === "learning" ? "다시 복습" : `복습 (${cs.reps}회)`);
+  const stateCls = `state-${cs.status}`;
+  const chapLabel = CHAPTER_LABEL[currentCard.tag] || currentCard.tag;
+
+  const p0 = computeNext(cs, 0);
+  const p1 = computeNext(cs, 1);
+  const p2 = computeNext(cs, 2);
+  const p3 = computeNext(cs, 3);
+
+  const hintHtml = (state.showHint && currentCard.hint)
+    ? `<div class="fc-hint">💡 ${escapeHtml(currentCard.hint)}</div>`
+    : "";
+
+  const answerBlock = answerShown
+    ? `
+      <hr class="fc-divider">
+      <div class="fc-answer">${escapeHtml(currentCard.a)}</div>
+      <div class="rate-grid">
+        <button class="rate-btn r-again" data-g="0" type="button"><span class="r-lbl">다시</span><span class="r-sub">${p0.label}</span></button>
+        <button class="rate-btn r-hard" data-g="1" type="button"><span class="r-lbl">어려움</span><span class="r-sub">${p1.label}</span></button>
+        <button class="rate-btn r-good" data-g="2" type="button"><span class="r-lbl">보통</span><span class="r-sub">${p2.label}</span></button>
+        <button class="rate-btn r-easy" data-g="3" type="button"><span class="r-lbl">쉬움</span><span class="r-sub">${p3.label}</span></button>
+      </div>
+    `
+    : `<button class="reveal-btn" id="btnReveal" type="button">정답 보기 (Space)</button>`;
+
+  box.innerHTML = `
+    <div class="flashcard">
+      <div>
+        <div class="fc-top">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="badge">${escapeHtml(chapLabel)}</span>
+            <span class="badge ${stateCls}">${stateLabel}</span>
+          </div>
+          <div class="fc-tools">
+            <button class="mini-btn" id="btnSpeakQ" type="button">🔊 질문 듣기</button>
+            ${answerShown ? `<button class="mini-btn" id="btnSpeakA" type="button">🔊 답 듣기</button>` : ""}
+          </div>
+        </div>
+        <div class="fc-question">${escapeHtml(currentCard.q)}</div>
+        ${hintHtml}
+      </div>
+      <div>${answerBlock}</div>
+    </div>
+  `;
+
+  document.getElementById("btnSpeakQ").onclick = () => speakGerman(currentCard.q);
+  const btnSpeakA = document.getElementById("btnSpeakA");
+  if (btnSpeakA) btnSpeakA.onclick = () => speakGerman(currentCard.a);
+
+  const btnReveal = document.getElementById("btnReveal");
+  if (btnReveal) {
+    btnReveal.onclick = () => {
+      answerShown = true;
+      renderStudy();
+    };
+  }
+
+  box.querySelectorAll(".rate-btn").forEach(btn => {
+    btn.onclick = () => rateCard(Number(btn.dataset.g));
+  });
+}
+
+function rateCard(grade) {
+  if (!currentCard) return;
+  const prev = getCardState(currentCard.id);
+  if (prev.status === "new") {
+    state.todayNewIntroduced += 1;
+  }
+  const nxt = computeNext(prev, grade);
+  state.cards[currentCard.id] = {
+    status: nxt.status,
+    ease: nxt.ease,
+    interval: nxt.interval,
+    reps: nxt.reps,
+    due: nxt.due
+  };
+
+  if (nxt.requeue) {
+    if (!sessionAgainQueue.includes(currentCard.id)) {
+      sessionAgainQueue.push(currentCard.id);
+    }
+  } else {
+    state.todayDone += 1;
+    const today = todayStr();
+    if (state.lastStudyDay !== today) {
+      state.streak = (state.streak || 0) + 1;
+      state.lastStudyDay = today;
+    }
+  }
+
+  saveState();
+  answerShown = false;
+  currentCard = pickNextCard();
+  clearScratchIfAuto();
+  renderAll();
+}
+
+function renderBrowse() {
+  const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const pool = filteredCards().filter(c => {
+    if (!q) return true;
+    return (
+      c.q.toLowerCase().includes(q) ||
+      c.hint.toLowerCase().includes(q) ||
+      c.a.toLowerCase().includes(q)
+    );
+  });
+  const listEl = document.getElementById("browseList");
+  if (!pool.length) {
+    listEl.innerHTML = `<p style="color:#64748b;text-align:center;padding:20px;">검색 결과가 없습니다.</p>`;
+    return;
+  }
+  listEl.innerHTML = pool.map(c => {
+    const cs = getCardState(c.id);
+    const statusTxt = cs.status === "new" ? "새 카드" : (cs.status === "learning" ? "다시 복습" : `간격 ${formatInterval(cs.interval)}`);
+    return `
+      <div class="list-item">
+        <div class="list-meta">
+          <span>${escapeHtml(CHAPTER_LABEL[c.tag] || c.tag)}</span>
+          <span>${statusTxt}</span>
+        </div>
+        <div class="list-q">${escapeHtml(c.q)} ${c.hint ? `<span style="color:#b45309;font-size:.82rem;">(${escapeHtml(c.hint)})</span>` : ""}</div>
+        <div class="list-a">${escapeHtml(c.a)}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.getElementById("tabStudy").classList.toggle("active", tab === "study");
+  document.getElementById("tabBrowse").classList.toggle("active", tab === "browse");
+  document.getElementById("studyView").style.display = tab === "study" ? "block" : "none";
+  document.getElementById("browseView").style.display = tab === "browse" ? "block" : "none";
+  if (tab === "browse") renderBrowse();
+  else renderStudy();
+}
+
+function renderAll() {
+  renderChapters();
+  renderStats();
+  if (activeTab === "study") renderStudy();
+  else renderBrowse();
+}
+
+// Canvas scratchpad (Apple Pencil + Touch + Mouse)
+let penColor = "#0f172a";
+const canvas = document.getElementById("scratchCanvas");
+const ctx = canvas.getContext("2d");
+let drawing = false;
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width) return;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(220 * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+}
+
+function clearScratchIfAuto() {
+  if (document.getElementById("scratchWrap").classList.contains("open")) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+function getPt(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+
+canvas.addEventListener("pointerdown", e => {
+  drawing = true;
+  canvas.setPointerCapture(e.pointerId);
+  const p = getPt(e);
+  ctx.strokeStyle = penColor;
+  ctx.lineWidth = e.pointerType === "pen" ? 2.4 : 2.8;
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+});
+canvas.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  const p = getPt(e);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+});
+canvas.addEventListener("pointerup", () => { drawing = false; });
+canvas.addEventListener("pointercancel", () => { drawing = false; });
+
+document.getElementById("btnToggleHint").onclick = () => {
+  state.showHint = !state.showHint;
+  saveState();
+  renderAll();
+};
+
+document.getElementById("btnToggleScratch").onclick = () => {
+  const wrap = document.getElementById("scratchWrap");
+  const open = wrap.classList.toggle("open");
+  document.getElementById("btnToggleScratch").classList.toggle("active", open);
+  if (open) setTimeout(resizeCanvas, 20);
+};
+
+document.getElementById("btnPenBlack").onclick = () => { penColor = "#0f172a"; };
+document.getElementById("btnPenBlue").onclick = () => { penColor = "#0284c7"; };
+document.getElementById("btnPenClear").onclick = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); };
+
+document.getElementById("tabStudy").onclick = () => switchTab("study");
+document.getElementById("tabBrowse").onclick = () => switchTab("browse");
+document.getElementById("searchInput").addEventListener("input", renderBrowse);
+
+document.getElementById("btnExport").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `mathe5_anki_backup_${todayStr()}.json`;
+  a.click();
+};
+
+document.getElementById("btnImport").onclick = () => document.getElementById("fileImport").click();
+document.getElementById("fileImport").onchange = e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      if (!parsed.cards) throw new Error("invalid");
+      state = Object.assign(defaultState(), parsed);
+      saveState();
+      currentCard = pickNextCard();
+      answerShown = false;
+      renderAll();
+      alert("학습 기록을 불러왔습니다.");
+    } catch (err) {
+      alert("올바른 백업 JSON 파일이 아닙니다.");
+    }
+  };
+  reader.readAsText(file);
+};
+
+document.getElementById("btnReset").onclick = () => {
+  if (!confirm("지금까지 저장된 복습 기록을 모두 초기화할까요?")) return;
+  state = defaultState();
+  sessionAgainQueue = [];
+  extraNewUnlocked = 0;
+  saveState();
+  currentCard = pickNextCard();
+  answerShown = false;
+  renderAll();
+};
+
+document.addEventListener("keydown", e => {
+  if (activeTab !== "study" || document.activeElement.tagName === "INPUT") return;
+  if (e.code === "Space") {
+    e.preventDefault();
+    if (!answerShown && currentCard) {
+      answerShown = true;
+      renderStudy();
+    }
+  } else if (answerShown) {
+    if (e.key === "1") rateCard(0);
+    else if (e.key === "2") rateCard(1);
+    else if (e.key === "3") rateCard(2);
+    else if (e.key === "4") rateCard(3);
+  }
+});
+
+renderAll();
+</script>
+</body>
+</html>
