@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>수학 숙제 도우미 · Mathe Hausaufgaben</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #fef3c7 0%, #f8fafc 40%); color: #0f172a; padding: 18px 14px 48px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  a.back { color: #0369a1; text-decoration: none; font-weight: 600; }
+  h1 { font-size: 24px; margin: 10px 0 4px; }
+  .sub { color: #475569; margin: 0 0 16px; font-size: 15px; }
+  .search { display: flex; gap: 8px; margin-bottom: 14px; }
+  .search input { flex: 1; font-size: 18px; padding: 12px; border: 2px solid #f59e0b; border-radius: 12px; }
+  .search button { font-size: 16px; padding: 0 16px; border: 0; border-radius: 12px; background: #f59e0b; color: #fff; font-weight: 700; }
+  .hw-list { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+  .hw-chip { border: 1px solid #fcd34d; background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 14px; cursor: pointer; }
+  .hw-chip.active { background: #f59e0b; color: #fff; border-color: #f59e0b; }
+  .card { background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 4px 16px rgba(0,0,0,.06); margin-bottom: 14px; }
+  .card h2 { margin: 0 0 6px; font-size: 20px; }
+  .meta { color: #64748b; font-size: 14px; margin-bottom: 10px; }
+  .rule { border-left: 5px solid #0284c7; background: #f0f9ff; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+  .rule b.de { color: #0369a1; }
+  .rule .ex { font-family: 'Consolas', monospace; background: #fff; border-radius: 6px; padding: 4px 8px; display: inline-block; margin-top: 4px; }
+  .warn { border-left-color: #dc2626; background: #fef2f2; }
+  table.map { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.map td { border-bottom: 1px solid #e2e8f0; padding: 7px 4px; vertical-align: top; }
+  table.map td:first-child { white-space: nowrap; font-weight: 700; color: #b45309; width: 70px; }
+  .todo { list-style: none; padding: 0; margin: 0; }
+  .todo li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px dashed #e2e8f0; font-size: 16px; }
+  .todo input { width: 26px; height: 26px; flex: none; }
+  .todo .say { flex: 1; }
+  .todo .say small { display: block; color: #64748b; font-size: 13px; }
+  .go { flex: none; text-decoration: none; background: #0d9488; color: #fff; border-radius: 10px; padding: 9px 12px; font-weight: 700; font-size: 14px; }
+  .go.anki { background: #7c3aed; }
+  .go.book { background: #64748b; }
+  .empty { color: #64748b; text-align: center; padding: 24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">← 학습 허브</a>
+  <h1>📒 수학 숙제 도우미</h1>
+  <p class="sub">숙제 쪽수를 넣으면 → 그 숙제의 개념(교과서 몇 쪽인지)과 한국어 설명, 그리고 순서대로 시킬 일(안키 카드·드릴)이 나와요.</p>
+
+  <div class="search">
+    <input id="pageInput" type="number" inputmode="numeric" placeholder="숙제 쪽수 (예: 60)">
+    <button id="btnFind" type="button">찾기</button>
+  </div>
+  <div class="hw-list" id="hwList"></div>
+  <div id="out"></div>
+</div>
+
+<script>
+// 숙제 쪽 → 개념. 새 숙제는 이 목록에 한 덩어리씩 추가한다.
+const HW = [
+  {
+    pages: [60, 61],
+    chapter: "II Addition und Subtraktion ganzer Zahlen · 5 Rechengesetze",
+    titleKo: "계산 법칙 (교환법칙·결합법칙) + 괄호 줄여 쓰기",
+    conceptPages: "교과서 58~59쪽",
+    rules: [
+      { de: "Kommutativgesetz (KG) · 교환법칙",
+        ko: "더하기는 순서를 바꿔도 답이 같아요. 음수는 자기 부호를 데리고 자리를 옮겨요.",
+        ex: "a + b = b + a  ·  (−3) + (+7) = (+7) + (−3)" },
+      { de: "Assoziativgesetz (AG) · 결합법칙",
+        ko: "세 수 이상을 더할 때는 괄호를 어디에 쳐도 답이 같아요. 그래서 계산하기 쉬운 짝부터 묶어요.",
+        ex: "(a + b) + c = a + (b + c)  ·  338 + 489 + 162 = (338 + 162) + 489 = 500 + 489 = 989" },
+      { de: "Beachte: Subtraktion · 빼기에는 법칙이 없어요!", warn: true,
+        ko: "빼기는 순서를 바꾸거나 괄호를 옮기면 답이 달라져요. 빼기를 «반대 수 더하기»로 바꾼 다음에만 법칙을 쓸 수 있어요.",
+        ex: "37 − 56 − 47 = 37 − 47 − 56 = −10 − 56 = −66" },
+      { de: "Vereinfachte Schreibweise · 괄호 줄여 쓰기",
+        ko: "부호가 같으면 +, 다르면 − 로 합쳐요. 맨 앞 음수의 괄호는 그냥 지워도 돼요.",
+        ex: "+(+4) = +4   +(−4) = −4   −(+4) = −4   −(−4) = +4   ·  (−5) + (−4) = −5 − 4" },
+      { de: "Plusglieder / Minusglieder · 플러스 항과 마이너스 항",
+        ko: "긴 식은 플러스 항끼리, 마이너스 항끼리 먼저 모아서 계산하면 쉬워요.",
+        ex: "−64 + 17 − 26 + 13 + 38 = (17 + 13 + 38) − (64 + 26) = 68 − 90 = −22" },
+      { de: "Überschlag · 어림셈",
+        ko: "정확히 풀기 전에 수를 반올림해서 대충 답을 내 봐요. 마지막 답이 어림값과 비슷하면 잘 푼 거예요.",
+        ex: "25 + 41 − 31 − 78 + 39 − 52 ≈ 30 + 40 − 30 − 80 + 40 − 50 = −50 (정확: −56)" }
+    ],
+    taskMap: [
+      ["1, 2", "교환·결합법칙으로 딱 떨어지는 짝부터 더하기"],
+      ["3", "괄호 줄여 쓰기 (+(−) → −, −(−) → +)"],
+      ["4, 6", "빼기를 «반대 수 더하기»로 바꾼 뒤 짝 맞추기"],
+      ["5", "계산한 뒤 답이 같은 식 찾기 (답은 −19 아니면 19)"],
+      ["7", "□ 구하기 = 거꾸로 계산 (Umkehraufgabe)"],
+      ["8", "통장 문장제: 거꾸로 계산"],
+      ["9", "어림(Überschlag) 먼저, 그다음 정확히"],
+      ["10", "틀린 곳 찾기: 부호를 안 데리고 옮김 / 빼기에 괄호를 함부로 침"]
+    ],
+    todo: [
+      { say: "«교과서 58~59쪽 노란·파란 상자 같이 읽자»", small: "엄마가 위 한국어 설명을 보면서 3분", link: null },
+      { say: "«안키에서 이 개념 카드 다 해»", small: "계산 법칙·괄호 줄여 쓰기·어림 카드만 모아 놨어요",
+        link: "./mathe-5-anki.html?tag=Mathe_Kapitel_2&find=kommutativgesetz|assoziativgesetz|vertausch|als summe|überschlag|vereinfacht|plusglieder&label=숙제 S.60 개념", kind: "anki", btn: "안키 카드" },
+      { say: "«드릴 ⑥ 계산 법칙 20문제 풀어»", small: "숫자만 바뀌는 같은 유형, 자동 채점", link: "./mathe-5-kap2-drill.html?mode=laws", btn: "드릴 ⑥" },
+      { say: "«60쪽 숙제 드릴로 한 번 더 풀어»", small: "교과서 60쪽 1~10번 그대로 61문제, 틀리면 풀이", link: "./mathe-5-kap2-drill.html?mode=s60", btn: "드릴 ⑦" },
+      { say: "«틀린 문제 오답 격파실에서 다 없애»", small: "0개가 될 때까지", link: "./mathe-5-kap2-drill.html?mode=wrong", btn: "오답" }
+    ]
+  }
+];
+
+const DONE_KEY = "kinder_mathe5_hw_done_v1";
+let done = {};
+try { done = JSON.parse(localStorage.getItem(DONE_KEY) || "{}"); } catch (e) { done = {}; }
+
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+function render(hw) {
+  const out = document.getElementById("out");
+  if (!hw) { out.innerHTML = `<div class="card empty">이 쪽은 아직 정리 안 됐어요. Claude에게 «숙제 ○○쪽» 이라고 알려 주세요.</div>`; return; }
+  const key = hw.pages[0];
+  const rules = hw.rules.map(r => `
+    <div class="rule ${r.warn ? "warn" : ""}">
+      <b class="de">${esc(r.de)}</b><br>${esc(r.ko)}<br><span class="ex">${esc(r.ex)}</span>
+    </div>`).join("");
+  const map = hw.taskMap.map(([n, t]) => `<tr><td>${esc(n)}번</td><td>${esc(t)}</td></tr>`).join("");
+  const todo = hw.todo.map((t, i) => {
+    const id = `${key}_${i}`;
+    return `<li>
+      <input type="checkbox" data-id="${id}" ${done[id] ? "checked" : ""}>
+      <div class="say">${i + 1}. ${esc(t.say)}<small>${esc(t.small)}</small></div>
+      ${t.link ? `<a class="go ${t.kind || ""}" href="${t.link}">${esc(t.btn)} →</a>` : `<span class="go book">교과서</span>`}
+    </li>`;
+  }).join("");
+  out.innerHTML = `
+    <div class="card">
+      <h2>✅ 오늘 시킬 순서</h2>
+      <ul class="todo">${todo}</ul>
+    </div>
+    <div class="card">
+      <h2>💡 ${esc(hw.titleKo)}</h2>
+      <div class="meta">숙제 ${hw.pages.join("·")}쪽 → 개념은 <b>${esc(hw.conceptPages)}</b> · ${esc(hw.chapter)}</div>
+      ${rules}
+    </div>
+    <div class="card">
+      <h2>🔢 숙제 번호별로 쓰는 개념</h2>
+      <table class="map">${map}</table>
+    </div>`;
+  out.querySelectorAll(".todo input").forEach(cb => {
+    cb.onchange = () => { done[cb.dataset.id] = cb.checked; localStorage.setItem(DONE_KEY, JSON.stringify(done)); };
+  });
+  document.querySelectorAll(".hw-chip").forEach(c => c.classList.toggle("active", Number(c.dataset.p) === key));
+}
+
+function findPage(p) { return HW.find(h => h.pages.includes(Number(p))); }
+
+document.getElementById("hwList").innerHTML = HW.map(h =>
+  `<span class="hw-chip" data-p="${h.pages[0]}">S.${h.pages[0]}${h.pages.length > 1 ? "~" + h.pages[h.pages.length - 1] : ""} ${esc(h.titleKo.split(" (")[0])}</span>`).join("");
+document.querySelectorAll(".hw-chip").forEach(c => c.onclick = () => { document.getElementById("pageInput").value = c.dataset.p; render(findPage(c.dataset.p)); });
+document.getElementById("btnFind").onclick = () => render(findPage(document.getElementById("pageInput").value));
+document.getElementById("pageInput").addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("btnFind").click(); });
+
+const q = new URLSearchParams(location.search).get("s");
+const first = findPage(q) || HW[HW.length - 1];
+document.getElementById("pageInput").value = q || first.pages[0];
+render(first);
+</script>
+</body>
+</html>

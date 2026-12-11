@@ -612,6 +612,10 @@ function saveState() {
 }
 
 let state = loadState();
+// 숙제 개념 바로가기: ?find=단어1|단어2 → 그 단어가 들어간 카드만, 새 카드 하루 한도 없이
+const FIND_RAW = new URLSearchParams(window.location.search).get("find") || "";
+let FIND_TERMS = FIND_RAW.split("|").map(t => t.trim().toLowerCase()).filter(Boolean);
+const FIND_LABEL = new URLSearchParams(window.location.search).get("label") || "숙제 개념";
 (() => {
   const paramTag = new URLSearchParams(window.location.search).get("tag");
   if (paramTag && (paramTag === "ALL" || CHAPTERS.some(c => c.tag === paramTag))) {
@@ -706,6 +710,13 @@ function computeNext(cs, grade) {
 }
 
 function filteredCards() {
+  if (FIND_TERMS.length) {
+    return CARDS.filter(c => {
+      if (state.selectedTag !== "ALL" && c.tag !== state.selectedTag) return false;
+      const hay = `${c.q} ${c.hint} ${c.a} ${c.ex}`.toLowerCase();
+      return FIND_TERMS.some(t => hay.includes(t));
+    });
+  }
   if (state.selectedTag === "ALL") return CARDS;
   return CARDS.filter(c => c.tag === state.selectedTag);
 }
@@ -726,7 +737,7 @@ function getQueues() {
   due.sort((a, b) => a.due - b.due);
 
   const remainNewQuota = Math.max(0, (state.dailyNewCap + extraNewUnlocked) - state.todayNewIntroduced);
-  const availNew = news.slice(0, remainNewQuota);
+  const availNew = FIND_TERMS.length ? news : news.slice(0, remainNewQuota);
   return {
     dueCards: due.map(x => x.card),
     newCards: availNew,
@@ -789,9 +800,16 @@ function renderChapters() {
     const act = state.selectedTag === ch.tag ? "active" : "";
     htmlStr += `<button class="chap-btn ${act}" data-tag="${ch.tag}">${ch.label} (${cnt})</button>`;
   }
+  if (FIND_TERMS.length) {
+    htmlStr = `<button class="chap-btn active" type="button">🔎 ${FIND_LABEL} (${filteredCards().length}장)</button>` + htmlStr.replace(/ active"/g, '"');
+  }
   bar.innerHTML = htmlStr;
-  bar.querySelectorAll(".chap-btn").forEach(btn => {
+  bar.querySelectorAll(".chap-btn[data-tag]").forEach(btn => {
     btn.onclick = () => {
+      if (FIND_TERMS.length) {
+        FIND_TERMS = [];
+        history.replaceState(null, "", window.location.pathname);
+      }
       state.selectedTag = btn.dataset.tag;
       saveState();
       answerShown = false;

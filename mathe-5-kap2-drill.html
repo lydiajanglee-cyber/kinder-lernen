@@ -579,6 +579,11 @@ const MODE_PAGES = {
 };
 
 let state = loadState();
+(() => {
+  // 숙제 도우미 바로가기: ?mode=s60 처럼 모드 지정
+  const m = new URLSearchParams(window.location.search).get("mode");
+  if (m && ["add","sub","term","eq","teste","laws","s60","wrong"].includes(m)) state.mode = m;
+})();
 let currentProblem = null;
 let checked = false;
 let testeIdx = 0;
