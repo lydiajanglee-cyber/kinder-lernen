@@ -1036,6 +1036,18 @@ function rateCard(grade) {
     due: nxt.due
   };
 
+  // 엄마 보고서용 날짜별 기록 (최근 60일만)
+  try {
+    const dkey = todayStr();
+    state.log = state.log || {};
+    const L = state.log[dkey] || (state.log[dkey] = { n: 0, again: 0, items: [] });
+    L.n += 1;
+    if (nxt.requeue) L.again += 1;
+    if (L.items.length < 400) L.items.push({ q: String(currentCard.q).slice(0, 90), a: String(currentCard.a).replace(/<[^>]+>/g, " ").slice(0, 70), ok: !nxt.requeue, t: currentCard.tag });
+    const days = Object.keys(state.log).sort();
+    while (days.length > 60) delete state.log[days.shift()];
+  } catch (e) {}
+
   if (nxt.requeue) {
     if (!sessionAgainQueue.includes(currentCard.id)) {
       sessionAgainQueue.push(currentCard.id);

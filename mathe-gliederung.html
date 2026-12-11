@@ -209,6 +209,10 @@ function check(got, want, shown) {
 }
 
 function finish() {
+  try {
+    const d = new Date(); const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    st.log = st.log || {}; st.log[k] = (st.log[k] || 0) + 1; save();
+  } catch (e) {}
   document.getElementById("term").innerHTML = esc(str(root)) + ` = ${root.v}`;
   document.getElementById("qbox").innerHTML = `<div class="q">🎉 끝! Termwert = ${root.v}</div>`;
   document.getElementById("tree").innerHTML = treeHtml(root, "");

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="학습">
+<meta name="theme-color" content="#0369a1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>학습 보고서 · Lernbericht</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #dcfce7 0%, #f8fafc 40%); color: #0f172a; padding: 18px 14px 48px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  a.back { color: #15803d; text-decoration: none; font-weight: 600; }
+  h1 { font-size: 24px; margin: 10px 0 4px; }
+  .sub { color: #475569; margin: 0 0 14px; font-size: 14px; }
+  .send { width: 100%; font-size: 18px; padding: 14px; border: 0; border-radius: 14px; background: #16a34a; color: #fff; font-weight: 800; margin-bottom: 14px; }
+  .card { background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.06); margin-bottom: 14px; }
+  .card h2 { margin: 0 0 10px; font-size: 18px; }
+  .days { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .day { border: 1px solid #bbf7d0; background: #fff; border-radius: 999px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+  .day.active { background: #16a34a; color: #fff; border-color: #16a34a; }
+  .day.empty { color: #94a3b8; }
+  .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 15px; }
+  .row b { color: #15803d; }
+  details { margin-top: 6px; }
+  summary { cursor: pointer; color: #0369a1; font-size: 14px; }
+  ul.items { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: #334155; max-height: 320px; overflow: auto; }
+  .bad { color: #b91c1c; }
+  .none { color: #94a3b8; font-size: 14px; }
+  table.week { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.week th, table.week td { border-bottom: 1px solid #e2e8f0; padding: 6px 4px; text-align: center; }
+  table.week th:first-child, table.week td:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">← 학습 허브</a>
+  <h1>📊 학습 보고서</h1>
+  <p class="sub">이 기기에서 공부한 기록이에요. 아래 초록 버튼으로 엄마에게 카톡·왓츠앱으로 보낼 수 있어요.</p>
+  <button class="send" id="btnSend" type="button">📤 엄마에게 오늘 보고서 보내기</button>
+  <div class="days" id="days"></div>
+  <div id="out"></div>
+  <div class="card">
+    <h2>🗓 최근 7일</h2>
+    <div id="week"></div>
+  </div>
+</div>
+
+<script>
+const ANKI = [
+  { key: "kinder_mathe5_anki_v2", name: "📘 수학 안키" },
+  { key: "kinder_englisch5_anki_v2", name: "📗 영어 안키" },
+  { key: "kinder_deutsch5_anki_v1", name: "📕 독일어 안키" }
+];
+const DRILL = { key: "kinder_mathe5_kap2_drill_v1", name: "🧮 수학 드릴" };
+const TREE = { key: "kinder_mathe5_gliederung_v1", name: "🌳 구조 나무" };
+const load = k => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } };
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const dstr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const WD = ["일", "월", "화", "수", "목", "금", "토"];
+const lastDays = n => { const a = []; const d = new Date(); for (let i = 0; i < n; i++) { a.push(dstr(d)); d.setDate(d.getDate() - 1); } return a; };
+const label = k => { const d = new Date(k + "T00:00:00"); return `${d.getMonth() + 1}/${d.getDate()}(${WD[d.getDay()]})`; };
+
+const data = { anki: ANKI.map(a => ({ ...a, st: load(a.key) })), drill: load(DRILL.key), tree: load(TREE.key) };
+
+function dayInfo(k) {
+  const anki = data.anki.map(a => ({ name: a.name, L: (a.st.log || {})[k], streak: a.st.streak || 0 }));
+  const drill = (data.drill.log || {})[k];
+  const tree = (data.tree.log || {})[k] || 0;
+  const total = anki.reduce((s, x) => s + (x.L ? x.L.n : 0), 0) + (drill ? drill.solved : 0) + tree;
+  return { anki, drill, tree, total };
+}
+
+function render(k) {
+  const I = dayInfo(k);
+  document.querySelectorAll(".day").forEach(b => b.classList.toggle("active", b.dataset.k === k));
+  let h = `<div class="card"><h2>${label(k)} 공부한 것</h2>`;
+  if (!I.total) h += `<div class="none">이 날은 기록이 없어요.</div>`;
+  for (const a of I.anki) {
+    if (!a.L) continue;
+    const okN = a.L.n - a.L.again;
+    h += `<div class="row"><span>${a.name}</span><span><b>${a.L.n}번</b> 봄 · 맞음 ${okN} · 다시 ${a.L.again}</span></div>
+      <details><summary>본 카드 ${a.L.items.length}개 보기</summary><ul class="items">${a.L.items.map(it => `<li class="${it.ok ? "" : "bad"}">${it.ok ? "✅" : "🔁"} ${esc(it.q)} → ${esc(it.a)}</li>`).join("")}</ul></details>`;
+  }
+  if (I.drill) {
+    h += `<div class="row"><span>${DRILL.name}</span><span><b>${I.drill.solved}문제</b> · 정답 ${I.drill.correct} (${Math.round(I.drill.correct / I.drill.solved * 100)}%)</span></div>`;
+    if (I.drill.wrong.length) h += `<details><summary>틀린 문제 ${I.drill.wrong.length}개 보기</summary><ul class="items">${I.drill.wrong.map(w => `<li class="bad">${esc(w)}</li>`).join("")}</ul></details>`;
+  }
+  if (I.tree) h += `<div class="row"><span>${TREE.name}</span><span><b>${I.tree}개</b> 완성</span></div>`;
+  h += `</div>`;
+  const wl = (data.drill.wrongList || []).length;
+  h += `<div class="card"><h2>📌 지금 상태</h2>
+    ${data.anki.map(a => `<div class="row"><span>${a.name}</span><span>연속 ${a.st.streak || 0}일 · 외운 카드 ${Object.values(a.st.cards || {}).filter(c => c.status === "review").length}장</span></div>`).join("")}
+    <div class="row"><span>🔥 오답 보관함</span><span>${wl ? `<b class="bad">${wl}개 남음</b>` : "0개 👍"}</span></div></div>`;
+  document.getElementById("out").innerHTML = h;
+}
+
+function week() {
+  const ks = lastDays(7).reverse();
+  let h = `<table class="week"><tr><th></th>${ks.map(k => `<th>${label(k)}</th>`).join("")}</tr>`;
+  for (const a of data.anki) h += `<tr><td>${a.name}</td>${ks.map(k => { const L = (a.st.log || {})[k]; return `<td>${L ? L.n : "–"}</td>`; }).join("")}</tr>`;
+  h += `<tr><td>${DRILL.name}</td>${ks.map(k => { const L = (data.drill.log || {})[k]; return `<td>${L ? L.solved : "–"}</td>`; }).join("")}</tr>`;
+  h += `<tr><td>${TREE.name}</td>${ks.map(k => `<td>${(data.tree.log || {})[k] || "–"}</td>`).join("")}</tr></table>`;
+  document.getElementById("week").innerHTML = h;
+}
+
+function reportText(k) {
+  const I = dayInfo(k);
+  const lines = [`📊 ${label(k)} 학습 보고서`];
+  if (!I.total) lines.push("오늘은 아직 공부 기록이 없어요.");
+  for (const a of I.anki) if (a.L) lines.push(`${a.name}: ${a.L.n}번 (맞음 ${a.L.n - a.L.again}, 다시 ${a.L.again})`);
+  if (I.drill) lines.push(`${DRILL.name}: ${I.drill.solved}문제, 정답 ${I.drill.correct}`);
+  if (I.tree) lines.push(`${TREE.name}: ${I.tree}개`);
+  const wl = (data.drill.wrongList || []).length;
+  lines.push(`오답 보관함: ${wl}개`);
+  if (I.drill && I.drill.wrong.length) { lines.push("", "틀린 문제:"); I.drill.wrong.slice(0, 10).forEach(w => lines.push("- " + w)); }
+  const again = I.anki.flatMap(a => (a.L ? a.L.items.filter(it => !it.ok) : []));
+  if (again.length) { lines.push("", "다시 본 카드:"); again.slice(0, 10).forEach(it => lines.push("- " + it.q)); }
+  return lines.join("\n");
+}
+
+let curK = dstr(new Date());
+document.getElementById("days").innerHTML = lastDays(14).map(k => {
+  const t = dayInfo(k).total;
+  return `<span class="day ${t ? "" : "empty"}" data-k="${k}">${label(k)}${t ? " · " + t : ""}</span>`;
+}).join("");
+document.querySelectorAll(".day").forEach(b => b.onclick = () => { curK = b.dataset.k; render(curK); });
+document.getElementById("btnSend").onclick = async () => {
+  const text = reportText(curK);
+  if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(text); document.getElementById("btnSend").textContent = "📋 복사됐어요! 카톡에 붙여넣기 하세요"; }
+  catch (e) { document.getElementById("out").insertAdjacentHTML("afterbegin", `<div class="card"><pre style="white-space:pre-wrap">${esc(text)}</pre></div>`); }
+};
+render(curK);
+week();
+</script>
+</body>
+</html>
