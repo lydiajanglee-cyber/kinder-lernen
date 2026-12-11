@@ -58,6 +58,51 @@
 // 숙제 쪽 → 개념. 새 숙제는 이 목록에 한 덩어리씩 추가한다.
 const HW = [
   {
+    pages: [46, 47],
+    chapter: "II Addition und Subtraktion ganzer Zahlen · 2 Terme",
+    titleKo: "식(Term)의 구조 나누기 — Gliederungsbaum (공책 정리한 부분)",
+    conceptPages: "교과서 45쪽 (예제는 46쪽 Beispiel 1~3)",
+    rules: [
+      { de: "Summe · 1. Summand + 2. Summand",
+        ko: "더하기 식은 Summe(합)이고, 더하는 두 수를 1. Summand, 2. Summand라고 불러요.",
+        ex: "2 + 4 = 6  →  2 = 1. Summand, 4 = 2. Summand, 6 = Wert der Summe" },
+      { de: "Differenz · Minuend − Subtrahend",
+        ko: "빼기 식은 Differenz(차)예요. 앞의 «빼어지는 수»가 Minuend, 뒤의 «빼는 수»가 Subtrahend예요.",
+        ex: "5 − 3 = 2  →  5 = Minuend, 3 = Subtrahend, 2 = Wert der Differenz" },
+      { de: "Art des Terms · 식의 종류",
+        ko: "식의 종류는 «맨 마지막에 하는 계산»이 정해요. 마지막이 − 이면 그 식 전체가 Differenz예요.",
+        ex: "(407 + 35) − (123 − 17)  →  마지막 계산이 − 이므로 Differenz" },
+      { de: "Gliederungsbaum · 구조 나무",
+        ko: "맨 위에 식의 종류를 쓰고, 아래로 내려가며 부분마다 이름(Minuend·Subtrahend·Summand)과 종류를 적어요. 계산할 때는 반대로 아래에서 위로!",
+        ex: "Differenz → Minuend: Summe (407 + 35) · Subtrahend: Differenz (123 − 17)" },
+      { de: "Man startet von unten! Innere Klammern zuerst.", warn: true,
+        ko: "계산은 나무 맨 아래(가장 안쪽 괄호)부터 해요. 괄호 없는 식은 왼쪽부터 차례로 계산해요.",
+        ex: "480 − [(310 − 23) + 38] = 480 − [287 + 38] = 480 − 325 = 155" },
+      { de: "Gliederung in Textform · 글로 나누기",
+        ko: "나무를 문장으로 써요: «Der Term ist eine Differenz. Der Minuend ist die Summe der Zahlen 407 und 35, der Subtrahend ist die Differenz der Zahlen 123 und 17.»",
+        ex: "(407 + 35) − (123 − 17) = 442 − 106 = 336" }
+    ],
+    taskMap: [
+      ["1", "왼쪽부터 차례로 계산 (fortlaufend), 괄호는 먼저"],
+      ["2", "Textform으로 나누기 (Der Term ist eine …)"],
+      ["3", "Gliederungsbaum 그리고 아래부터 계산"],
+      ["4, 11", "어림(Überschlag) 먼저, 그다음 정확히"],
+      ["5, 6", "문장제: 식 세우고 계산"],
+      ["7, 8, 13", "말로 된 식 ↔ 숫자 식 바꾸기 (Addiere die Summe … zur Zahl …)"],
+      ["9", "Rechenbaum (위에서 아래로 계산 순서)"],
+      ["10", "나무를 보고 식 만들기"],
+      ["12, 14", "Teste dich: 위 내용 종합"]
+    ],
+    todo: [
+      { say: "«공책 Terme 정리한 거 보여 줘, 같이 읽자»", small: "엄마는 위 한국어 설명을 보면서 · 교과서 45쪽 파란 상자", link: null },
+      { say: "«안키에서 Terme 개념 카드 다 해»", small: "Summand·Minuend·Subtrahend·식의 종류·계산 순서 카드 8장",
+        link: "./mathe-5-anki.html?tag=Mathe_Kapitel_2&find=teile von|was ist ein term|art eines terms|gliederungsbaum|reihenfolge berechnet|30 − 20|überschlag|geschachtelten&label=숙제 S.46 Terme", kind: "anki", btn: "안키 카드" },
+      { say: "«구조 나무 연습 10개 해 (쉬움 → 보통)»", small: "식의 종류 → 부분 이름 → 아래부터 계산, 끝나면 나무와 Textform이 나와요", link: "./mathe-gliederung.html", btn: "나무 연습" },
+      { say: "«드릴 ③ 괄호 계산 20문제 풀어»", small: "괄호·연속 계산 자동 채점", link: "./mathe-5-kap2-drill.html?mode=term", btn: "드릴 ③" },
+      { say: "«틀린 문제 오답 격파실에서 다 없애»", small: "0개가 될 때까지", link: "./mathe-5-kap2-drill.html?mode=wrong", btn: "오답" }
+    ]
+  },
+  {
     pages: [60, 61],
     chapter: "II Addition und Subtraktion ganzer Zahlen · 5 Rechengesetze",
     titleKo: "계산 법칙 (교환법칙·결합법칙) + 괄호 줄여 쓰기",

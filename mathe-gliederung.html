@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Gliederungsbaum 연습 · Terme gliedern</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #ede9fe 0%, #f8fafc 40%); color: #0f172a; padding: 18px 14px 48px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  a.back { color: #6d28d9; text-decoration: none; font-weight: 600; }
+  h1 { font-size: 22px; margin: 10px 0 4px; }
+  .sub { color: #475569; margin: 0 0 12px; font-size: 14px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+  .lvl { border: 1px solid #c4b5fd; background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 14px; cursor: pointer; }
+  .lvl.active { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+  .score { margin-left: auto; font-weight: 700; color: #6d28d9; }
+  .card { background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 4px 16px rgba(0,0,0,.06); margin-bottom: 14px; }
+  .term { font-family: 'Consolas', monospace; font-size: 26px; text-align: center; padding: 14px 6px; background: #f5f3ff; border-radius: 12px; letter-spacing: .5px; }
+  .q { font-size: 18px; font-weight: 700; margin: 16px 0 4px; }
+  .q-ko { color: #b45309; font-size: 14px; margin-bottom: 10px; }
+  .hl { background: #fde68a; border-radius: 4px; padding: 0 3px; }
+  .choices { display: flex; gap: 8px; flex-wrap: wrap; }
+  .choices button { font-size: 17px; padding: 12px 16px; border-radius: 12px; border: 2px solid #c4b5fd; background: #fff; cursor: pointer; }
+  .choices button.ok { background: #dcfce7; border-color: #16a34a; }
+  .choices button.bad { background: #fee2e2; border-color: #dc2626; }
+  .num-row { display: flex; gap: 8px; }
+  .num-row input { flex: 1; font-size: 20px; padding: 10px; border: 2px solid #c4b5fd; border-radius: 12px; }
+  .num-row button { font-size: 16px; padding: 0 16px; border: 0; border-radius: 12px; background: #7c3aed; color: #fff; font-weight: 700; }
+  .fb { margin-top: 10px; font-size: 15px; min-height: 22px; }
+  .fb.ok { color: #15803d; } .fb.bad { color: #b91c1c; }
+  .next { margin-top: 12px; width: 100%; font-size: 17px; padding: 14px; border: 0; border-radius: 12px; background: #0d9488; color: #fff; font-weight: 700; display: none; }
+  /* 나무 */
+  .tree { display: flex; justify-content: center; overflow-x: auto; padding: 8px 0; }
+  .node { display: flex; flex-direction: column; align-items: center; margin: 0 4px; }
+  .box { border: 2px solid #a78bfa; border-radius: 10px; padding: 4px 8px; text-align: center; font-size: 13px; background: #faf5ff; white-space: nowrap; }
+  .box .role { color: #6d28d9; font-weight: 700; }
+  .box .art { color: #dc2626; }
+  .box .val { font-family: 'Consolas', monospace; font-size: 15px; }
+  .kids { display: flex; align-items: flex-start; margin-top: 10px; position: relative; padding-top: 10px; border-top: 2px solid #ddd6fe; }
+  .textform { background: #f8fafc; border-radius: 10px; padding: 10px 12px; font-size: 15px; line-height: 1.5; }
+  .tip { font-size: 14px; color: #475569; background: #fffbeb; border-radius: 10px; padding: 10px 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./mathe-hausaufgaben.html?s=46">← 숙제 도우미</a>
+  <h1>🌳 Gliederungsbaum 연습 (Terme · S.45~47)</h1>
+  <p class="sub">식의 종류(Summe/Differenz) → 부분 이름(Summand·Minuend·Subtrahend) → «Man startet von unten!» 안쪽 괄호부터 계산</p>
+  <div class="bar">
+    <span class="lvl active" data-l="1">쉬움 (괄호 1개)</span>
+    <span class="lvl" data-l="2">보통 (괄호 2개)</span>
+    <span class="lvl" data-l="3">어려움 ([ ] 안 괄호)</span>
+    <span class="score" id="score">0 / 0</span>
+  </div>
+  <div class="card">
+    <div class="term" id="term"></div>
+    <div id="qbox"></div>
+    <button class="next" id="btnNext" type="button">다음 식 →</button>
+  </div>
+  <div class="card" id="treeCard" style="display:none">
+    <div class="q" style="margin-top:0">🌳 Gliederungsbaum</div>
+    <div class="tree" id="tree"></div>
+    <div class="q">📝 Gliederung in Textform</div>
+    <div class="textform" id="textform"></div>
+  </div>
+  <div class="tip">💡 <b>Art des Terms</b> = 맨 마지막에 하는 계산이에요. 마지막이 + 면 Summe(합), − 면 Differenz(차).<br>
+  + 의 두 부분: 1. Summand · 2. Summand &nbsp;|&nbsp; − 의 두 부분: Minuend(빼어지는 수) · Subtrahend(빼는 수)<br>
+  계산은 나무 맨 아래(안쪽 괄호)부터 위로 올라가요: <b>Man startet von unten!</b></div>
+</div>
+
+<script>
+const STORE = "kinder_mathe5_gliederung_v1";
+let st = { level: 1, right: 0, total: 0 };
+try { Object.assign(st, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) {}
+const save = () => localStorage.setItem(STORE, JSON.stringify(st));
+const ri = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const op = () => (Math.random() < 0.5 ? "+" : "−");
+
+function N(v) { return { v }; }
+function B(o, l, r) { return { o, l, r, v: o === "+" ? l.v + r.v : l.v - r.v }; }
+const isNum = n => n.o === undefined;
+const depth = n => (isNum(n) ? 0 : 1 + Math.max(depth(n.l), depth(n.r)));
+function allNonNeg(n) { return isNum(n) || (n.v >= 0 && allNonNeg(n.l) && allNonNeg(n.r)); }
+
+function gen(level) {
+  for (let t = 0; t < 200; t++) {
+    const n = () => N(ri(12, 900));
+    let root;
+    if (level === 1) root = Math.random() < 0.5 ? B(op(), n(), B(op(), n(), n())) : B(op(), B(op(), n(), n()), n());
+    else if (level === 2) root = B(op(), B(op(), n(), n()), B(op(), n(), n()));
+    else root = Math.random() < 0.5 ? B(op(), N(ri(800, 3000)), B(op(), B(op(), n(), n()), n()))
+                                    : B(op(), B(op(), N(ri(500, 2000)), B(op(), n(), n())), n());
+    if (allNonNeg(root)) return root;
+  }
+  return B("+", N(407), N(35));
+}
+
+// 식 쓰기: 안쪽은 ( ), 그 바깥은 [ ]
+function str(n, top = true) {
+  if (isNum(n)) return String(n.v);
+  const inner = `${str(n.l, false)} ${n.o} ${str(n.r, false)}`;
+  if (top) return inner;
+  return depth(n) >= 2 ? `[${inner}]` : `(${inner})`;
+}
+const art = n => (n.o === "+" ? "Summe" : "Differenz");
+const artKo = n => (n.o === "+" ? "합" : "차");
+const roles = o => (o === "+" ? ["1. Summand", "2. Summand"] : ["Minuend", "Subtrahend"]);
+
+function textform(n) {
+  const [rl, rr] = roles(n.o);
+  const part = (c, name) => {
+    if (isNum(c)) return `der ${name} ist ${c.v}`;
+    if (isNum(c.l) && isNum(c.r)) return `der ${name} ist die ${art(c)} der Zahlen ${c.l.v} und ${c.r.v}`;
+    { const inner = textform(c).replace(/^Der Term ist eine \w+\. /, "").replace(/\.$/, ""); return `der ${name} ist eine ${art(c)} (${inner.charAt(0).toLowerCase() + inner.slice(1)})`; }
+  };
+  return `Der Term ist eine ${art(n)}. ${cap(part(n.l, rl))}, ${part(n.r, rr)}.`;
+}
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+function treeHtml(n, role) {
+  const box = `<div class="box">${role ? `<div class="role">${role}</div>` : ""}${isNum(n) ? "" : `<div class="art">${art(n)}</div>`}<div class="val">${isNum(n) ? n.v : "= " + n.v}</div></div>`;
+  if (isNum(n)) return `<div class="node">${box}</div>`;
+  const [rl, rr] = roles(n.o);
+  return `<div class="node">${box}<div class="kids">${treeHtml(n.l, rl)}${treeHtml(n.r, rr)}</div></div>`;
+}
+
+let root, steps, si;
+function buildSteps(r) {
+  const s = [];
+  s.push({ kind: "art", node: r, q: "Welche Art hat der Term?", ko: "이 식의 종류는? (맨 마지막 계산이 무엇인지 보세요)" });
+  const [rl, rr] = roles(r.o);
+  [[r.l, rl], [r.r, rr]].forEach(([c, name]) => {
+    s.push({ kind: "role", node: c, answer: name, q: `Wie heißt der markierte Teil?`, ko: "노랗게 표시한 부분의 이름은?" });
+    if (!isNum(c)) s.push({ kind: "art", node: c, q: `Welche Art hat der markierte Teil?`, ko: "표시한 부분은 합(Summe)일까요, 차(Differenz)일까요?" });
+  });
+  // 계산: 아래부터(후위 순회)
+  const post = [];
+  (function walk(n) { if (isNum(n)) return; walk(n.l); walk(n.r); post.push(n); })(r);
+  post.forEach((n, i) => s.push({ kind: "calc", node: n, q: i === post.length - 1 ? "Berechne den Termwert." : "Man startet von unten! Berechne zuerst:", ko: i === post.length - 1 ? "마지막으로 전체 값을 구하세요." : "아래(안쪽 괄호)부터 계산해요." }));
+  return s;
+}
+
+// 표시할 부분을 위치로 정확히 칠한다 (같은 숫자가 다른 곳에 있어도 헷갈리지 않게)
+function markTerm(node, n = root, top = true) {
+  if (node === root && n === root) return str(root);
+  let s;
+  if (isNum(n)) s = String(n.v);
+  else {
+    const inner = `${markTerm(node, n.l, false)} ${n.o} ${markTerm(node, n.r, false)}`;
+    s = top ? inner : (depth(n) >= 2 ? `[${inner}]` : `(${inner})`);
+  }
+  return n === node ? `<span class="hl">${s}</span>` : s;
+}
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+function newTerm() {
+  root = gen(st.level);
+  steps = buildSteps(root);
+  si = 0;
+  document.getElementById("treeCard").style.display = "none";
+  document.getElementById("btnNext").style.display = "none";
+  showStep();
+}
+
+function showStep() {
+  const s = steps[si];
+  document.getElementById("term").innerHTML = markTerm(s.node);
+  const qb = document.getElementById("qbox");
+  let body = "";
+  if (s.kind === "art") body = `<div class="choices"><button data-a="Summe">Summe (합)</button><button data-a="Differenz">Differenz (차)</button></div>`;
+  else if (s.kind === "role") body = `<div class="choices">${["1. Summand", "2. Summand", "Minuend", "Subtrahend"].map(x => `<button data-a="${x}">${x}</button>`).join("")}</div>`;
+  else body = `<div class="num-row"><input id="numIn" inputmode="numeric" placeholder="${esc(str(s.node, false))} = ?"><button id="numBtn" type="button">확인</button></div>`;
+  qb.innerHTML = `<div class="q">${si + 1}/${steps.length}. ${s.q}</div><div class="q-ko">🇰🇷 ${s.ko}</div>${body}<div class="fb" id="fb"></div>`;
+  if (s.kind === "calc") {
+    const inp = document.getElementById("numIn");
+    inp.focus();
+    const go = () => check(parseInt(inp.value.replace(/[−–]/g, "-"), 10), s.node.v, String(s.node.v));
+    document.getElementById("numBtn").onclick = go;
+    inp.onkeydown = e => { if (e.key === "Enter") go(); };
+  } else {
+    const ans = s.kind === "art" ? art(s.node) : s.answer;
+    qb.querySelectorAll(".choices button").forEach(b => b.onclick = () => {
+      if (b.dataset.a === ans) b.classList.add("ok"); else b.classList.add("bad");
+      check(b.dataset.a, ans, ans);
+    });
+  }
+}
+
+let firstTry = true;
+function check(got, want, shown) {
+  const fb = document.getElementById("fb");
+  if (got === want) {
+    fb.className = "fb ok"; fb.textContent = "✅ Richtig!";
+    if (firstTry) st.right++;
+    st.total++; firstTry = true; save(); score();
+    setTimeout(() => { si++; if (si < steps.length) showStep(); else finish(); }, 550);
+  } else {
+    if (firstTry) { st.total++; save(); score(); }
+    firstTry = false;
+    fb.className = "fb bad"; fb.textContent = `❌ 다시! 정답: ${shown}`;
+  }
+}
+
+function finish() {
+  document.getElementById("term").innerHTML = esc(str(root)) + ` = ${root.v}`;
+  document.getElementById("qbox").innerHTML = `<div class="q">🎉 끝! Termwert = ${root.v}</div>`;
+  document.getElementById("tree").innerHTML = treeHtml(root, "");
+  document.getElementById("textform").textContent = textform(root);
+  document.getElementById("treeCard").style.display = "block";
+  const nx = document.getElementById("btnNext");
+  nx.style.display = "block"; nx.focus();
+}
+function score() { document.getElementById("score").textContent = `${st.right} / ${st.total}`; }
+
+document.getElementById("btnNext").onclick = newTerm;
+document.querySelectorAll(".lvl").forEach(l => {
+  l.classList.toggle("active", Number(l.dataset.l) === st.level);
+  l.onclick = () => { st.level = Number(l.dataset.l); save(); document.querySelectorAll(".lvl").forEach(x => x.classList.toggle("active", x === l)); newTerm(); };
+});
+score();
+newTerm();
+</script>
+</body>
+</html>
