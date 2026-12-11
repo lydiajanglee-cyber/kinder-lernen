@@ -508,6 +508,8 @@
     <button class="mode-btn" data-mode="term" type="button">③ 괄호·연속 계산</button>
     <button class="mode-btn" data-mode="eq" type="button">④ x 방정식</button>
     <button class="mode-btn" data-mode="teste" type="button">⑤ 교과서 S.69 실전 10제</button>
+    <button class="mode-btn" data-mode="laws" type="button">⑥ 계산 법칙·어림 (무한)</button>
+    <button class="mode-btn" data-mode="s60" type="button">⑦ 교과서 S.60 숙제 61문제</button>
     <button class="mode-btn wrong-btn" data-mode="wrong" type="button" id="btnWrongMode">🔥 오답 격파실 (<span id="wrongBadge">0</span>)</button>
   </div>
 
@@ -571,6 +573,8 @@ const MODE_PAGES = {
   term: "📖 교과서 개념 S.45, 58~59 · 연습문제 S.46~49, 60~62 · 해답 S.227~228",
   eq: "📖 방정식 연습문제: S.42(8~9), S.53(19·23), S.56(18), S.60(7), S.64(12), S.69(7) · 해답 S.226~228",
   teste: "📖 교과서 요약 S.68 · Teste dich! S.69 · 해답 S.228",
+  laws: "📖 계산 법칙(Rechengesetze) S.58~59 · 연습 S.60~61 · 해답 S.228",
+  s60: "📖 교과서 S.60 Aufgaben 1~10 (숙제) · 해답은 풀이 단계에",
   wrong: "📖 틀린 문제 복습 모드 · 2단원 종합 S.63~65, 69"
 };
 
@@ -578,6 +582,7 @@ let state = loadState();
 let currentProblem = null;
 let checked = false;
 let testeIdx = 0;
+let s60Idx = 0;
 
 function randInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -940,6 +945,1185 @@ const TESTE_S69 = [
   }
 ];
 
+
+const TESTE_S60 = [
+ {
+  "id": "s60_1a",
+  "tagLabel": "⑦ 교과서 S.60 · 1a",
+  "promptDe": "Rechne möglichst geschickt. Gib die verwendeten Rechengesetze an.",
+  "promptKo": "계산 법칙(교환·결합)으로 쉬운 짝부터 묶어 계산하세요.",
+  "expr": "315 + (986 + 885) = ?",
+  "answer": 2186,
+  "steps": [
+   {
+    "de": "Kommutativ- und Assoziativgesetz: (315 + 885) + 986",
+    "ko": "315와 885를 먼저 묶어요(끝자리가 5+5라 딱 떨어져요)."
+   },
+   {
+    "de": "1200 + 986 = 2186",
+    "ko": "1200 + 986 = 2186"
+   }
+  ]
+ },
+ {
+  "id": "s60_1b",
+  "tagLabel": "⑦ 교과서 S.60 · 1b",
+  "promptDe": "Rechne möglichst geschickt. Gib die verwendeten Rechengesetze an.",
+  "promptKo": "계산 법칙(교환·결합)으로 쉬운 짝부터 묶어 계산하세요.",
+  "expr": "443 + 269 + 157 = ?",
+  "answer": 869,
+  "steps": [
+   {
+    "de": "Kommutativ- und Assoziativgesetz: (443 + 157) + 269",
+    "ko": "443과 157을 먼저 더하면 600이 돼요."
+   },
+   {
+    "de": "600 + 269 = 869",
+    "ko": "600 + 269 = 869"
+   }
+  ]
+ },
+ {
+  "id": "s60_1c",
+  "tagLabel": "⑦ 교과서 S.60 · 1c",
+  "promptDe": "Rechne möglichst geschickt. Gib die verwendeten Rechengesetze an.",
+  "promptKo": "계산 법칙(교환·결합)으로 쉬운 짝부터 묶어 계산하세요.",
+  "expr": "4128 + (1310 + 1072) + 290 = ?",
+  "answer": 6800,
+  "steps": [
+   {
+    "de": "Kommutativ- und Assoziativgesetz: (4128 + 1072) + (1310 + 290)",
+    "ko": "4128+1072, 1310+290 이렇게 짝을 지어요."
+   },
+   {
+    "de": "5200 + 1600 = 6800",
+    "ko": "5200 + 1600 = 6800"
+   }
+  ]
+ },
+ {
+  "id": "s60_1d",
+  "tagLabel": "⑦ 교과서 S.60 · 1d",
+  "promptDe": "Rechne möglichst geschickt. Gib die verwendeten Rechengesetze an.",
+  "promptKo": "계산 법칙(교환·결합)으로 쉬운 짝부터 묶어 계산하세요.",
+  "expr": "(88 + 228) + 272 = ?",
+  "answer": 588,
+  "steps": [
+   {
+    "de": "Assoziativgesetz: 88 + (228 + 272)",
+    "ko": "괄호를 옮겨 228+272부터 계산해요."
+   },
+   {
+    "de": "88 + 500 = 588",
+    "ko": "88 + 500 = 588"
+   }
+  ]
+ },
+ {
+  "id": "s60_2a",
+  "tagLabel": "⑦ 교과서 S.60 · 2a",
+  "promptDe": "Berechne im Kopf.",
+  "promptKo": "더하면 딱 떨어지는 짝을 찾아 암산하세요.",
+  "expr": "26 + 18 + 14 + 82 = ?",
+  "answer": 140,
+  "steps": [
+   {
+    "de": "Geschickt ordnen: (26 + 14) + (18 + 82)",
+    "ko": "짝 맞추기: (26 + 14) + (18 + 82)"
+   },
+   {
+    "de": "40 + 100 = 140",
+    "ko": "40 + 100 = 140"
+   }
+  ]
+ },
+ {
+  "id": "s60_2b",
+  "tagLabel": "⑦ 교과서 S.60 · 2b",
+  "promptDe": "Berechne im Kopf.",
+  "promptKo": "더하면 딱 떨어지는 짝을 찾아 암산하세요.",
+  "expr": "33 + 85 + 67 + 15 + 12 = ?",
+  "answer": 212,
+  "steps": [
+   {
+    "de": "Geschickt ordnen: (33 + 67) + (85 + 15) + 12",
+    "ko": "짝 맞추기: (33 + 67) + (85 + 15) + 12"
+   },
+   {
+    "de": "100 + 100 + 12 = 212",
+    "ko": "100 + 100 + 12 = 212"
+   }
+  ]
+ },
+ {
+  "id": "s60_2c",
+  "tagLabel": "⑦ 교과서 S.60 · 2c",
+  "promptDe": "Berechne im Kopf.",
+  "promptKo": "더하면 딱 떨어지는 짝을 찾아 암산하세요.",
+  "expr": "99 + 45 + 1101 + 55 = ?",
+  "answer": 1300,
+  "steps": [
+   {
+    "de": "Geschickt ordnen: (99 + 1101) + (45 + 55)",
+    "ko": "짝 맞추기: (99 + 1101) + (45 + 55)"
+   },
+   {
+    "de": "1200 + 100 = 1300",
+    "ko": "1200 + 100 = 1300"
+   }
+  ]
+ },
+ {
+  "id": "s60_2d",
+  "tagLabel": "⑦ 교과서 S.60 · 2d",
+  "promptDe": "Berechne im Kopf.",
+  "promptKo": "더하면 딱 떨어지는 짝을 찾아 암산하세요.",
+  "expr": "892 + 117 + 783 + 108 + 56 = ?",
+  "answer": 1956,
+  "steps": [
+   {
+    "de": "Geschickt ordnen: (892 + 108) + (117 + 783) + 56",
+    "ko": "짝 맞추기: (892 + 108) + (117 + 783) + 56"
+   },
+   {
+    "de": "1000 + 900 + 56 = 1956",
+    "ko": "1000 + 900 + 56 = 1956"
+   }
+  ]
+ },
+ {
+  "id": "s60_2e",
+  "tagLabel": "⑦ 교과서 S.60 · 2e",
+  "promptDe": "Berechne im Kopf.",
+  "promptKo": "더하면 딱 떨어지는 짝을 찾아 암산하세요.",
+  "expr": "2020 + 8040 + 160 + 980 = ?",
+  "answer": 11200,
+  "steps": [
+   {
+    "de": "Geschickt ordnen: (2020 + 980) + (8040 + 160)",
+    "ko": "짝 맞추기: (2020 + 980) + (8040 + 160)"
+   },
+   {
+    "de": "3000 + 8200 = 11200",
+    "ko": "3000 + 8200 = 11200"
+   }
+  ]
+ },
+ {
+  "id": "s60_2f",
+  "tagLabel": "⑦ 교과서 S.60 · 2f",
+  "promptDe": "Berechne im Kopf.",
+  "promptKo": "더하면 딱 떨어지는 짝을 찾아 암산하세요.",
+  "expr": "5198 + 3004 + 802 + 296 = ?",
+  "answer": 9300,
+  "steps": [
+   {
+    "de": "Geschickt ordnen: (5198 + 802) + (3004 + 296)",
+    "ko": "짝 맞추기: (5198 + 802) + (3004 + 296)"
+   },
+   {
+    "de": "6000 + 3300 = 9300",
+    "ko": "6000 + 3300 = 9300"
+   }
+  ]
+ },
+ {
+  "id": "s60_3a",
+  "tagLabel": "⑦ 교과서 S.60 · 3a",
+  "promptDe": "Schreibe vereinfacht ohne Klammern. Berechne dann.",
+  "promptKo": "괄호를 없애 간단히 쓴 뒤 계산하세요. +(−)는 −, −(−)는 +예요.",
+  "expr": "(+38) + (−27) = ?",
+  "answer": 11,
+  "steps": [
+   {
+    "de": "Ohne Klammern: 38 − 27",
+    "ko": "괄호 없이: 38 − 27"
+   },
+   {
+    "de": "= 11",
+    "ko": "답: 11"
+   }
+  ]
+ },
+ {
+  "id": "s60_3b",
+  "tagLabel": "⑦ 교과서 S.60 · 3b",
+  "promptDe": "Schreibe vereinfacht ohne Klammern. Berechne dann.",
+  "promptKo": "괄호를 없애 간단히 쓴 뒤 계산하세요. +(−)는 −, −(−)는 +예요.",
+  "expr": "(+89) − (+25) = ?",
+  "answer": 64,
+  "steps": [
+   {
+    "de": "Ohne Klammern: 89 − 25",
+    "ko": "괄호 없이: 89 − 25"
+   },
+   {
+    "de": "= 64",
+    "ko": "답: 64"
+   }
+  ]
+ },
+ {
+  "id": "s60_3c",
+  "tagLabel": "⑦ 교과서 S.60 · 3c",
+  "promptDe": "Schreibe vereinfacht ohne Klammern. Berechne dann.",
+  "promptKo": "괄호를 없애 간단히 쓴 뒤 계산하세요. +(−)는 −, −(−)는 +예요.",
+  "expr": "(+107) − (−38) = ?",
+  "answer": 145,
+  "steps": [
+   {
+    "de": "Ohne Klammern: 107 + 38",
+    "ko": "괄호 없이: 107 + 38"
+   },
+   {
+    "de": "= 145",
+    "ko": "답: 145"
+   }
+  ]
+ },
+ {
+  "id": "s60_3d",
+  "tagLabel": "⑦ 교과서 S.60 · 3d",
+  "promptDe": "Schreibe vereinfacht ohne Klammern. Berechne dann.",
+  "promptKo": "괄호를 없애 간단히 쓴 뒤 계산하세요. +(−)는 −, −(−)는 +예요.",
+  "expr": "(−340) + (−13) = ?",
+  "answer": -353,
+  "steps": [
+   {
+    "de": "Ohne Klammern: −340 − 13",
+    "ko": "괄호 없이: −340 − 13"
+   },
+   {
+    "de": "= −353",
+    "ko": "답: −353"
+   }
+  ]
+ },
+ {
+  "id": "s60_3e",
+  "tagLabel": "⑦ 교과서 S.60 · 3e",
+  "promptDe": "Schreibe vereinfacht ohne Klammern. Berechne dann.",
+  "promptKo": "괄호를 없애 간단히 쓴 뒤 계산하세요. +(−)는 −, −(−)는 +예요.",
+  "expr": "(−3798) − (+92) = ?",
+  "answer": -3890,
+  "steps": [
+   {
+    "de": "Ohne Klammern: −3798 − 92",
+    "ko": "괄호 없이: −3798 − 92"
+   },
+   {
+    "de": "= −3890",
+    "ko": "답: −3890"
+   }
+  ]
+ },
+ {
+  "id": "s60_3f",
+  "tagLabel": "⑦ 교과서 S.60 · 3f",
+  "promptDe": "Schreibe vereinfacht ohne Klammern. Berechne dann.",
+  "promptKo": "괄호를 없애 간단히 쓴 뒤 계산하세요. +(−)는 −, −(−)는 +예요.",
+  "expr": "(−129) − (+10⁵) = ?",
+  "answer": -100129,
+  "steps": [
+   {
+    "de": "Ohne Klammern: −129 − 100000",
+    "ko": "괄호 없이: −129 − 100000"
+   },
+   {
+    "de": "= −100129",
+    "ko": "답: −100129"
+   }
+  ]
+ },
+ {
+  "id": "s60_3g",
+  "tagLabel": "⑦ 교과서 S.60 · 3g",
+  "promptDe": "Schreibe vereinfacht ohne Klammern. Berechne dann.",
+  "promptKo": "괄호를 없애 간단히 쓴 뒤 계산하세요. +(−)는 −, −(−)는 +예요.",
+  "expr": "(−318) − (−722) = ?",
+  "answer": 404,
+  "steps": [
+   {
+    "de": "Ohne Klammern: −318 + 722",
+    "ko": "괄호 없이: −318 + 722"
+   },
+   {
+    "de": "= 404",
+    "ko": "답: 404"
+   }
+  ]
+ },
+ {
+  "id": "s60_3h",
+  "tagLabel": "⑦ 교과서 S.60 · 3h",
+  "promptDe": "Schreibe vereinfacht ohne Klammern. Berechne dann.",
+  "promptKo": "괄호를 없애 간단히 쓴 뒤 계산하세요. +(−)는 −, −(−)는 +예요.",
+  "expr": "(−95) + (−7992) = ?",
+  "answer": -8087,
+  "steps": [
+   {
+    "de": "Ohne Klammern: −95 − 7992",
+    "ko": "괄호 없이: −95 − 7992"
+   },
+   {
+    "de": "= −8087",
+    "ko": "답: −8087"
+   }
+  ]
+ },
+ {
+  "id": "s60_4a",
+  "tagLabel": "⑦ 교과서 S.60 · 4a",
+  "promptDe": "Schreibe als Summe und berechne.",
+  "promptKo": "빼기를 «반대 수 더하기»로 바꿔 계산하세요.",
+  "expr": "31 − 50 = ?",
+  "answer": -19,
+  "steps": [
+   {
+    "de": "Als Summe: 31 + (−50)",
+    "ko": "덧셈으로: 31 + (−50)"
+   },
+   {
+    "de": "= −19",
+    "ko": "답: −19"
+   }
+  ]
+ },
+ {
+  "id": "s60_4b",
+  "tagLabel": "⑦ 교과서 S.60 · 4b",
+  "promptDe": "Schreibe als Summe und berechne.",
+  "promptKo": "빼기를 «반대 수 더하기»로 바꿔 계산하세요.",
+  "expr": "19 − (−5) = ?",
+  "answer": 24,
+  "steps": [
+   {
+    "de": "Als Summe: 19 + 5",
+    "ko": "덧셈으로: 19 + 5"
+   },
+   {
+    "de": "= 24",
+    "ko": "답: 24"
+   }
+  ]
+ },
+ {
+  "id": "s60_4c",
+  "tagLabel": "⑦ 교과서 S.60 · 4c",
+  "promptDe": "Schreibe als Summe und berechne.",
+  "promptKo": "빼기를 «반대 수 더하기»로 바꿔 계산하세요.",
+  "expr": "−780 − 41 = ?",
+  "answer": -821,
+  "steps": [
+   {
+    "de": "Als Summe: −780 + (−41)",
+    "ko": "덧셈으로: −780 + (−41)"
+   },
+   {
+    "de": "= −821",
+    "ko": "답: −821"
+   }
+  ]
+ },
+ {
+  "id": "s60_4d",
+  "tagLabel": "⑦ 교과서 S.60 · 4d",
+  "promptDe": "Schreibe als Summe und berechne.",
+  "promptKo": "빼기를 «반대 수 더하기»로 바꿔 계산하세요.",
+  "expr": "83 − (−42) = ?",
+  "answer": 125,
+  "steps": [
+   {
+    "de": "Als Summe: 83 + 42",
+    "ko": "덧셈으로: 83 + 42"
+   },
+   {
+    "de": "= 125",
+    "ko": "답: 125"
+   }
+  ]
+ },
+ {
+  "id": "s60_4e",
+  "tagLabel": "⑦ 교과서 S.60 · 4e",
+  "promptDe": "Schreibe als Summe und berechne.",
+  "promptKo": "빼기를 «반대 수 더하기»로 바꿔 계산하세요.",
+  "expr": "−37 − (−25) = ?",
+  "answer": -12,
+  "steps": [
+   {
+    "de": "Als Summe: −37 + 25",
+    "ko": "덧셈으로: −37 + 25"
+   },
+   {
+    "de": "= −12",
+    "ko": "답: −12"
+   }
+  ]
+ },
+ {
+  "id": "s60_4f",
+  "tagLabel": "⑦ 교과서 S.60 · 4f",
+  "promptDe": "Schreibe als Summe und berechne.",
+  "promptKo": "빼기를 «반대 수 더하기»로 바꿔 계산하세요.",
+  "expr": "−849 − (−76) = ?",
+  "answer": -773,
+  "steps": [
+   {
+    "de": "Als Summe: −849 + 76",
+    "ko": "덧셈으로: −849 + 76"
+   },
+   {
+    "de": "= −773",
+    "ko": "답: −773"
+   }
+  ]
+ },
+ {
+  "id": "s60_4g",
+  "tagLabel": "⑦ 교과서 S.60 · 4g",
+  "promptDe": "Schreibe als Summe und berechne.",
+  "promptKo": "빼기를 «반대 수 더하기»로 바꿔 계산하세요.",
+  "expr": "−1006 − 82 = ?",
+  "answer": -1088,
+  "steps": [
+   {
+    "de": "Als Summe: −1006 + (−82)",
+    "ko": "덧셈으로: −1006 + (−82)"
+   },
+   {
+    "de": "= −1088",
+    "ko": "답: −1088"
+   }
+  ]
+ },
+ {
+  "id": "s60_4h",
+  "tagLabel": "⑦ 교과서 S.60 · 4h",
+  "promptDe": "Schreibe als Summe und berechne.",
+  "promptKo": "빼기를 «반대 수 더하기»로 바꿔 계산하세요.",
+  "expr": "10724 − 83 = ?",
+  "answer": 10641,
+  "steps": [
+   {
+    "de": "Als Summe: 10724 + (−83)",
+    "ko": "덧셈으로: 10724 + (−83)"
+   },
+   {
+    "de": "= 10641",
+    "ko": "답: 10641"
+   }
+  ]
+ },
+ {
+  "id": "s60_4i",
+  "tagLabel": "⑦ 교과서 S.60 · 4i",
+  "promptDe": "Schreibe als Summe und berechne.",
+  "promptKo": "빼기를 «반대 수 더하기»로 바꿔 계산하세요.",
+  "expr": "5963 − 50072 = ?",
+  "answer": -44109,
+  "steps": [
+   {
+    "de": "Als Summe: 5963 + (−50072)",
+    "ko": "덧셈으로: 5963 + (−50072)"
+   },
+   {
+    "de": "= −44109",
+    "ko": "답: −44109"
+   }
+  ]
+ },
+ {
+  "id": "s60_4j",
+  "tagLabel": "⑦ 교과서 S.60 · 4j",
+  "promptDe": "Schreibe als Summe und berechne.",
+  "promptKo": "빼기를 «반대 수 더하기»로 바꿔 계산하세요.",
+  "expr": "−74 − 799628 = ?",
+  "answer": -799702,
+  "steps": [
+   {
+    "de": "Als Summe: −74 + (−799628)",
+    "ko": "덧셈으로: −74 + (−799628)"
+   },
+   {
+    "de": "= −799702",
+    "ko": "답: −799702"
+   }
+  ]
+ },
+ {
+  "id": "s60_4k",
+  "tagLabel": "⑦ 교과서 S.60 · 4k",
+  "promptDe": "Schreibe als Summe und berechne.",
+  "promptKo": "빼기를 «반대 수 더하기»로 바꿔 계산하세요.",
+  "expr": "8899 − 95 = ?",
+  "answer": 8804,
+  "steps": [
+   {
+    "de": "Als Summe: 8899 + (−95)",
+    "ko": "덧셈으로: 8899 + (−95)"
+   },
+   {
+    "de": "= 8804",
+    "ko": "답: 8804"
+   }
+  ]
+ },
+ {
+  "id": "s60_4l",
+  "tagLabel": "⑦ 교과서 S.60 · 4l",
+  "promptDe": "Schreibe als Summe und berechne.",
+  "promptKo": "빼기를 «반대 수 더하기»로 바꿔 계산하세요.",
+  "expr": "348 − 10⁶ = ?",
+  "answer": -999652,
+  "steps": [
+   {
+    "de": "Als Summe: 348 + (−1000000)",
+    "ko": "덧셈으로: 348 + (−1000000)"
+   },
+   {
+    "de": "= −999652",
+    "ko": "답: −999652"
+   }
+  ]
+ },
+ {
+  "id": "s60_5a",
+  "tagLabel": "⑦ 교과서 S.60 · 5a",
+  "promptDe": "Berechne alle Terme. Welche haben den gleichen Termwert?",
+  "promptKo": "식을 계산하세요. 답이 같은 식끼리 같은 색으로 밑줄 쳐 보세요(답은 −19 아니면 19).",
+  "expr": "95 − 114 = ?",
+  "answer": -19,
+  "steps": [
+   {
+    "de": "Schritt für Schritt von links nach rechts (Klammern zuerst).",
+    "ko": "괄호 먼저, 그다음 왼쪽부터 차례로 계산해요."
+   },
+   {
+    "de": "= −19",
+    "ko": "답: −19 — 같은 값: 5a, 5c, 5e, 5f"
+   }
+  ]
+ },
+ {
+  "id": "s60_5b",
+  "tagLabel": "⑦ 교과서 S.60 · 5b",
+  "promptDe": "Berechne alle Terme. Welche haben den gleichen Termwert?",
+  "promptKo": "식을 계산하세요. 답이 같은 식끼리 같은 색으로 밑줄 쳐 보세요(답은 −19 아니면 19).",
+  "expr": "114 − 95 = ?",
+  "answer": 19,
+  "steps": [
+   {
+    "de": "Schritt für Schritt von links nach rechts (Klammern zuerst).",
+    "ko": "괄호 먼저, 그다음 왼쪽부터 차례로 계산해요."
+   },
+   {
+    "de": "= 19",
+    "ko": "답: 19 — 같은 값: 5b, 5d, 5g, 5h"
+   }
+  ]
+ },
+ {
+  "id": "s60_5c",
+  "tagLabel": "⑦ 교과서 S.60 · 5c",
+  "promptDe": "Berechne alle Terme. Welche haben den gleichen Termwert?",
+  "promptKo": "식을 계산하세요. 답이 같은 식끼리 같은 색으로 밑줄 쳐 보세요(답은 −19 아니면 19).",
+  "expr": "82 + (13 − 114) = ?",
+  "answer": -19,
+  "steps": [
+   {
+    "de": "Schritt für Schritt von links nach rechts (Klammern zuerst).",
+    "ko": "괄호 먼저, 그다음 왼쪽부터 차례로 계산해요."
+   },
+   {
+    "de": "= −19",
+    "ko": "답: −19 — 같은 값: 5a, 5c, 5e, 5f"
+   }
+  ]
+ },
+ {
+  "id": "s60_5d",
+  "tagLabel": "⑦ 교과서 S.60 · 5d",
+  "promptDe": "Berechne alle Terme. Welche haben den gleichen Termwert?",
+  "promptKo": "식을 계산하세요. 답이 같은 식끼리 같은 색으로 밑줄 쳐 보세요(답은 −19 아니면 19).",
+  "expr": "−95 + 114 = ?",
+  "answer": 19,
+  "steps": [
+   {
+    "de": "Schritt für Schritt von links nach rechts (Klammern zuerst).",
+    "ko": "괄호 먼저, 그다음 왼쪽부터 차례로 계산해요."
+   },
+   {
+    "de": "= 19",
+    "ko": "답: 19 — 같은 값: 5b, 5d, 5g, 5h"
+   }
+  ]
+ },
+ {
+  "id": "s60_5e",
+  "tagLabel": "⑦ 교과서 S.60 · 5e",
+  "promptDe": "Berechne alle Terme. Welche haben den gleichen Termwert?",
+  "promptKo": "식을 계산하세요. 답이 같은 식끼리 같은 색으로 밑줄 쳐 보세요(답은 −19 아니면 19).",
+  "expr": "82 − (−13) − 114 = ?",
+  "answer": -19,
+  "steps": [
+   {
+    "de": "Schritt für Schritt von links nach rechts (Klammern zuerst).",
+    "ko": "괄호 먼저, 그다음 왼쪽부터 차례로 계산해요."
+   },
+   {
+    "de": "= −19",
+    "ko": "답: −19 — 같은 값: 5a, 5c, 5e, 5f"
+   }
+  ]
+ },
+ {
+  "id": "s60_5f",
+  "tagLabel": "⑦ 교과서 S.60 · 5f",
+  "promptDe": "Berechne alle Terme. Welche haben den gleichen Termwert?",
+  "promptKo": "식을 계산하세요. 답이 같은 식끼리 같은 색으로 밑줄 쳐 보세요(답은 −19 아니면 19).",
+  "expr": "−(114 − 95) = ?",
+  "answer": -19,
+  "steps": [
+   {
+    "de": "Schritt für Schritt von links nach rechts (Klammern zuerst).",
+    "ko": "괄호 먼저, 그다음 왼쪽부터 차례로 계산해요."
+   },
+   {
+    "de": "= −19",
+    "ko": "답: −19 — 같은 값: 5a, 5c, 5e, 5f"
+   }
+  ]
+ },
+ {
+  "id": "s60_5g",
+  "tagLabel": "⑦ 교과서 S.60 · 5g",
+  "promptDe": "Berechne alle Terme. Welche haben den gleichen Termwert?",
+  "promptKo": "식을 계산하세요. 답이 같은 식끼리 같은 색으로 밑줄 쳐 보세요(답은 −19 아니면 19).",
+  "expr": "−95 − (−114) = ?",
+  "answer": 19,
+  "steps": [
+   {
+    "de": "Schritt für Schritt von links nach rechts (Klammern zuerst).",
+    "ko": "괄호 먼저, 그다음 왼쪽부터 차례로 계산해요."
+   },
+   {
+    "de": "= 19",
+    "ko": "답: 19 — 같은 값: 5b, 5d, 5g, 5h"
+   }
+  ]
+ },
+ {
+  "id": "s60_5h",
+  "tagLabel": "⑦ 교과서 S.60 · 5h",
+  "promptDe": "Berechne alle Terme. Welche haben den gleichen Termwert?",
+  "promptKo": "식을 계산하세요. 답이 같은 식끼리 같은 색으로 밑줄 쳐 보세요(답은 −19 아니면 19).",
+  "expr": "−82 − 13 + 114 = ?",
+  "answer": 19,
+  "steps": [
+   {
+    "de": "Schritt für Schritt von links nach rechts (Klammern zuerst).",
+    "ko": "괄호 먼저, 그다음 왼쪽부터 차례로 계산해요."
+   },
+   {
+    "de": "= 19",
+    "ko": "답: 19 — 같은 값: 5b, 5d, 5g, 5h"
+   }
+  ]
+ },
+ {
+  "id": "s60_6a",
+  "tagLabel": "⑦ 교과서 S.60 · 6a",
+  "promptDe": "Schreibe zunächst als Summe und rechne dann möglichst geschickt.",
+  "promptKo": "덧셈 식으로 바꾼 뒤 딱 떨어지는 짝끼리 묶어요.",
+  "expr": "−91 + 510 − (−81) = ?",
+  "answer": 500,
+  "steps": [
+   {
+    "de": "Geschickt: (−91 + 81) + 510",
+    "ko": "짝 맞추기: (−91 + 81) + 510"
+   },
+   {
+    "de": "−10 + 510 = 500",
+    "ko": "−10 + 510 = 500"
+   }
+  ]
+ },
+ {
+  "id": "s60_6b",
+  "tagLabel": "⑦ 교과서 S.60 · 6b",
+  "promptDe": "Schreibe zunächst als Summe und rechne dann möglichst geschickt.",
+  "promptKo": "덧셈 식으로 바꾼 뒤 딱 떨어지는 짝끼리 묶어요.",
+  "expr": "73 − 47 + 847 = ?",
+  "answer": 873,
+  "steps": [
+   {
+    "de": "Geschickt: (73 + 847) + (−47)",
+    "ko": "짝 맞추기: (73 + 847) + (−47)"
+   },
+   {
+    "de": "920 − 47 = 873",
+    "ko": "920 − 47 = 873"
+   }
+  ]
+ },
+ {
+  "id": "s60_6c",
+  "tagLabel": "⑦ 교과서 S.60 · 6c",
+  "promptDe": "Schreibe zunächst als Summe und rechne dann möglichst geschickt.",
+  "promptKo": "덧셈 식으로 바꾼 뒤 딱 떨어지는 짝끼리 묶어요.",
+  "expr": "347 − 118 + 253 = ?",
+  "answer": 482,
+  "steps": [
+   {
+    "de": "Geschickt: (347 + 253) + (−118)",
+    "ko": "짝 맞추기: (347 + 253) + (−118)"
+   },
+   {
+    "de": "600 − 118 = 482",
+    "ko": "600 − 118 = 482"
+   }
+  ]
+ },
+ {
+  "id": "s60_6d",
+  "tagLabel": "⑦ 교과서 S.60 · 6d",
+  "promptDe": "Schreibe zunächst als Summe und rechne dann möglichst geschickt.",
+  "promptKo": "덧셈 식으로 바꾼 뒤 딱 떨어지는 짝끼리 묶어요.",
+  "expr": "−2364 + 19 − (−264) = ?",
+  "answer": -2081,
+  "steps": [
+   {
+    "de": "Geschickt: (−2364 + 264) + 19",
+    "ko": "짝 맞추기: (−2364 + 264) + 19"
+   },
+   {
+    "de": "−2100 + 19 = −2081",
+    "ko": "−2100 + 19 = −2081"
+   }
+  ]
+ },
+ {
+  "id": "s60_6e",
+  "tagLabel": "⑦ 교과서 S.60 · 6e",
+  "promptDe": "Schreibe zunächst als Summe und rechne dann möglichst geschickt.",
+  "promptKo": "덧셈 식으로 바꾼 뒤 딱 떨어지는 짝끼리 묶어요.",
+  "expr": "−3604 + 3247 − 1096 + 1353 = ?",
+  "answer": -100,
+  "steps": [
+   {
+    "de": "Geschickt: (−3604 − 1096) + (3247 + 1353)",
+    "ko": "짝 맞추기: (−3604 − 1096) + (3247 + 1353)"
+   },
+   {
+    "de": "−4700 + 4600 = −100",
+    "ko": "−4700 + 4600 = −100"
+   }
+  ]
+ },
+ {
+  "id": "s60_6f",
+  "tagLabel": "⑦ 교과서 S.60 · 6f",
+  "promptDe": "Schreibe zunächst als Summe und rechne dann möglichst geschickt.",
+  "promptKo": "덧셈 식으로 바꾼 뒤 딱 떨어지는 짝끼리 묶어요.",
+  "expr": "31221 − 4552 + 8879 − 548 = ?",
+  "answer": 35000,
+  "steps": [
+   {
+    "de": "Geschickt: (31221 + 8879) − (4552 + 548)",
+    "ko": "짝 맞추기: (31221 + 8879) − (4552 + 548)"
+   },
+   {
+    "de": "40100 − 5100 = 35000",
+    "ko": "40100 − 5100 = 35000"
+   }
+  ]
+ },
+ {
+  "id": "s60_7a",
+  "tagLabel": "⑦ 교과서 S.60 · 7a",
+  "promptDe": "Bestimme die Lösung der Gleichung.",
+  "promptKo": "□(또는 x)에 들어갈 수를 구하세요. 거꾸로 계산(Umkehraufgabe)해요.",
+  "expr": "□ − 18 = −79  →  ?",
+  "answer": -61,
+  "steps": [
+   {
+    "de": "Umkehraufgabe: □ = −79 + 18",
+    "ko": "거꾸로 계산: □ = −79 + 18"
+   },
+   {
+    "de": "Lösung: −61",
+    "ko": "답: −61"
+   }
+  ]
+ },
+ {
+  "id": "s60_7b",
+  "tagLabel": "⑦ 교과서 S.60 · 7b",
+  "promptDe": "Bestimme die Lösung der Gleichung.",
+  "promptKo": "□(또는 x)에 들어갈 수를 구하세요. 거꾸로 계산(Umkehraufgabe)해요.",
+  "expr": "−99 + x = 199  →  ?",
+  "answer": 298,
+  "steps": [
+   {
+    "de": "Umkehraufgabe: x = 199 − (−99) = 199 + 99",
+    "ko": "거꾸로 계산: x = 199 − (−99) = 199 + 99"
+   },
+   {
+    "de": "Lösung: 298",
+    "ko": "답: 298"
+   }
+  ]
+ },
+ {
+  "id": "s60_7c",
+  "tagLabel": "⑦ 교과서 S.60 · 7c",
+  "promptDe": "Bestimme die Lösung der Gleichung.",
+  "promptKo": "□(또는 x)에 들어갈 수를 구하세요. 거꾸로 계산(Umkehraufgabe)해요.",
+  "expr": "x + 73 = 104  →  ?",
+  "answer": 31,
+  "steps": [
+   {
+    "de": "Umkehraufgabe: x = 104 − 73",
+    "ko": "거꾸로 계산: x = 104 − 73"
+   },
+   {
+    "de": "Lösung: 31",
+    "ko": "답: 31"
+   }
+  ]
+ },
+ {
+  "id": "s60_7d",
+  "tagLabel": "⑦ 교과서 S.60 · 7d",
+  "promptDe": "Bestimme die Lösung der Gleichung.",
+  "promptKo": "□(또는 x)에 들어갈 수를 구하세요. 거꾸로 계산(Umkehraufgabe)해요.",
+  "expr": "−35 + □ = −58  →  ?",
+  "answer": -23,
+  "steps": [
+   {
+    "de": "Umkehraufgabe: □ = −58 − (−35) = −58 + 35",
+    "ko": "거꾸로 계산: □ = −58 − (−35) = −58 + 35"
+   },
+   {
+    "de": "Lösung: −23",
+    "ko": "답: −23"
+   }
+  ]
+ },
+ {
+  "id": "s60_7e",
+  "tagLabel": "⑦ 교과서 S.60 · 7e",
+  "promptDe": "Bestimme die Lösung der Gleichung.",
+  "promptKo": "□(또는 x)에 들어갈 수를 구하세요. 거꾸로 계산(Umkehraufgabe)해요.",
+  "expr": "25 − □ = 109  →  ?",
+  "answer": -84,
+  "steps": [
+   {
+    "de": "Umkehraufgabe: □ = 25 − 109",
+    "ko": "거꾸로 계산: □ = 25 − 109"
+   },
+   {
+    "de": "Lösung: −84",
+    "ko": "답: −84"
+   }
+  ]
+ },
+ {
+  "id": "s60_7f",
+  "tagLabel": "⑦ 교과서 S.60 · 7f",
+  "promptDe": "Bestimme die Lösung der Gleichung.",
+  "promptKo": "□(또는 x)에 들어갈 수를 구하세요. 거꾸로 계산(Umkehraufgabe)해요.",
+  "expr": "−76 − □ = 136  →  ?",
+  "answer": -212,
+  "steps": [
+   {
+    "de": "Umkehraufgabe: □ = −76 − 136",
+    "ko": "거꾸로 계산: □ = −76 − 136"
+   },
+   {
+    "de": "Lösung: −212",
+    "ko": "답: −212"
+   }
+  ]
+ },
+ {
+  "id": "s60_7g",
+  "tagLabel": "⑦ 교과서 S.60 · 7g",
+  "promptDe": "Bestimme die Lösung der Gleichung.",
+  "promptKo": "□(또는 x)에 들어갈 수를 구하세요. 거꾸로 계산(Umkehraufgabe)해요.",
+  "expr": "27 + x = −63  →  ?",
+  "answer": -90,
+  "steps": [
+   {
+    "de": "Umkehraufgabe: x = −63 − 27",
+    "ko": "거꾸로 계산: x = −63 − 27"
+   },
+   {
+    "de": "Lösung: −90",
+    "ko": "답: −90"
+   }
+  ]
+ },
+ {
+  "id": "s60_7h",
+  "tagLabel": "⑦ 교과서 S.60 · 7h",
+  "promptDe": "Bestimme die Lösung der Gleichung.",
+  "promptKo": "□(또는 x)에 들어갈 수를 구하세요. 거꾸로 계산(Umkehraufgabe)해요.",
+  "expr": "□ − 153 = −206  →  ?",
+  "answer": -53,
+  "steps": [
+   {
+    "de": "Umkehraufgabe: □ = −206 + 153",
+    "ko": "거꾸로 계산: □ = −206 + 153"
+   },
+   {
+    "de": "Lösung: −53",
+    "ko": "답: −53"
+   }
+  ]
+ },
+ {
+  "id": "s60_8",
+  "tagLabel": "⑦ 교과서 S.60 · 8",
+  "promptDe": "Frau Reich: +3125 € Gehalt, −1207 € Miete, jetzt 3129 €. Kontostand vorher?",
+  "promptKo": "월급 3125€가 들어오고 월세 1207€가 빠져서 지금 3129€예요. 원래 통장에 얼마 있었을까요?",
+  "expr": "□ + 3125 − 1207 = 3129  →  □ = ?",
+  "answer": 1211,
+  "steps": [
+   {
+    "de": "Rückwärts rechnen: □ = 3129 − 3125 + 1207",
+    "ko": "거꾸로: 지금 돈에서 월급을 빼고 월세를 다시 더해요."
+   },
+   {
+    "de": "□ = 4 + 1207 = 1211 €",
+    "ko": "4 + 1207 = 1211€"
+   }
+  ]
+ },
+ {
+  "id": "s60_9a",
+  "tagLabel": "⑦ 교과서 S.60 · 9a",
+  "promptDe": "Mache eine Überschlagsrechnung und berechne anschließend vorteilhaft.",
+  "promptKo": "먼저 어림(반올림)으로 대충 계산하고, 그다음 정확히 계산하세요.",
+  "expr": "25 + 41 − 31 − 78 + 39 − 52 = ?",
+  "answer": -56,
+  "steps": [
+   {
+    "de": "Überschlag: 20 + 40 − 30 − 80 + 40 − 50 ≈ −60",
+    "ko": "어림: 20 + 40 − 30 − 80 + 40 − 50 ≈ −60"
+   },
+   {
+    "de": "Genau: −56",
+    "ko": "정확한 답: −56 (어림값과 가까운지 확인!)"
+   }
+  ]
+ },
+ {
+  "id": "s60_9b",
+  "tagLabel": "⑦ 교과서 S.60 · 9b",
+  "promptDe": "Mache eine Überschlagsrechnung und berechne anschließend vorteilhaft.",
+  "promptKo": "먼저 어림(반올림)으로 대충 계산하고, 그다음 정확히 계산하세요.",
+  "expr": "36 − 88 + 19 − 48 − 17 + 52 = ?",
+  "answer": -46,
+  "steps": [
+   {
+    "de": "Überschlag: 40 − 90 + 20 − 50 − 20 + 50 ≈ −50",
+    "ko": "어림: 40 − 90 + 20 − 50 − 20 + 50 ≈ −50"
+   },
+   {
+    "de": "Genau: −46",
+    "ko": "정확한 답: −46 (어림값과 가까운지 확인!)"
+   }
+  ]
+ },
+ {
+  "id": "s60_9c",
+  "tagLabel": "⑦ 교과서 S.60 · 9c",
+  "promptDe": "Mache eine Überschlagsrechnung und berechne anschließend vorteilhaft.",
+  "promptKo": "먼저 어림(반올림)으로 대충 계산하고, 그다음 정확히 계산하세요.",
+  "expr": "42 − 37 + 43 − 18 − 85 + 24 = ?",
+  "answer": -31,
+  "steps": [
+   {
+    "de": "Überschlag: 40 − 40 + 40 − 20 − 80 + 20 ≈ −40",
+    "ko": "어림: 40 − 40 + 40 − 20 − 80 + 20 ≈ −40"
+   },
+   {
+    "de": "Genau: −31",
+    "ko": "정확한 답: −31 (어림값과 가까운지 확인!)"
+   }
+  ]
+ },
+ {
+  "id": "s60_9d",
+  "tagLabel": "⑦ 교과서 S.60 · 9d",
+  "promptDe": "Mache eine Überschlagsrechnung und berechne anschließend vorteilhaft.",
+  "promptKo": "먼저 어림(반올림)으로 대충 계산하고, 그다음 정확히 계산하세요.",
+  "expr": "−120 + 807 + 173 − 65 + 323 − 35 = ?",
+  "answer": 1083,
+  "steps": [
+   {
+    "de": "Überschlag: −120 + 810 + 170 − 60 + 320 − 40 ≈ 1080",
+    "ko": "어림: −120 + 810 + 170 − 60 + 320 − 40 ≈ 1080"
+   },
+   {
+    "de": "Genau: 1083",
+    "ko": "정확한 답: 1083 (어림값과 가까운지 확인!)"
+   }
+  ]
+ },
+ {
+  "id": "s60_9e",
+  "tagLabel": "⑦ 교과서 S.60 · 9e",
+  "promptDe": "Mache eine Überschlagsrechnung und berechne anschließend vorteilhaft.",
+  "promptKo": "먼저 어림(반올림)으로 대충 계산하고, 그다음 정확히 계산하세요.",
+  "expr": "4483 − 1296 + 398 − 1292 − 912 = ?",
+  "answer": 1381,
+  "steps": [
+   {
+    "de": "Überschlag: 4500 − 1300 + 400 − 1300 − 900 ≈ 1400",
+    "ko": "어림: 4500 − 1300 + 400 − 1300 − 900 ≈ 1400"
+   },
+   {
+    "de": "Genau: 1381",
+    "ko": "정확한 답: 1381 (어림값과 가까운지 확인!)"
+   }
+  ]
+ },
+ {
+  "id": "s60_9f",
+  "tagLabel": "⑦ 교과서 S.60 · 9f",
+  "promptDe": "Mache eine Überschlagsrechnung und berechne anschließend vorteilhaft.",
+  "promptKo": "먼저 어림(반올림)으로 대충 계산하고, 그다음 정확히 계산하세요.",
+  "expr": "−23992 + 27309 + 791 − 5008 = ?",
+  "answer": -900,
+  "steps": [
+   {
+    "de": "Überschlag: −24000 + 27300 + 800 − 5000 ≈ −900",
+    "ko": "어림: −24000 + 27300 + 800 − 5000 ≈ −900"
+   },
+   {
+    "de": "Genau: −900",
+    "ko": "정확한 답: −900 (어림값과 가까운지 확인!)"
+   }
+  ]
+ },
+ {
+  "id": "s60_10a",
+  "tagLabel": "⑦ 교과서 S.60 · 10a",
+  "promptDe": "Hier wurde falsch umgeformt: 45 + 121 − 55 = 45 + 55 − 121. Richtiger Termwert?",
+  "promptKo": "잘못 바꾼 식이에요. 무엇이 틀렸는지 찾고 바른 값을 구하세요.",
+  "expr": "45 + 121 − 55 = ?",
+  "answer": 111,
+  "steps": [
+   {
+    "de": "Fehler: Beim Vertauschen muss das Vorzeichen mitwandern: −55 bleibt −55, +121 bleibt +121.",
+    "ko": "틀린 점: 자리를 바꿀 때 부호도 같이 가야 해요. −55는 계속 −55, +121은 계속 +121이에요."
+   },
+   {
+    "de": "Richtig: 45 − 55 + 121 = −10 + 121 = 111",
+    "ko": "바르게: 45 − 55 + 121 = 111"
+   }
+  ]
+ },
+ {
+  "id": "s60_10b",
+  "tagLabel": "⑦ 교과서 S.60 · 10b",
+  "promptDe": "Hier wurde falsch umgeformt: 36 + (−59) − 166 − 66 = 36 + (−59) − (166 − 66). Richtiger Termwert?",
+  "promptKo": "잘못 바꾼 식이에요. 무엇이 틀렸는지 찾고 바른 값을 구하세요.",
+  "expr": "36 + (−59) − 166 − 66 = ?",
+  "answer": -255,
+  "steps": [
+   {
+    "de": "Fehler: Für die Subtraktion gilt kein Assoziativgesetz – man darf nicht einfach (166 − 66) klammern. Richtig wäre −(166 + 66).",
+    "ko": "틀린 점: 빼기에는 결합법칙이 없어요. −166 − 66을 −(166 − 66)으로 묶으면 안 되고 −(166 + 66)이에요."
+   },
+   {
+    "de": "Richtig: −23 − 232 = −255",
+    "ko": "바르게: 36 − 59 = −23, −23 − 232 = −255"
+   }
+  ]
+ }
+];
+
+function genLawsProblem() {
+  const kind = randInt(1, 4);
+  const sgn = n => (n < 0 ? `− ${Math.abs(n)}` : `+ ${n}`);
+  const chain = arr => arr.map((n, i) => (i === 0 ? fmtNum(n) : sgn(n))).join(" ");
+  if (kind === 1) {
+    // Nr.2형: 딱 떨어지는 짝 찾아 암산
+    const unit = pick([10, 100, 100, 1000]);
+    const mk = () => { const t = unit * randInt(1, unit === 10 ? 9 : 5); const a = randInt(Math.ceil(t * 0.15), Math.floor(t * 0.85)); return [a, t - a]; };
+    const [a, b] = mk(), [c, d] = mk();
+    const extra = Math.random() < 0.5 ? randInt(3, 60) : 0;
+    const nums = [a, c, b, d].concat(extra ? [extra] : []);
+    const ans = nums.reduce((x, y) => x + y, 0);
+    return {
+      id: `laws1_${nums.join("_")}`, tagLabel: "⑥ 암산 짝 맞추기 (S.60 Nr.2)",
+      promptDe: "Berechne im Kopf.", promptKo: "더하면 딱 떨어지는 짝을 찾아 묶어 암산하세요.",
+      expr: `${nums.join(" + ")} = ?`, answer: ans,
+      steps: [
+        { de: `Kommutativ- und Assoziativgesetz: (${a} + ${b}) + (${c} + ${d})${extra ? " + " + extra : ""}`, ko: `교환·결합법칙: ${a}와 ${b}, ${c}와 ${d}를 짝지어요.` },
+        { de: `${a + b} + ${c + d}${extra ? " + " + extra : ""} = ${ans}`, ko: `${a + b} + ${c + d}${extra ? " + " + extra : ""} = ${ans}` }
+      ]
+    };
+  }
+  if (kind === 2) {
+    // Nr.6형: 부호 섞인 식을 덧셈으로 보고 짝 맞추기
+    const t = pick([100, 100, 1000]) * randInt(1, 5);
+    const p = randInt(Math.ceil(t * 0.2), Math.floor(t * 0.8));
+    const negPair = Math.random() < 0.5;
+    const x = negPair ? -p : p, y = negPair ? -(t - p) : t - p;
+    const z = (Math.random() < 0.5 ? -1 : 1) * randInt(12, 480);
+    const useMinusMinus = Math.random() < 0.5;
+    const yStr = useMinusMinus ? `− (${fmtNum(-y)})` : sgn(y);
+    const expr = `${fmtNum(x)} ${sgn(z)} ${yStr}`;
+    const ans = x + y + z;
+    return {
+      id: `laws2_${x}_${z}_${y}`, tagLabel: "⑥ 덧셈으로 바꿔 짝 맞추기 (S.60 Nr.6)",
+      promptDe: "Schreibe zunächst als Summe und rechne dann möglichst geschickt.", promptKo: "덧셈 식으로 바꾼 뒤 딱 떨어지는 두 수를 먼저 묶으세요. 부호는 숫자에 붙어서 같이 움직여요!",
+      expr: `${expr} = ?`, answer: ans,
+      steps: [
+        { de: `Als Summe: ${fmtSigned(x)} + ${fmtSigned(z)} + ${fmtSigned(y)}`, ko: `덧셈으로: ${fmtSigned(x)} + ${fmtSigned(z)} + ${fmtSigned(y)}` },
+        { de: `Geschickt: (${fmtNum(x)} ${sgn(y)}) ${sgn(z)} = ${fmtNum(x + y)} ${sgn(z)} = ${fmtNum(ans)}`, ko: `짝 먼저: ${fmtNum(x)}와 ${fmtNum(y)}를 더하면 ${fmtNum(x + y)}, 그다음 ${fmtNum(z)}를 더해 ${fmtNum(ans)}` }
+      ]
+    };
+  }
+  if (kind === 3) {
+    // Nr.9형: 어림 후 계산
+    const n = randInt(5, 6);
+    const big = Math.random() < 0.35;
+    const nums = [];
+    for (let i = 0; i < n; i++) nums.push((i === 0 ? 1 : (Math.random() < 0.5 ? -1 : 1)) * (big ? randInt(120, 4999) : randInt(11, 98)));
+    const r = big ? 100 : 10;
+    const rnd = nums.map(v => Math.round(v / r) * r);
+    const est = rnd.reduce((x, y) => x + y, 0), ans = nums.reduce((x, y) => x + y, 0);
+    return {
+      id: `laws3_${nums.join("_")}`, tagLabel: "⑥ 어림 후 계산 (S.60 Nr.9)",
+      promptDe: "Mache eine Überschlagsrechnung und berechne anschließend genau.", promptKo: `먼저 ${r}의 자리로 반올림해 어림하고, 그다음 정확히 계산하세요.`,
+      expr: `${chain(nums)} = ?`, answer: ans,
+      steps: [
+        { de: `Überschlag: ${chain(rnd)} ≈ ${fmtNum(est)}`, ko: `어림: ${chain(rnd)} ≈ ${fmtNum(est)}` },
+        { de: `Genau: ${fmtNum(ans)}`, ko: `정확한 답: ${fmtNum(ans)} — 어림값 ${fmtNum(est)}과 가까우면 잘 푼 거예요.` }
+      ]
+    };
+  }
+  // Nr.8형: 통장 거꾸로 계산
+  const start = randInt(200, 3000), inc = randInt(800, 3500), out = randInt(300, 1800);
+  const now = start + inc - out;
+  return {
+    id: `laws4_${start}_${inc}_${out}`, tagLabel: "⑥ 통장 문장제 (S.60 Nr.8)",
+    promptDe: `Auf ein Konto kommen ${inc} € Gehalt, gleichzeitig werden ${out} € Miete abgebucht. Jetzt sind ${now} € auf dem Konto. Wie viel war vorher darauf?`,
+    promptKo: `월급 ${inc}€가 들어오고 월세 ${out}€가 빠져서 지금 ${now}€예요. 원래 얼마였을까요?`,
+    expr: `□ + ${inc} − ${out} = ${now}  →  □ = ?`, answer: start,
+    steps: [
+      { de: `Rückwärts: □ = ${now} − ${inc} + ${out}`, ko: "거꾸로: 지금 돈에서 들어온 돈은 빼고, 나간 돈은 다시 더해요." },
+      { de: `□ = ${start} €`, ko: `원래 통장 잔액은 ${start}€` }
+    ]
+  };
+}
+
 function nextProblem() {
   checked = false;
   if (state.mode === "add") currentProblem = genAddProblem();
@@ -949,6 +2133,11 @@ function nextProblem() {
   else if (state.mode === "teste") {
     currentProblem = TESTE_S69[testeIdx % TESTE_S69.length];
     testeIdx = (testeIdx + 1) % TESTE_S69.length;
+  } else if (state.mode === "laws") {
+    currentProblem = genLawsProblem();
+  } else if (state.mode === "s60") {
+    currentProblem = TESTE_S60[s60Idx % TESTE_S60.length];
+    s60Idx = (s60Idx + 1) % TESTE_S60.length;
   } else if (state.mode === "wrong") {
     currentProblem = state.wrongList.length ? state.wrongList[0] : null;
   }
@@ -1027,6 +2216,7 @@ function renderDrill() {
         ${pageBadgeText ? `<span class="badge badge-page">${escapeHtml(pageBadgeText)}</span>` : ""}
       </div>
       ${state.mode === "teste" ? `<span class="badge" style="background:#fef3c7;color:#92400e;">${testeIdx === 0 ? 10 : testeIdx} / 10번</span>` : ""}
+      ${state.mode === "s60" ? `<span class="badge" style="background:#fef3c7;color:#92400e;">${s60Idx === 0 ? TESTE_S60.length : s60Idx} / ${TESTE_S60.length}번</span>` : ""}
     </div>
     <div class="q-de">${escapeHtml(currentProblem.promptDe)}</div>
     ${koPrompt}
@@ -1124,6 +2314,7 @@ document.querySelectorAll(".mode-btn").forEach(btn => {
   btn.onclick = () => {
     state.mode = btn.dataset.mode;
     if (state.mode === "teste") testeIdx = 0;
+    if (state.mode === "s60") s60Idx = 0;
     saveState();
     nextProblem();
   };
