@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="학습">
+<meta name="theme-color" content="#4f46e5">
+<title>Mein Tag · 윤재 오늘 공부</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #e0e7ff 0%, #f8fafc 45%); color: #0f172a; padding: 16px 12px 60px; }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  a.back { color: #4338ca; text-decoration: none; font-weight: 600; }
+  h1 { font-size: 25px; margin: 8px 0 2px; }
+  .sub { color: #475569; margin: 0 0 12px; font-size: 14px; }
+  .card { background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.07); margin-bottom: 12px; }
+  .prog { display: flex; align-items: center; gap: 10px; }
+  .bar { flex: 1; height: 16px; background: #e0e7ff; border-radius: 99px; overflow: hidden; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, #6366f1, #22c55e); width: 0; transition: width .4s; }
+  .stars { font-size: 22px; letter-spacing: 1px; min-height: 28px; }
+  .task { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 16px; border: 3px solid #e0e7ff; margin-bottom: 10px; background: #fff; }
+  .task.now { border-color: #6366f1; box-shadow: 0 0 0 4px #e0e7ff; }
+  .task.done { background: #f0fdf4; border-color: #86efac; }
+  .task.done .t { text-decoration: line-through; color: #64748b; }
+  .task.brk { background: #fefce8; border-color: #fde68a; }
+  .chk { width: 46px; height: 46px; border-radius: 14px; border: 3px solid #a5b4fc; background: #fff; font-size: 26px; cursor: pointer; flex: 0 0 auto; }
+  .task.done .chk { background: #22c55e; border-color: #22c55e; color: #fff; }
+  .info { flex: 1; min-width: 0; }
+  .t { font-size: 18px; font-weight: 700; }
+  .d { font-size: 13px; color: #64748b; }
+  .btns { display: flex; flex-direction: column; gap: 4px; flex: 0 0 auto; }
+  .b { border: 0; border-radius: 10px; padding: 8px 10px; font-size: 14px; font-weight: 700; cursor: pointer; color: #fff; background: #6366f1; text-decoration: none; text-align: center; }
+  .b.go { background: #0d9488; } .b.gray { background: #94a3b8; } .b.red { background: #ef4444; }
+  .timer { position: sticky; top: 0; z-index: 5; background: #312e81; color: #fff; border-radius: 18px; padding: 12px 16px; margin-bottom: 12px; display: none; align-items: center; gap: 12px; }
+  .timer .clock { font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .timer .what { flex: 1; font-size: 15px; }
+  .tbar { height: 8px; background: rgba(255,255,255,.25); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .tbar > div { height: 100%; background: #fbbf24; width: 100%; }
+  .reward { text-align: center; font-size: 18px; }
+  .reward .big { font-size: 56px; }
+  .muted { color: #64748b; font-size: 13px; }
+  .edit input { font-size: 15px; padding: 7px; border: 2px solid #c7d2fe; border-radius: 10px; }
+  .erow { display: grid; grid-template-columns: 1fr 64px 40px; gap: 6px; margin-bottom: 6px; }
+  .days { display: flex; gap: 6px; flex-wrap: wrap; }
+  .day { text-align: center; border-radius: 12px; padding: 6px 8px; background: #f1f5f9; font-size: 13px; min-width: 52px; }
+  .day.ok { background: #dcfce7; } .day.today { outline: 3px solid #6366f1; }
+  .conf { position: fixed; top: -30px; font-size: 26px; pointer-events: none; animation: fall 2.2s linear forwards; z-index: 40; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+  .pop { position: fixed; left: 50%; top: 42%; transform: translate(-50%,-50%); font-size: 44px; font-weight: 900; color: #4338ca; text-shadow: 0 2px 8px #fff; pointer-events: none; animation: pop .9s forwards; z-index: 50; }
+  @keyframes pop { 0% { opacity: 0; transform: translate(-50%,-30%) scale(.6); } 30% { opacity: 1; transform: translate(-50%,-50%) scale(1.15); } 100% { opacity: 0; transform: translate(-50%,-90%); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">← 학습 허브</a>
+  <h1>✅ Mein Tag · 오늘 할 일</h1>
+  <p class="sub" id="dateLine"></p>
+
+  <div class="timer" id="timer">
+    <div class="what"><div id="tWhat"></div><div class="tbar"><div id="tBar"></div></div></div>
+    <div class="clock" id="tClock">10:00</div>
+    <button class="b gray" id="tStop" type="button">■</button>
+  </div>
+
+  <div class="card">
+    <div class="prog"><div class="bar"><div id="pBar"></div></div><b id="pTxt"></b></div>
+    <div class="stars" id="stars"></div>
+    <div class="muted" id="countdown"></div>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="card reward" id="reward"></div>
+
+  <div class="card">
+    <b>🗓 이번 주</b>
+    <div class="days" id="week" style="margin-top:8px"></div>
+  </div>
+
+  <details class="card edit">
+    <summary style="cursor:pointer;font-weight:700;color:#4338ca">✏️ 엄마용: 할 일·보상 바꾸기</summary>
+    <p class="muted">할 일 이름 · 분(0이면 타이머 없음) · 삭제. 이름에 «쉬기»가 들어가면 노란 쉬는 칸이 돼요. 바꾸면 바로 저장돼요.</p>
+    <div id="erows"></div>
+    <button class="b" id="addT" type="button">+ 할 일 추가</button>
+    <button class="b gray" id="resetT" type="button">기본 목록으로</button>
+    <p style="margin-top:12px"><b>🎁 다 하면 받는 보상</b><br><input id="rewardIn" style="width:100%" placeholder="예: 게임 20분 / 좋아하는 간식"></p>
+  </details>
+</div>
+
+<script>
+const STORE = "kinder_heute_v1";
+const dkey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const today = () => dkey(new Date());
+const DEFAULT = [
+  { t: "🎒 숙제 먼저 (Hausaufgabenheft 확인)", m: 15, d: "숙제 공책 보고 오늘 숙제부터", link: "./mathe-hausaufgaben.html", lt: "수학 숙제" },
+  { t: "🏃 쉬기 3분 — 물 마시기·점프 10번", m: 3, d: "몸 움직이고 다시 앉기" },
+  { t: "✍️ 시 게임 한 판 (수요일 시 수업 대비)", m: 10, d: "Reim-Abenteuer · 별 3개 목표", link: "./deutsch-gedicht-spiel.html", lt: "게임", until: "2026-12-16" },
+  { t: "📚 운 가족 카드 10장", m: 5, d: "안키 · 소리 내어 읽기", link: "./deutsch-5-anki.html?tag=Deutsch_Reimfamilien&label=운 가족", lt: "카드", until: "2026-12-16" },
+  { t: "🏃 쉬기 3분 — 스트레칭", m: 3, d: "" },
+  { t: "📘 수학 카드 10장", m: 10, d: "안키 개념 카드", link: "./mathe-5-anki.html", lt: "카드" },
+  { t: "📗 영어 단어 10개", m: 10, d: "소리 내어 말하며 입력", link: "./englisch-5-anki.html", lt: "카드" },
+  { t: "📖 소리 내어 책 읽기", m: 10, d: "독일어 책 아무거나 · 엄마에게 한 줄로 이야기해 주기" },
+  { t: "🎒 내일 가방 싸기", m: 0, d: "시간표 보고 책·공책·필통" }
+];
+let S = { tasks: null, reward: "", days: {} };
+try { Object.assign(S, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) {}
+if (!S.tasks) S.tasks = JSON.parse(JSON.stringify(DEFAULT));
+const save = () => localStorage.setItem(STORE, JSON.stringify(S));
+const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const visible = () => S.tasks.map((x, i) => ({ ...x, i })).filter(x => !x.until || today() <= x.until);
+function dayState() { const k = today(); return S.days[k] || (S.days[k] = { done: {}, total: 0, n: 0 }); }
+
+let AC = null;
+function beep(n) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); for (let i = 0; i < n; i++) { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = 880; g.gain.value = .1; o.connect(g); g.connect(AC.destination); const t = AC.currentTime + i * .35; o.start(t); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.stop(t + .31); } } catch (e) {} }
+function confetti() { for (let i = 0; i < 30; i++) { const d = document.createElement("div"); d.className = "conf"; d.textContent = ["🎉", "⭐", "🌟", "✨", "🏆"][i % 5]; d.style.left = Math.random() * 100 + "vw"; d.style.animationDelay = Math.random() * .6 + "s"; document.body.appendChild(d); setTimeout(() => d.remove(), 3000); } }
+function pop(t) { const d = document.createElement("div"); d.className = "pop"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1000); }
+
+/* ---------- 타이머 ---------- */
+let TI = null;
+function startTimer(task) {
+  clearInterval(TI); const total = task.m * 60, t0 = Date.now();
+  document.getElementById("timer").style.display = "flex"; document.getElementById("tWhat").textContent = task.t;
+  const tick = () => { const left = Math.max(0, total - (Date.now() - t0) / 1000); const m = Math.floor(left / 60), s = Math.floor(left % 60);
+    document.getElementById("tClock").textContent = `${m}:${String(s).padStart(2, "0")}`; document.getElementById("tBar").style.width = (left / total * 100) + "%";
+    if (left <= 0) { clearInterval(TI); beep(3); document.getElementById("tClock").textContent = "끝! ✔"; } };
+  tick(); TI = setInterval(tick, 500);
+}
+document.getElementById("tStop").onclick = () => { clearInterval(TI); document.getElementById("timer").style.display = "none"; };
+
+/* ---------- 목록 ---------- */
+function render() {
+  const D = dayState(); const V = visible(); const nowIdx = V.findIndex(x => !D.done[x.i]);
+  const W = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"], WK = ["일", "월", "화", "수", "목", "금", "토"]; const dd = new Date();
+  document.getElementById("dateLine").textContent = `${dd.getMonth() + 1}월 ${dd.getDate()}일 ${WK[dd.getDay()]}요일 (${W[dd.getDay()]}) · 👉 위에서부터 하나씩! ⏱ 누르면 타이머가 켜져요`;
+  document.getElementById("list").innerHTML = V.map((x, n) => {
+    const brk = /쉬기/.test(x.t), done = !!D.done[x.i];
+    return `<div class="task ${done ? "done" : ""} ${n === nowIdx ? "now" : ""} ${brk ? "brk" : ""}">
+      <button class="chk" data-i="${x.i}">${done ? "✔" : ""}</button>
+      <div class="info"><div class="t">${n === nowIdx ? "👉 " : ""}${esc(x.t)}</div><div class="d">${x.m ? `⏱ ${x.m}분 · ` : ""}${esc(x.d)}</div></div>
+      <div class="btns">${x.m ? `<button class="b" data-timer="${x.i}">⏱ 시작</button>` : ""}${x.link ? `<a class="b go" href="${esc(x.link)}">${esc(x.lt || "열기")}</a>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".chk").forEach(b => b.onclick = () => toggle(+b.dataset.i));
+  document.querySelectorAll("[data-timer]").forEach(b => b.onclick = () => startTimer(S.tasks[+b.dataset.timer]));
+  const n = V.filter(x => D.done[x.i]).length; D.total = V.length; D.n = n;
+  D.items = V.map(x => ({ t: x.t, ok: !!D.done[x.i] })); save();
+  document.getElementById("pBar").style.width = (V.length ? n / V.length * 100 : 0) + "%";
+  document.getElementById("pTxt").textContent = `${n}/${V.length}`;
+  document.getElementById("stars").textContent = "⭐".repeat(n) + "☆".repeat(V.length - n);
+  const diff = Math.round((new Date("2026-12-16T00:00:00") - new Date(today() + "T00:00:00")) / 864e5);
+  document.getElementById("countdown").textContent = diff > 0 ? `✍️ 독일어 시 수업까지 ${diff}일` : diff === 0 ? "✍️ 오늘 독일어 시 수업! 화이팅!" : "";
+  const all = V.length && n === V.length;
+  document.getElementById("reward").innerHTML = all
+    ? `<div class="big">🏆</div><b>Super gemacht! 오늘 다 했어요!</b>${S.reward ? `<div style="margin-top:6px">🎁 보상: <b>${esc(S.reward)}</b></div>` : ""}`
+    : `<div class="muted">다 하면 🏆${S.reward ? ` + 🎁 <b>${esc(S.reward)}</b>` : ""}</div>`;
+  renderWeek();
+}
+function toggle(i) {
+  const D = dayState(); if (D.done[i]) delete D.done[i]; else D.done[i] = true;
+  const V = visible(); const n = V.filter(x => D.done[x.i]).length;
+  if (D.done[i]) { pop(["Super!", "Toll!", "Prima!", "Klasse!", "Weiter so!"][n % 5]); beep(1); if (n === V.length) { confetti(); beep(3); } }
+  save(); render();
+}
+function renderWeek() {
+  const out = [], d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const WK = ["일", "월", "화", "수", "목", "금", "토"];
+  for (let i = 0; i < 7; i++) { const k = dkey(d); const D = S.days[k]; const ok = D && D.total && D.n === D.total;
+    out.push(`<div class="day ${ok ? "ok" : ""} ${k === today() ? "today" : ""}">${WK[d.getDay()]}<br>${D && D.total ? (ok ? "🏆" : `${D.n || 0}/${D.total}`) : "–"}</div>`); d.setDate(d.getDate() + 1); }
+  document.getElementById("week").innerHTML = out.join("");
+}
+
+/* ---------- 엄마용 편집 ---------- */
+function resetToday() { S.days[today()] = { done: {}, total: 0, n: 0 }; }
+function renderEdit() {
+  document.getElementById("erows").innerHTML = S.tasks.map((x, i) => `<div class="erow"><input data-k="t" data-i="${i}" value="${esc(x.t)}"><input data-k="m" data-i="${i}" type="number" min="0" max="60" value="${x.m}"><button class="b red" data-del="${i}" type="button">✕</button></div>`).join("");
+  document.querySelectorAll("#erows input").forEach(inp => inp.onchange = () => { const x = S.tasks[+inp.dataset.i]; if (inp.dataset.k === "m") x.m = Math.max(0, +inp.value || 0); else x.t = inp.value; save(); render(); });
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { S.tasks.splice(+b.dataset.del, 1); resetToday(); save(); renderEdit(); render(); });
+}
+document.getElementById("addT").onclick = () => { S.tasks.push({ t: "새 할 일", m: 10, d: "" }); save(); renderEdit(); render(); };
+document.getElementById("resetT").onclick = () => { S.tasks = JSON.parse(JSON.stringify(DEFAULT)); resetToday(); save(); renderEdit(); render(); };
+const rIn = document.getElementById("rewardIn"); rIn.value = S.reward || ""; rIn.oninput = () => { S.reward = rIn.value; save(); render(); };
+renderEdit(); render();
+</script>
+</body>
+</html>
