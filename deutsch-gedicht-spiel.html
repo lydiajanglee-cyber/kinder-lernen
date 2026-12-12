@@ -86,6 +86,7 @@
   <div id="app"></div>
 </div>
 
+<script src="./reimfamilien.js"></script>
 <script>
 /* ================= 저장 ================= */
 const STORE = "kinder_deutsch5_gedichtspiel_v1";
@@ -127,6 +128,10 @@ const GROUPS = [
   ["Hose", "Rose", "Dose", "lose"], ["Bett", "nett", "fett", "Brett"], ["Tag", "mag", "lag", "Schlag"], ["Licht", "Gedicht", "nicht", "Sicht"],
   ["Hand", "Sand", "Land", "Wand", "Band"], ["Wurm", "Turm", "Sturm"], ["Kopf", "Topf", "Zopf", "Knopf"], ["Uhr", "nur", "Spur"]
 ];
+// 운 가족 데이터(reimfamilien.js)로 GROUPS 확장
+if (typeof REIM_FAMILIEN !== "undefined") { GROUPS.length = 0; REIM_FAMILIEN.forEach(f => { const ws = f.w.map(x => x[0]).filter(x => !x.includes(" ")); if (ws.length >= 3) GROUPS.push(ws); }); }
+const FAM = (typeof REIM_FAMILIEN !== "undefined" ? REIM_FAMILIEN : []).map(f => ({ e: f.e, w: f.w.filter(x => !x[0].includes(" ")) }));
+const MEAN = {}; FAM.forEach(f => f.w.forEach(([w, k]) => MEAN[w] = k));
 const NEAR = [["Haus", "Hose"], ["Hund", "Hand"], ["Katze", "Kasse"], ["Baum", "Bauch"], ["Nacht", "Nase"], ["Tisch", "Tasche"], ["Sonne", "Sohn"],
   ["Maus", "Mais"], ["Wald", "Welt"], ["singen", "sagen"], ["Igel", "Vogel"], ["Bär", "Bier"], ["Fisch", "Frosch"], ["Schnee", "Schnecke"],
   ["klein", "Kleid"], ["Ball", "Bell"], ["Tiger", "Tage"], ["Hase", "Hose"], ["Mond", "Mund"], ["Bett", "Boot"], ["Licht", "Luft"], ["Turm", "Arm"],
@@ -305,6 +310,16 @@ const GEN = {
       return { ...choice(`«${l.replace(/\|/g, "")}»`, "이 줄의 박자 무늬는?", m(p), fake.map(m), m(p), `Muster ${p}`), say: l.replace(/\|/g, "") }; },
     () => { const t = pick(MTERMS); return choice(t[0], "규칙 문제", t[1], t[2], t[3] || t[1], t[0]); }
   ],
+  7: [ // 운 가족
+    () => { const f = pick(FAM); const [w] = pick(f.w); return choice(`Zu welcher Reimfamilie gehört <b>${w}</b>?`, `«${w}»(${MEAN[w]})는 어느 운 가족?`, f.e, shuffle(FAM.filter(x => x !== f)).slice(0, 3).map(x => x.e), `${f.e}: ${f.w.map(x => x[0]).join(", ")}`, `Familie ${w} → ${f.e}`); },
+    () => { const f = pick(FAM); const [w] = pick(f.w); return choice(`Welches Wort gehört zur Familie <b>${f.e}</b>?`, `끝소리가 «${f.e}»인 단어`, w, shuffle(FAM.filter(x => x !== f)).slice(0, 3).map(x => pick(x.w)[0]), `${f.e}: ${f.w.map(x => x[0]).join(", ")}`, `${f.e} → ${w}`); },
+    d => { const f = pick(FAM); const [base, ...rest] = shuffle(f.w).map(x => x[0]); const good = rest.slice(0, Math.min(rest.length, d + 1)); const bad = shuffle(FAM.filter(x => x !== f)).slice(0, 7 - good.length).map(x => pick(x.w)[0]);
+      const tiles = shuffle([...good, ...bad]); return { kind: "syl", parts: tiles, pattern: tiles.map(t => good.includes(t) ? "X" : "x").join(""), ko: `«${base}»와 운이 맞는 단어를 <b>모두</b> 누르고 «확인»`, html: `Reimt sich auf <b>${base}</b>`, say: base, log: `Alle Reime auf ${base}: ${good.join(", ")}` }; },
+    () => { const f = pick(FAM); const [w, k] = pick(f.w); const wr = shuffle(Object.entries(MEAN).filter(([x, m]) => x !== w && m !== k)).slice(0, 3).map(x => x[1]);
+      return { ...choice(`Was heißt <b>${w}</b>?`, "뜻 고르기 (운 단어를 알아야 시를 쓸 수 있어요)", k, wr, `${w} = ${k}`, `Bedeutung ${w}`), say: w }; },
+    () => { const f = pick(FAM); const [a, b] = shuffle(f.w); const wr = shuffle(FAM.filter(x => x !== f)).slice(0, 3).map(x => pick(x.w)[0]);
+      return choice(`${esc(a[0])} – ___`, `«${a[0]}»(${a[1]})와 운 맞는 짝 만들기`, b[0], wr, `${a[0]} – ${b[0]} (${b[1]})`, `Paar ${a[0]} – ${b[0]}`); }
+  ],
   5: [ // 시 짓기 방법 · 낭독
     () => { const [desc, name] = pick(METHODS); return choice(desc, "어떤 시 짓기 방법일까요?", name, METHOD_NAMES, name, `Methode: ${name}`); },
     () => { const hard = Math.random() < .5; const w = pick(hard ? HART : WEICH);
@@ -332,7 +347,9 @@ const WORLDS = [
     hint: "세게 읽는 음절 = <b>X́</b>, 약하게 = <b>x</b>. 소리 내어 읽으면서 세게 읽는 곳에 손뼉! 단어 강세 예: <b>HA</b>-se, Ba-<b>NA</b>-ne, E-le-<b>FANT</b>." },
   { id: 5, ico: "✏️", nm: "Dichten & Vortrag", ko: "시 짓기 방법·낭독", col: "linear-gradient(135deg,#22c55e,#15803d)",
     hint: "Parallelgedicht = 틀 그대로 주제만 바꾸기 · Zwischenrede = 줄 사이에 내 말 · Klanggedicht = 소리와 내용 맞추기(p t k 딱딱 / m n l 부드럽게) · Elfchen = 1-2-3-4-1 단어. 낭독: | 짧게 쉼, || 길게 쉼, 밑줄 = 강조, → 빠르게." },
-  { id: 6, ico: "🐉", nm: "Boss-Kampf", ko: "보스전 · 전부 섞기", col: "linear-gradient(135deg,#1f2937,#7f1d1d)", hint: "다섯 세계 규칙이 다 섞여 나와요. 시간 제한 있어요!" }
+  { id: 6, ico: "🐉", nm: "Boss-Kampf", ko: "보스전 · 전부 섞기", col: "linear-gradient(135deg,#1f2937,#7f1d1d)", hint: "다섯 세계 규칙이 다 섞여 나와요. 시간 제한 있어요!" },
+  { id: 7, ico: "📚", nm: "Reimfamilien", ko: "운 가족 단어 60가족", col: "linear-gradient(135deg,#14b8a6,#0f766e)",
+    hint: "끝소리가 같은 단어끼리 «가족»으로 외워요: <b>-aus</b> Haus·Maus·raus / <b>-ein</b> klein·Bein·Stein. 끝의 d는 t 소리라서 Hand–Elefant, Hund–bunt도 운이 맞아요. 시를 쓸 때 끝소리 하나만 떠올리면 단어가 줄줄이!" }
 ];
 const LEVELS = [
   { n: "Stufe 1 · leicht", q: 8, d: 1, t: 0 }, { n: "Stufe 2 · mittel", q: 10, d: 2, t: 0 }, { n: "Stufe 3 · schwer ⏱", q: 12, d: 3, t: 25 }
@@ -340,7 +357,7 @@ const LEVELS = [
 const RANKS = [[0, "🐣 Reim-Küken"], [300, "📝 Vers-Lehrling"], [900, "🎵 Strophen-Profi"], [2000, "🔔 Reim-Meister"], [4000, "👑 Dichter-König"], [8000, "🐉 Gedicht-Drache"]];
 const BADGES = [
   ["first", "🎉 첫 판 완료"], ["combo5", "🔥 5연속 정답"], ["combo10", "💥 10연속 정답"], ["perfect", "💯 실수 0 클리어"], ["w1", "📜 줄과 연 마스터"], ["w2", "🔔 운 마스터"],
-  ["w3", "🔀 운 형식 마스터"], ["w4", "👏 박자 마스터"], ["w5", "✏️ 시 짓기 마스터"], ["boss", "🐉 보스 격파"], ["q100", "💪 100문제"], ["q500", "🏆 500문제"]
+  ["w3", "🔀 운 형식 마스터"], ["w4", "👏 박자 마스터"], ["w5", "✏️ 시 짓기 마스터"], ["w7", "📚 운 가족 마스터"], ["boss", "🐉 보스 격파"], ["q100", "💪 100문제"], ["q500", "🏆 500문제"]
 ];
 const starOf = (w, l) => S.stars[`${w}-${l}`] || 0;
 const starsTxt = n => "★".repeat(n) + "☆".repeat(3 - n);
@@ -355,8 +372,8 @@ function home() {
   hdr();
   const totalStars = Object.values(S.stars).reduce((a, b) => a + b, 0);
   const L = S.log[today()] || { solved: 0, correct: 0 };
-  $("app").innerHTML = `<h1>🗺 Reim-Abenteuer</h1><p class="sub">교과서 9단원 시 규칙 5개 게임 · 오늘 ${L.solved}문제(정답 ${L.correct}) · 별 ${totalStars}/48</p>
-    <div class="worlds">${WORLDS.map(w => { const lock = w.id === 6 && !bossOpen(); const st = w.id === 6 ? (S.stars["6-0"] || 0) : [0, 1, 2].reduce((a, l) => a + starOf(w.id, l), 0);
+  $("app").innerHTML = `<h1>🗺 Reim-Abenteuer</h1><p class="sub">교과서 9단원 시 규칙 5개 게임 · 오늘 ${L.solved}문제(정답 ${L.correct}) · 별 ${totalStars}/57</p>
+    <div class="worlds">${[...WORLDS].sort((a, b) => (a.id === 6) - (b.id === 6)).map(w => { const lock = w.id === 6 && !bossOpen(); const st = w.id === 6 ? (S.stars["6-0"] || 0) : [0, 1, 2].reduce((a, l) => a + starOf(w.id, l), 0);
       return `<div class="world ${lock ? "locked" : ""}" style="background:${w.col}" data-w="${w.id}"><div class="ico">${lock ? "🔒" : w.ico}</div><div class="nm">${w.nm}</div><div class="ko">${w.ko}${lock ? " · 1~5 세계 Stufe 1 깨면 열려요" : ""}</div>
       <div class="st">${w.id === 6 ? starsTxt(st) : `★ ${st}/9`}</div></div>`; }).join("")}</div>
     <div class="card" style="margin-top:14px"><b>🏅 배지</b><div class="badges" style="margin-top:8px">${BADGES.map(b => `<span class="badge ${S.badges[b[0]] ? "" : "off"}">${b[1]}</span>`).join("")}</div>
@@ -399,7 +416,7 @@ function nextQ() {
   const W = WORLDS[q.world - 1];
   let body = "";
   if (q.kind === "choice") body = `<div class="q">${q.html}</div><div class="qko">${q.ko}</div><div class="choices">${q.opts.map((o, i) => `<button data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
-  else if (q.kind === "syl") body = `<div class="q">${q.parts.map((p, i) => `<span class="syl" data-i="${i}">${esc(p)}</span>`).join("")}</div><div class="qko">${q.ko}</div>${q.pattern ? `<div class="row"><button class="btn green" id="chk">확인 ✔</button></div>` : ""}`;
+  else if (q.kind === "syl") body = `${q.html ? `<div class="qko" style="font-size:18px;color:#0f172a">${q.html}</div>` : ""}<div class="q">${q.parts.map((p, i) => `<span class="syl" data-i="${i}">${esc(p)}</span>`).join("")}</div><div class="qko">${q.ko}</div>${q.pattern ? `<div class="row"><button class="btn green" id="chk">확인 ✔</button></div>` : ""}`;
   else if (q.kind === "label") body = `<div class="q">${q.lines.map((l, i) => `<div class="lrow"><span>${esc(l)}</span><button class="lbtn" data-i="${i}">${i === 0 ? "a" : "?"}</button></div>`).join("")}</div><div class="qko">${q.ko}</div><div class="row"><button class="btn green" id="chk">확인 ✔</button></div>`;
   $("app").innerHTML = `<div class="card" style="margin-top:12px">${hud()}${body}
     <div class="row"><button class="btn gray" id="hintB" style="font-size:14px;padding:8px 12px">💡 한국어 도움</button>${q.say ? `<button class="btn blue" id="sayB" style="font-size:14px;padding:8px 12px">🔊 듣기</button>` : ""}<button class="btn gray" id="quit" style="font-size:14px;padding:8px 12px">✖ 그만</button></div>
@@ -415,7 +432,7 @@ function nextQ() {
       answer(ok, q.parts.map((p, i) => i === q.single ? `<b>${p.toUpperCase()}</b>` : p).join("-")); speak(q.say); });
     else { sy.forEach(b => b.onclick = () => { if (!G.done) b.classList.toggle("on"); });
       $("chk").onclick = () => { if (G.done) return; let ok = true; sy.forEach((b, i) => { const want = q.pattern[i] === "X", got = b.classList.contains("on"); if (want !== got) ok = false; b.classList.remove("on"); b.classList.add(want === got ? "ok" : "bad"); });
-        answer(ok, [...q.pattern].map(c => c === "X" ? "X́" : "x").join(" ")); }; }
+        answer(ok, q.html ? "정답: " + q.parts.filter((_, i) => q.pattern[i] === "X").join(", ") : [...q.pattern].map(c => c === "X" ? "X́" : "x").join(" ")); }; }
   }
   if (q.kind === "label") {
     const bs = document.querySelectorAll(".lbtn"); const cyc = ["?", "a", "b", "c"];
