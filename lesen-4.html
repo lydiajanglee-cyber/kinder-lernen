@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="학습">
+<meta name="theme-color" content="#be123c">
+<title>Leseprobe-Training · 4. Klasse</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #ffe4e6 0%, #f8fafc 40%); color: #0f172a; padding: 16px 12px 60px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  a.back { color: #be123c; text-decoration: none; font-weight: 600; }
+  h1 { font-size: 24px; margin: 8px 0 2px; }
+  h2 { font-size: 19px; margin: 0 0 8px; }
+  .sub { color: #475569; margin: 0 0 12px; font-size: 14px; }
+  .card { background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.06); margin-bottom: 12px; }
+  .ko { color: #9f1239; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .tcard { border: 3px solid #fecdd3; border-radius: 16px; padding: 12px; background: #fff; }
+  .tcard .nm { font-weight: 800; font-size: 17px; }
+  .tcard .ty { font-size: 13px; color: #64748b; }
+  .tcard .res { font-size: 13px; margin-top: 4px; color: #15803d; min-height: 18px; }
+  .b { border: 0; border-radius: 10px; padding: 9px 12px; font-size: 15px; font-weight: 700; cursor: pointer; color: #fff; background: #e11d48; margin: 6px 4px 0 0; }
+  .b.blue { background: #2563eb; } .b.gray { background: #64748b; } .b.green { background: #16a34a; }
+  .steps li { margin-bottom: 6px; }
+  .read { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  @media (max-width: 820px) { .read { grid-template-columns: 1fr; } }
+  .textbox { position: sticky; top: 8px; max-height: calc(100vh - 16px); overflow: auto; }
+  .lines { font-family: Georgia, 'Times New Roman', serif; font-size: 19px; line-height: 1.75; }
+  .ln { display: flex; gap: 10px; }
+  .ln .no { width: 26px; text-align: right; color: #94a3b8; font-family: Consolas, monospace; font-size: 13px; padding-top: 5px; flex: 0 0 auto; }
+  .w { cursor: pointer; border-radius: 4px; }
+  .w.hl { background: #fde047; }
+  .ttl { font-size: 22px; font-weight: 800; margin-bottom: 8px; font-family: Georgia, serif; }
+  .q { border: 2px solid #fecdd3; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .q .qt { font-weight: 700; font-size: 17px; }
+  .q .pt { float: right; color: #9f1239; font-size: 13px; }
+  .opts { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .opts label, .rfn label { border: 2px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; cursor: pointer; font-size: 16px; }
+  .opts label.sel, .rfn label.sel { border-color: #e11d48; background: #fff1f2; }
+  .ok { background: #dcfce7 !important; border-color: #16a34a !important; }
+  .bad { background: #fee2e2 !important; border-color: #dc2626 !important; }
+  .rfn { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 15px; }
+  .rfn td, .rfn th { border-bottom: 1px solid #f1f5f9; padding: 6px 4px; }
+  .rfn th { font-size: 12px; color: #64748b; }
+  .rfn td.c { text-align: center; width: 70px; }
+  .rfn input { width: 22px; height: 22px; }
+  select { font-size: 16px; padding: 6px; border: 2px solid #fecdd3; border-radius: 8px; background: #fff; }
+  textarea { width: 100%; min-height: 70px; font-size: 16px; padding: 8px; border: 2px solid #fecdd3; border-radius: 10px; font-family: inherit; margin-top: 8px; }
+  .fb { margin-top: 6px; font-size: 14px; }
+  .fb.good { color: #15803d; } .fb.wrong { color: #b91c1c; }
+  .model { background: #f0fdf4; border-radius: 10px; padding: 8px 10px; margin-top: 6px; font-size: 15px; display: none; }
+  .ordrow { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+  .timer { position: sticky; top: 0; z-index: 5; background: #881337; color: #fff; border-radius: 14px; padding: 8px 14px; margin-bottom: 10px; display: none; font-weight: 800; font-size: 18px; }
+  .result { text-align: center; }
+  .result .note { font-size: 64px; font-weight: 900; color: #be123c; }
+  .muted { color: #64748b; font-size: 13px; }
+  details summary { cursor: pointer; font-weight: 700; color: #9f1239; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">← 학습 허브</a>
+  <div id="app"></div>
+</div>
+
+<script>
+/* ======================= 텍스트 (연습용으로 직접 쓴 글) ======================= */
+const TEXTS = [
+{ id: "igel", title: "Der Igel im Winter", type: "Sachtext · 설명문", lines: [
+"Wenn es im Herbst kälter wird, findet der Igel",
+"immer weniger Futter. Käfer, Regenwürmer und",
+"Schnecken verstecken sich im Boden. Deshalb",
+"macht der Igel einen Winterschlaf.",
+"Vorher frisst er sich eine dicke Fettschicht an.",
+"Von diesem Fett lebt er den ganzen Winter lang.",
+"Ein junger Igel sollte im Herbst mindestens",
+"500 Gramm wiegen, sonst übersteht er den",
+"Winter oft nicht.",
+"Für den Winterschlaf baut der Igel ein Nest.",
+"Er sucht sich einen geschützten Platz, zum Beispiel",
+"unter einer Hecke oder in einem Laubhaufen.",
+"Dort polstert er sein Nest mit trockenen",
+"Blättern und Moos aus.",
+"Im Winterschlaf sinkt seine Körpertemperatur",
+"von etwa 35 Grad auf nur noch 5 Grad. Sein Herz",
+"schlägt viel langsamer, und er atmet nur noch",
+"wenige Male in der Minute. So spart er Energie.",
+"Erst im Frühling, wenn es wieder wärmer wird,",
+"wacht der Igel auf. Dann ist er sehr hungrig",
+"und hat viel Gewicht verloren.",
+"Wer einem Igel helfen möchte, kann im Garten",
+"einen Laubhaufen liegen lassen. Milch darf man",
+"Igeln aber nie geben, denn davon bekommen sie",
+"Bauchschmerzen. Besser ist eine Schale Wasser."],
+ qs: [
+  { k: "mc", q: "Warum macht der Igel einen Winterschlaf?", o: ["Weil er im Winter kaum Futter findet.", "Weil er gerne lange schläft.", "Weil im Winter seine Stacheln wachsen.", "Weil sein Nest so dunkel ist."], a: 0 },
+  { k: "rfn", q: "Kreuze an: richtig, falsch oder steht nicht im Text?", items: [
+    ["Ein junger Igel sollte im Herbst mindestens 500 Gramm wiegen.", "r"], ["Im Winterschlaf schlägt das Herz des Igels schneller.", "f"],
+    ["Ein Igel hat ungefähr 7000 Stacheln.", "n"], ["Der Igel baut sein Nest zum Beispiel unter einer Hecke.", "r"], ["Igel trinken gern Milch.", "f"]] },
+  { k: "order", q: "Bringe in die richtige Reihenfolge (1–4).", items: ["Der Igel frisst sich eine Fettschicht an.", "Der Igel baut ein Nest aus Blättern und Moos.", "Seine Körpertemperatur sinkt auf etwa 5 Grad.", "Im Frühling wacht der Igel hungrig auf."] },
+  { k: "line", q: "In welcher Zeile steht, womit der Igel sein Nest auspolstert? (Moos)", find: "Moos" },
+  { k: "mc", q: "Was bedeutet «er übersteht den Winter nicht» (Zeile 8–9)?", o: ["Er überlebt den Winter nicht.", "Er steht im Winter nicht auf.", "Er läuft nicht über den Schnee.", "Er findet kein Nest."], a: 0 },
+  { k: "mc", q: "Welche Überschrift passt am besten zu Zeile 15–18?", o: ["So spart der Igel Energie", "Der Igel im Garten", "Futter für den Igel", "Ein Nest aus Moos"], a: 0 },
+  { k: "open", q: "Wie kann man einem Igel helfen? Nenne zwei Dinge. Antworte in ganzen Sätzen.", p: 2, m: "Man kann im Garten einen Laubhaufen liegen lassen. Man kann ihm eine Schale Wasser hinstellen (aber keine Milch geben)." }
+ ] },
+{ id: "fahrrad", title: "Wo ist Luis' Fahrrad?", type: "Geschichte · 이야기", lines: [
+"Als Luis am Montag aus der Schule kam, blieb er",
+"wie angewurzelt stehen. Sein rotes Fahrrad stand",
+"nicht mehr an der Hauswand. „Mama!“, rief er. „Mein",
+"Fahrrad ist weg!“ Seine Mutter kam aus dem Haus",
+"und schaute sich um. „Hast du es abgeschlossen?“,",
+"fragte sie. Luis wurde rot. Am Morgen hatte er es",
+"so eilig gehabt, dass er das Schloss vergessen hatte.",
+"Zusammen gingen sie die Straße entlang. Beim Bäcker",
+"fragten sie, ob jemand etwas gesehen hatte. Die",
+"Verkäuferin schüttelte den Kopf. Luis war den",
+"Tränen nahe. Da kam die Nachbarin Frau Huber",
+"mit ihrem Dackel Waldi um die Ecke. „Suchst du",
+"etwa dein Fahrrad?“, fragte sie lächelnd. „Es ist",
+"heute Vormittag umgefallen und lag mitten auf dem",
+"Gehweg. Der Müllwagen konnte nicht vorbeifahren.",
+"Deshalb habe ich es in meine Garage gestellt.“",
+"Luis fiel ein Stein vom Herzen. Er bedankte sich",
+"bei Frau Huber und schob sein Fahrrad nach Hause.",
+"Am Abend hängte er einen Zettel an seine Zimmertür.",
+"Darauf stand in großen Buchstaben:",
+"„Fahrrad immer abschließen!“"],
+ qs: [
+  { k: "mc", q: "Warum war das Fahrrad nicht abgeschlossen?", o: ["Luis hatte es eilig und vergaß das Schloss.", "Das Schloss war kaputt.", "Die Mutter hatte den Schlüssel.", "Luis wollte es verschenken."], a: 0 },
+  { k: "rfn", q: "Kreuze an: richtig, falsch oder steht nicht im Text?", items: [
+    ["Die Verkäuferin beim Bäcker hatte das Fahrrad gesehen.", "f"], ["Frau Huber hat einen Dackel.", "r"], ["Luis' Fahrrad ist blau.", "f"],
+    ["Luis bekam von seiner Mutter Hausarrest.", "n"], ["Das Fahrrad lag auf dem Gehweg.", "r"]] },
+  { k: "order", q: "Bringe in die richtige Reihenfolge (1–4).", items: ["Luis merkt, dass sein Fahrrad weg ist.", "Luis und seine Mutter fragen beim Bäcker.", "Frau Huber erzählt, was passiert ist.", "Luis hängt einen Zettel an seine Tür."] },
+  { k: "mc", q: "«Luis fiel ein Stein vom Herzen.» Was bedeutet das?", o: ["Luis war sehr erleichtert.", "Luis hatte Herzschmerzen.", "Luis hat einen Stein verloren.", "Luis war sehr wütend."], a: 0 },
+  { k: "mc", q: "Wie fühlt sich Luis in Zeile 10–11?", o: ["sehr traurig", "fröhlich", "gelangweilt", "stolz"], a: 0 },
+  { k: "line", q: "In welcher Zeile steht, warum Frau Huber das Fahrrad weggestellt hat? (Müllwagen)", find: "Müllwagen" },
+  { k: "open", q: "Was hat Luis aus dieser Geschichte gelernt? Antworte in einem ganzen Satz.", p: 2, m: "Luis hat gelernt, dass er sein Fahrrad immer abschließen muss." }
+ ] },
+{ id: "biene", title: "Die Honigbiene", type: "Sachtext · 설명문", lines: [
+"Eine Honigbiene lebt nie allein. Sie gehört zu",
+"einem Bienenvolk. Im Sommer leben in einem Volk",
+"bis zu 50 000 Bienen zusammen. Jede Biene hat",
+"eine bestimmte Aufgabe.",
+"Die wichtigste Biene ist die Königin. Sie ist größer",
+"als die anderen Bienen und legt Eier – im Sommer",
+"bis zu 2000 Stück an einem Tag.",
+"Die meisten Bienen im Volk sind Arbeiterinnen.",
+"Junge Arbeiterinnen putzen die Waben, füttern die",
+"Larven und bauen neue Waben aus Wachs. Ältere",
+"Arbeiterinnen fliegen hinaus und sammeln Nektar",
+"und Blütenstaub. Aus dem Nektar entsteht im Stock",
+"der Honig.",
+"Die männlichen Bienen heißen Drohnen. Sie haben",
+"keinen Stachel und sammeln keinen Nektar.",
+"Hat eine Sammlerin viele Blüten gefunden, fliegt",
+"sie zurück in den Stock und tanzt. Mit diesem Tanz",
+"zeigt sie den anderen Bienen, in welcher Richtung",
+"und wie weit entfernt die Blüten sind.",
+"Bienen sind für uns Menschen sehr wichtig. Wenn sie",
+"von Blüte zu Blüte fliegen, bestäuben sie die",
+"Pflanzen. Ohne Bienen gäbe es viel weniger Äpfel,",
+"Kirschen und Erdbeeren."],
+ qs: [
+  { k: "mc", q: "Wie viele Eier legt die Königin im Sommer an einem Tag?", o: ["bis zu 2000", "bis zu 200", "bis zu 50 000", "genau 20"], a: 0 },
+  { k: "match", q: "Wer macht was? Ordne zu.", items: [["die Königin", "legt Eier"], ["eine junge Arbeiterin", "putzt die Waben"], ["eine ältere Arbeiterin", "sammelt Nektar"], ["eine Drohne", "hat keinen Stachel"]] },
+  { k: "rfn", q: "Kreuze an: richtig, falsch oder steht nicht im Text?", items: [
+    ["Drohnen sind die männlichen Bienen.", "r"], ["Junge Arbeiterinnen fliegen hinaus und sammeln Nektar.", "f"], ["Eine Biene kann bis zu sechs Kilometer weit fliegen.", "n"],
+    ["Mit einem Tanz zeigt die Biene, wo Blüten sind.", "r"], ["Die Königin ist kleiner als die anderen Bienen.", "f"]] },
+  { k: "line", q: "In welcher Zeile steht, dass die Sammlerin im Stock tanzt? (tanzt)", find: "tanzt" },
+  { k: "mc", q: "Was bedeutet «bestäuben» (Zeile 21)?", o: ["Blütenstaub von Blüte zu Blüte tragen", "Staub von den Blättern putzen", "Pflanzen gießen", "Honig in die Waben füllen"], a: 0 },
+  { k: "open", q: "Warum sind Bienen für uns Menschen wichtig? Antworte mit Hilfe des Textes.", p: 2, m: "Bienen bestäuben die Pflanzen. Ohne Bienen gäbe es viel weniger Obst wie Äpfel, Kirschen und Erdbeeren." }
+ ] },
+{ id: "ameise", title: "Die Taube und die Ameise", type: "Fabel · 우화", lines: [
+"An einem heißen Sommertag wollte eine kleine",
+"Ameise am Bach Wasser trinken. Doch sie rutschte",
+"aus und fiel ins Wasser. Die Strömung zog sie mit",
+"sich fort. „Hilfe!“, rief die Ameise. „Ich ertrinke!“",
+"Eine Taube saß auf einem Ast über dem Bach und",
+"sah alles. Schnell zupfte sie ein Blatt ab und ließ",
+"es neben der Ameise ins Wasser fallen. Die Ameise",
+"kletterte auf das Blatt und trieb sicher ans Ufer.",
+"„Danke, liebe Taube“, sagte die Ameise. „Eines Tages",
+"werde ich dir auch helfen.“ Die Taube lachte:",
+"„Wie willst du Winzling mir denn helfen?“",
+"Einige Tage später schlich ein Jäger durch den Wald.",
+"Er sah die Taube auf ihrem Ast und hob sein Netz.",
+"Die Ameise bemerkte die Gefahr. Sie krabbelte zu",
+"dem Jäger und biss ihn kräftig in den Fuß. „Autsch!“,",
+"schrie der Jäger und ließ das Netz fallen. Die Taube",
+"hörte den Schrei und flog schnell davon.",
+"Am Abend besuchte die Taube die Ameise. „Du hast",
+"mir das Leben gerettet“, sagte sie. „Ich habe gelernt:",
+"Auch die Kleinen können Großes tun.“"],
+ qs: [
+  { k: "mc", q: "Was für ein Text ist das?", o: ["eine Fabel", "ein Sachtext", "ein Gedicht", "ein Brief"], a: 0 },
+  { k: "mc", q: "Woran erkennst du das?", o: ["Tiere sprechen und am Ende steht eine Lehre.", "Es gibt viele Zahlen und Fakten.", "Der Text reimt sich.", "Am Anfang steht «Liebe Oma»."], a: 0 },
+  { k: "rfn", q: "Kreuze an: richtig, falsch oder steht nicht im Text?", items: [
+    ["Die Taube warf einen Stein ins Wasser.", "f"], ["Der Jäger hatte ein Netz.", "r"], ["Die Ameise wohnte in einem großen Baum.", "n"], ["Die Ameise biss den Jäger in die Hand.", "f"]] },
+  { k: "order", q: "Bringe in die richtige Reihenfolge (1–4).", items: ["Die Ameise fällt ins Wasser.", "Die Taube wirft ein Blatt ins Wasser.", "Die Ameise beißt den Jäger.", "Die Taube bedankt sich bei der Ameise."] },
+  { k: "mc", q: "Was ist ein «Winzling» (Zeile 11)?", o: ["ein sehr kleines Lebewesen", "ein starker Riese", "ein kleiner Vogel", "ein Wassertropfen"], a: 0 },
+  { k: "line", q: "In welcher Zeile steht, was die Ameise mit dem Jäger macht? (biss)", find: "biss" },
+  { k: "mc", q: "Welche Lehre hat die Fabel?", o: ["Auch die Kleinen können Großes tun.", "Man soll nicht am Bach trinken.", "Jäger sind immer gefährlich.", "Tauben können gut fliegen."], a: 0 },
+  { k: "open", q: "Warum lacht die Taube in Zeile 10–11? Antworte in einem ganzen Satz.", p: 2, m: "Die Taube lacht, weil sie nicht glaubt, dass ein so kleines Tier wie die Ameise ihr helfen kann." }
+ ] },
+{ id: "loewenzahn", title: "Der Löwenzahn", type: "Sachtext · 설명문", lines: [
+"Im Frühling leuchten auf vielen Wiesen gelbe",
+"Blumen: Das ist der Löwenzahn. Seinen Namen hat",
+"er wegen seiner Blätter. Ihr Rand ist gezackt und",
+"sieht ein bisschen aus wie die Zähne eines Löwen.",
+"Die gelbe Blüte ist eigentlich gar keine einzelne",
+"Blüte. Sie besteht aus vielen kleinen Blüten, die",
+"dicht nebeneinander sitzen. Abends und bei Regen",
+"schließt sich der Blütenkopf.",
+"Wenn der Löwenzahn verblüht ist, entsteht eine",
+"weiße Kugel aus Samen. Viele Kinder nennen sie",
+"Pusteblume. An jedem Samen hängt ein kleiner",
+"Schirm. Pustet man oder weht der Wind, fliegen",
+"die Samen davon – manchmal sehr weit. Wo sie",
+"landen, kann ein neuer Löwenzahn wachsen.",
+"Der Löwenzahn hat eine lange, kräftige Wurzel.",
+"Deshalb ist er schwer auszureißen und wächst",
+"sogar in den Ritzen von Gehwegen.",
+"Bricht man den Stängel ab, tritt ein weißer Saft",
+"aus. Er hinterlässt braune Flecken auf der Kleidung.",
+"Kaninchen und Meerschweinchen fressen die",
+"Blätter gern. Auch Menschen können junge Blätter",
+"als Salat essen."],
+ qs: [
+  { k: "mc", q: "Woher hat der Löwenzahn seinen Namen?", o: ["Der Rand seiner Blätter sieht aus wie Löwenzähne.", "Er ist gelb wie ein Löwe.", "Löwen fressen ihn gern.", "Er wächst in Afrika."], a: 0 },
+  { k: "rfn", q: "Kreuze an: richtig, falsch oder steht nicht im Text?", items: [
+    ["Bei Regen schließt sich der Blütenkopf.", "r"], ["Der Löwenzahn hat eine kurze, dünne Wurzel.", "f"], ["Der Löwenzahn blüht bis zum Winter.", "n"],
+    ["Der weiße Saft macht braune Flecken.", "r"], ["Die gelbe Blüte besteht aus einer einzigen Blüte.", "f"]] },
+  { k: "match", q: "Welche Überschrift passt zu welchem Abschnitt?", items: [["Zeile 1–4", "Woher der Name kommt"], ["Zeile 9–14", "Die Pusteblume"], ["Zeile 15–17", "Eine starke Wurzel"], ["Zeile 20–22", "Futter für Tier und Mensch"]] },
+  { k: "line", q: "In welcher Zeile steht der Name, den Kinder der weißen Kugel geben? (Pusteblume)", find: "Pusteblume" },
+  { k: "mc", q: "Was bedeutet «gezackt» (Zeile 3)?", o: ["mit vielen kleinen Spitzen", "ganz glatt und rund", "sehr weich", "hellgelb"], a: 0 },
+  { k: "open", q: "Warum findet man den Löwenzahn sogar in Ritzen von Gehwegen? Antworte mit Hilfe des Textes.", p: 2, m: "Er hat eine lange, kräftige Wurzel. (Seine Samen fliegen mit dem Wind weit und können überall landen.)" }
+ ] },
+{ id: "schneemann", title: "Der Schneemann-Wettbewerb", type: "Geschichte · 이야기", lines: [
+"In der Nacht hatte es so viel geschneit, dass am",
+"Morgen alles weiß war. Die Lehrerin Frau Maier",
+"hatte eine Idee: „Heute bauen wir in der Pause",
+"Schneemänner. Wer den schönsten baut, gewinnt!“",
+"Die Kinder teilten sich in Gruppen auf. Mia, Elias",
+"und Tom rollten eine riesige Kugel für den Bauch.",
+"Sie war so schwer, dass sie sie kaum bewegen",
+"konnten. Elias holte eine Karotte aus seiner",
+"Brotzeitbox und steckte sie als Nase in den Kopf.",
+"Mia legte ihren roten Schal um den Hals des",
+"Schneemanns. Nur Tom stand ratlos daneben.",
+"„Uns fehlen noch die Augen“, sagte er. Weit und",
+"breit war kein Stein zu sehen, denn alles lag unter",
+"dem Schnee. Da hatte Tom eine Idee. Er lief ins",
+"Klassenzimmer und kam mit zwei dunklen",
+"Radiergummis zurück. Jetzt schaute der Schneemann",
+"richtig lustig aus.",
+"Am Ende der Pause ging Frau Maier von Gruppe",
+"zu Gruppe. Lange überlegte sie. Dann verkündete",
+"sie: „Alle Schneemänner sind so schön, dass jede",
+"Gruppe gewinnt!“ Zur Belohnung gab es für alle",
+"eine Tasse heißen Kakao."],
+ qs: [
+  { k: "mc", q: "Warum fand Tom keine Steine?", o: ["Weil alles unter dem Schnee lag.", "Weil Steine verboten waren.", "Weil er keine Lust hatte.", "Weil Mia alle Steine hatte."], a: 0 },
+  { k: "mc", q: "Woraus machte Tom die Augen?", o: ["aus zwei dunklen Radiergummis", "aus zwei Steinen", "aus zwei Knöpfen", "aus zwei Karotten"], a: 0 },
+  { k: "rfn", q: "Kreuze an: richtig, falsch oder steht nicht im Text?", items: [
+    ["Die Karotte war aus der Brotzeitbox von Elias.", "r"], ["Mia legte dem Schneemann eine Mütze auf.", "f"], ["Frau Maier unterrichtet auch Mathe.", "n"], ["Am Ende gewann nur eine Gruppe.", "f"]] },
+  { k: "order", q: "Bringe in die richtige Reihenfolge (1–4).", items: ["Frau Maier hat die Idee mit dem Wettbewerb.", "Elias steckt eine Karotte als Nase in den Kopf.", "Tom holt Radiergummis aus dem Klassenzimmer.", "Alle bekommen heißen Kakao."] },
+  { k: "mc", q: "Was bedeutet «verkündete» (Zeile 19)?", o: ["sagte laut vor allen", "flüsterte leise", "schrieb auf", "vergaß"], a: 0 },
+  { k: "line", q: "In welcher Zeile steht, welche Farbe Mias Schal hat? (roten)", find: "roten" },
+  { k: "open", q: "Wie findest du die Entscheidung von Frau Maier? Begründe deine Meinung (weil …).", p: 2, m: "Beispiel: Ich finde die Entscheidung gut, weil sich alle Kinder Mühe gegeben haben und niemand traurig sein muss. (Auch eine andere Meinung ist richtig, wenn du sie mit «weil» begründest.)" }
+ ] }
+];
+
+/* ======================= 저장 ======================= */
+const STORE = "kinder_lesen4_v1";
+let S = { log: {}, res: {} };
+try { Object.assign(S, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) {}
+const save = () => localStorage.setItem(STORE, JSON.stringify(S));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const $ = id => document.getElementById(id);
+const RFN = { r: "richtig", f: "falsch", n: "steht nicht im Text" };
+function maxPts(q) { return q.k === "rfn" ? q.items.length : q.k === "match" ? q.items.length : q.k === "order" ? 2 : q.k === "open" ? q.p : 1; }
+function note(p) { return p >= 92 ? 1 : p >= 81 ? 2 : p >= 67 ? 3 : p >= 50 ? 4 : p >= 30 ? 5 : 6; }
+
+/* ======================= 첫 화면 ======================= */
+function home() {
+  clearInterval(TI);
+  $("app").innerHTML = `<h1>📖 Leseprobe-Training · 4. Klasse</h1><p class="sub">리현이용 · 바이에른 4학년 읽기 시험(Leseprobe) 형식 그대로 · 글 6개 · 문제 ${TEXTS.reduce((a, t) => a + t.qs.length, 0)}개</p>
+  <div class="card"><h2>👩 엄마용: Leseprobe가 뭐예요?</h2><div class="ko">
+    독일어 과목 중 <b>«읽기(Lesen)»</b> 시험이에요. 처음 보는 글(설명문·이야기·우화·시 중 하나, 보통 한두 쪽)을 혼자 읽고 문제를 풀어요. 보통 한 교시(30~45분) 안에 보고 점수에 따라 1~6등급이 나와요. 4학년 점수는 김나지움 진학 성적표(Übertrittszeugnis)의 독일어 성적에 들어가요.<br>
+    <b>자주 나오는 문제:</b> ① 객관식 ② <b>richtig / falsch / steht nicht im Text</b>(맞다 / 틀리다 / 글에 없다) ③ 일어난 순서대로 번호 매기기 ④ 답이 있는 <b>줄 번호(Zeile)</b> 찾기 ⑤ 낱말·표현 뜻 ⑥ 문단에 맞는 제목 고르기·연결하기 ⑦ <b>완전한 문장으로</b> 답 쓰기 ⑧ 내 생각을 «weil …»로 이유 대기<br>
+    <b>가장 많이 틀리는 곳:</b> «falsch»와 «steht nicht im Text» 헷갈리기, 답을 짧게 단어로만 쓰기(문장으로 써야 점수), 글을 다시 안 보고 기억으로 답하기.</div></div>
+  <div class="card"><h2>🧭 So löst du eine Leseprobe · 푸는 순서</h2><ol class="steps">
+    <li><b>Überschrift und Bild anschauen.</b> Worum geht es wohl? <span class="ko">제목·그림 보고 무슨 글일지 짐작</span></li>
+    <li><b>Den ganzen Text einmal in Ruhe lesen.</b> <span class="ko">끝까지 한 번 천천히 읽기</span></li>
+    <li><b>Die Aufgaben lesen.</b> Was genau wird gefragt? <span class="ko">문제를 읽고 묻는 낱말(Wer? Wo? Warum?)에 밑줄</span></li>
+    <li><b>Im Text suchen und markieren.</b> Die Antwort steht fast immer im Text! <span class="ko">답은 거의 다 글 속에 있어요 · 찾은 곳 표시 (이 페이지에선 낱말을 누르면 노랗게 칠해져요)</span></li>
+    <li><b>«falsch» oder «steht nicht im Text»?</b> Falsch = der Text sagt etwas anderes. Steht nicht im Text = darüber steht nichts. <span class="ko">틀리다 = 글에 반대 내용이 있음 / 글에 없다 = 그 얘기 자체가 없음</span></li>
+    <li><b>In ganzen Sätzen antworten.</b> Nimm Wörter aus der Frage: «Warum lacht die Taube?» → «Die Taube lacht, weil …» <span class="ko">질문의 낱말로 문장을 시작</span></li>
+    <li><b>Am Ende alles noch einmal kontrollieren.</b> <span class="ko">다 풀면 빈칸·맞춤법 다시 보기</span></li></ol></div>
+  <div class="card"><h2>📚 Texte · 글 고르기</h2><p class="muted">🟢 Üben = 한 문제씩 바로 채점 · 🔴 Probe = 30분 실전, 끝나고 점수·등급</p><div class="grid">
+  ${TEXTS.map((t, i) => { const r = S.res[t.id]; return `<div class="tcard"><div class="nm">${t.title}</div><div class="ty">${t.type} · ${t.lines.length} Zeilen · ${t.qs.length} Aufgaben</div>
+    <div class="res">${r ? `최근: ${r.pts}/${r.max}점 · Note ${r.note}` : ""}</div><button class="b green" data-i="${i}" data-m="u">🟢 Üben</button><button class="b" data-i="${i}" data-m="p">🔴 Probe</button></div>`; }).join("")}</div></div>
+  <div class="card" id="online"></div>`;
+  document.querySelectorAll("[data-m]").forEach(b => b.onclick = () => open(+b.dataset.i, b.dataset.m === "p"));
+  if (typeof ONLINE !== "undefined") $("online").innerHTML = ONLINE; else $("online").style.display = "none";
+}
+
+/* ======================= 글+문제 화면 ======================= */
+let T = null, PROBE = false, TI = null;
+function open(i, probe) {
+  T = TEXTS[i]; PROBE = probe; clearInterval(TI);
+  const lines = T.lines.map((l, n) => `<div class="ln"><span class="no">${(n + 1) % 5 === 0 || n === 0 ? n + 1 : ""}</span><span>${l.split(" ").map(w => `<span class="w">${esc(w)}</span>`).join(" ")}</span></div>`).join("");
+  $("app").innerHTML = `<h1>${probe ? "🔴 Probe" : "🟢 Üben"}: ${T.title}</h1><p class="sub">${T.type} · 낱말을 누르면 노란 형광펜 · <a href="#" id="home">← 글 목록</a></p>
+    <div class="timer" id="timer"></div>
+    <div class="read"><div class="card textbox"><div class="ttl">${T.title}</div><div class="lines">${lines}</div></div>
+    <div><div id="qs"></div>${probe ? `<button class="b full" id="abgeben" style="width:100%;padding:14px;font-size:18px">✅ Abgeben · 제출하기</button>` : ""}<div id="result"></div></div></div>`;
+  $("home").onclick = e => { e.preventDefault(); home(); };
+  document.querySelectorAll(".w").forEach(w => w.onclick = () => w.classList.toggle("hl"));
+  T.qsR = T.qs.map(q => prep(q));
+  $("qs").innerHTML = T.qsR.map((q, n) => qHTML(q, n)).join("");
+  T.qsR.forEach((q, n) => bind(q, n));
+  if (probe) {
+    $("abgeben").onclick = finish;
+    const end = Date.now() + 30 * 60000; $("timer").style.display = "block";
+    const tick = () => { const left = Math.max(0, end - Date.now()); $("timer").textContent = `⏱ ${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, "0")} · 남은 시간`; if (!left) { clearInterval(TI); finish(); } };
+    tick(); TI = setInterval(tick, 1000);
+  }
+}
+function prep(q) {
+  const r = { ...q };
+  if (q.k === "mc") { r.order = shuffle(q.o.map((_, i) => i)); }
+  if (q.k === "order") { r.shown = shuffle(q.items.map((_, i) => i)); }
+  if (q.k === "match") { r.right = shuffle(q.items.map(x => x[1])); }
+  if (q.k === "line") { const L = T.lines.findIndex(l => l.includes(q.find)) + 1; r.ans = L; const c = new Set([L]); for (const d of [-2, 2, -4, 3, -1, 1]) { if (c.size >= 4) break; const v = L + d; if (v >= 1 && v <= T.lines.length) c.add(v); } r.opts = [...c].sort((a, b) => a - b); }
+  return r;
+}
+function qHTML(q, n) {
+  const head = `<div class="q" id="q${n}"><span class="pt">${maxPts(q)} P.</span><div class="qt">${n + 1}. ${esc(q.q)}</div>`;
+  let body = "";
+  if (q.k === "mc") body = `<div class="opts">${q.order.map(i => `<label data-v="${i}"><input type="radio" name="r${n}" value="${i}" hidden>${esc(q.o[i])}</label>`).join("")}</div>`;
+  if (q.k === "line") body = `<div class="opts" style="flex-direction:row;flex-wrap:wrap">${q.opts.map(v => `<label data-v="${v}" style="min-width:90px;text-align:center">Zeile ${v}</label>`).join("")}</div>`;
+  if (q.k === "rfn") body = `<table class="rfn"><tr><th></th><th>richtig</th><th>falsch</th><th>steht nicht<br>im Text</th></tr>${q.items.map((it, j) => `<tr id="q${n}r${j}"><td>${esc(it[0])}</td>${["r", "f", "n"].map(v => `<td class="c"><input type="radio" name="q${n}_${j}" value="${v}"></td>`).join("")}</tr>`).join("")}</table>`;
+  if (q.k === "order") body = q.shown.map(i => `<div class="ordrow"><select data-i="${i}"><option value="">–</option>${[1, 2, 3, 4].map(v => `<option>${v}</option>`).join("")}</select><span>${esc(q.items[i])}</span></div>`).join("");
+  if (q.k === "match") body = q.items.map((it, j) => `<div class="ordrow"><b style="min-width:150px">${esc(it[0])}</b><select data-j="${j}"><option value="">– wählen –</option>${q.right.map(r => `<option>${esc(r)}</option>`).join("")}</select></div>`).join("");
+  if (q.k === "open") body = `<textarea placeholder="Antworte in ganzen Sätzen …"></textarea><div class="model" id="m${n}">✍️ <b>Musterlösung:</b> ${esc(q.m)}<br><span class="ko">엄마가 보고 점수 주기 (내용이 맞고 완전한 문장이면 만점)</span><br>${Array.from({ length: q.p + 1 }, (_, v) => `<button class="b blue" data-score="${v}">${v} P.</button>`).join("")}</div>`;
+  const btn = !PROBE ? `<button class="b gray" data-check="${n}">Prüfen · 확인</button>` : "";
+  return head + body + btn + `<div class="fb" id="f${n}"></div></div>`;
+}
+function bind(q, n) {
+  const box = $("q" + n);
+  box.querySelectorAll(".opts label").forEach(l => l.onclick = () => { if (q.done) return; box.querySelectorAll(".opts label").forEach(x => x.classList.remove("sel")); l.classList.add("sel"); q.val = +l.dataset.v; });
+  if (q.k === "open") box.querySelectorAll("[data-score]").forEach(b => b.onclick = () => { q.score = +b.dataset.score; box.querySelectorAll("[data-score]").forEach(x => x.style.opacity = x === b ? 1 : .4); if (PROBE) finish(true); else { $("f" + n).innerHTML = `${q.score}/${q.p} P.`; logQ(q, q.score === q.p); } });
+  const c = box.querySelector("[data-check]"); if (c) c.onclick = () => grade(q, n, true);
+}
+function grade(q, n, show) {
+  const box = $("q" + n); let pts = 0; const fb = $("f" + n); let msg = "";
+  if (q.k === "mc" || q.k === "line") {
+    const right = q.k === "mc" ? q.a : q.ans; pts = q.val === right ? 1 : 0;
+    if (show) box.querySelectorAll(".opts label").forEach(l => { if (+l.dataset.v === right) l.classList.add("ok"); else if (l.classList.contains("sel")) l.classList.add("bad"); });
+    if (q.k === "line") msg = `Zeile ${q.ans}: «${T.lines[q.ans - 1]}»`;
+  }
+  if (q.k === "rfn") q.items.forEach((it, j) => { const v = (box.querySelector(`input[name="q${n}_${j}"]:checked`) || {}).value; const ok = v === it[1]; if (ok) pts++; if (show) { $(`q${n}r${j}`).classList.add(ok ? "ok" : "bad"); if (!ok) msg += `• ${esc(it[0])} → <b>${RFN[it[1]]}</b><br>`; } });
+  if (q.k === "order") { let all = true; box.querySelectorAll("select").forEach(s => { if (+s.value !== +s.dataset.i + 1) all = false; if (show) s.classList.add(+s.value === +s.dataset.i + 1 ? "ok" : "bad"); }); pts = all ? 2 : 0; if (show && !all) msg = q.items.map((x, i) => `${i + 1}. ${esc(x)}`).join("<br>"); }
+  if (q.k === "match") box.querySelectorAll("select").forEach(s => { const ok = s.value === q.items[+s.dataset.j][1]; if (ok) pts++; if (show) { s.classList.add(ok ? "ok" : "bad"); if (!ok) msg += `• ${esc(q.items[+s.dataset.j][0])} → <b>${esc(q.items[+s.dataset.j][1])}</b><br>`; } });
+  if (q.k === "open") { $("m" + n).style.display = "block"; pts = q.score || 0; if (show) msg = "👇 Musterlösung와 비교해 보고 엄마가 점수를 눌러 주세요."; }
+  if (show) {
+    q.done = q.k !== "open"; const max = maxPts(q);
+    if (q.k !== "open") { fb.className = "fb " + (pts === max ? "good" : "wrong"); fb.innerHTML = (pts === max ? "✅ Richtig! " : `❌ ${pts}/${max} P. `) + (pts === max ? "" : "<br>" + msg); logQ(q, pts === max); }
+    else fb.innerHTML = msg;
+  }
+  return pts;
+}
+function logQ(q, ok) { const k = today(); const L = S.log[k] || (S.log[k] = { solved: 0, correct: 0, wrong: [] }); L.solved++; if (ok) L.correct++; else if (L.wrong.length < 60) L.wrong.push(`${T.title}: ${q.q}`); save(); }
+function finish(rescore) {
+  clearInterval(TI);
+  let pts = 0, max = 0;
+  T.qsR.forEach((q, n) => { const p = rescore === true && q.k !== "open" ? q.lastPts : grade(q, n, rescore !== true); if (rescore !== true && q.k !== "open") { q.lastPts = p; logQ(q, p === maxPts(q)); } pts += p; max += maxPts(q); });
+  const pending = T.qsR.filter(q => q.k === "open" && q.score == null).length;
+  const pc = Math.round(pts / max * 100), nt = note(pc);
+  if (!pending) { S.res[T.id] = { pts, max, note: nt, d: today() }; save(); }
+  const ab = $("abgeben"); if (ab) ab.style.display = "none"; $("timer").style.display = "none";
+  $("result").innerHTML = `<div class="card result"><div class="muted">Ergebnis · 결과</div><div class="note">${pending ? "…" : nt}</div>
+    <div><b>${pts} / ${max} Punkte</b> (${pc}%)</div>${pending ? `<div class="ko">✍️ 서술형 ${pending}문제: 위 «Musterlösung» 아래에서 엄마가 점수를 눌러 주면 등급이 나와요.</div>` : ""}
+    <div class="muted">등급 기준(대략): 92%↑ 1 · 81%↑ 2 · 67%↑ 3 · 50%↑ 4 · 30%↑ 5 — 학교·선생님마다 조금 달라요.</div>
+    <button class="b green" id="again">🔁 다시</button><button class="b gray" id="back2">📚 글 목록</button></div>`;
+  $("again").onclick = () => open(TEXTS.indexOf(T), PROBE); $("back2").onclick = home;
+  $("result").scrollIntoView({ behavior: "smooth" });
+}
+home();
+</script>
+</body>
+</html>
