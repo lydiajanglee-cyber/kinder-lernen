@@ -58,6 +58,7 @@ const ANKI = [
 ];
 const DRILL = { key: "kinder_mathe5_kap2_drill_v1", name: "🧮 수학 드릴" };
 const TREE = { key: "kinder_mathe5_gliederung_v1", name: "🌳 구조 나무" };
+const GED = { key: "kinder_deutsch5_gedicht_v1", name: "✍️ 시 짓기" };
 const load = k => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } };
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const dstr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -65,14 +66,15 @@ const WD = ["일", "월", "화", "수", "목", "금", "토"];
 const lastDays = n => { const a = []; const d = new Date(); for (let i = 0; i < n; i++) { a.push(dstr(d)); d.setDate(d.getDate() - 1); } return a; };
 const label = k => { const d = new Date(k + "T00:00:00"); return `${d.getMonth() + 1}/${d.getDate()}(${WD[d.getDay()]})`; };
 
-const data = { anki: ANKI.map(a => ({ ...a, st: load(a.key) })), drill: load(DRILL.key), tree: load(TREE.key) };
+const data = { anki: ANKI.map(a => ({ ...a, st: load(a.key) })), drill: load(DRILL.key), tree: load(TREE.key), ged: load(GED.key) };
 
 function dayInfo(k) {
   const anki = data.anki.map(a => ({ name: a.name, L: (a.st.log || {})[k], streak: a.st.streak || 0 }));
   const drill = (data.drill.log || {})[k];
   const tree = (data.tree.log || {})[k] || 0;
-  const total = anki.reduce((s, x) => s + (x.L ? x.L.n : 0), 0) + (drill ? drill.solved : 0) + tree;
-  return { anki, drill, tree, total };
+  const ged = (data.ged.log || {})[k];
+  const total = anki.reduce((s, x) => s + (x.L ? x.L.n : 0), 0) + (drill ? drill.solved : 0) + tree + (ged ? ged.solved + (ged.poems || 0) : 0);
+  return { anki, drill, tree, ged, total };
 }
 
 function render(k) {
@@ -91,6 +93,10 @@ function render(k) {
     if (I.drill.wrong.length) h += `<details><summary>틀린 문제 ${I.drill.wrong.length}개 보기</summary><ul class="items">${I.drill.wrong.map(w => `<li class="bad">${esc(w)}</li>`).join("")}</ul></details>`;
   }
   if (I.tree) h += `<div class="row"><span>${TREE.name}</span><span><b>${I.tree}개</b> 완성</span></div>`;
+  if (I.ged) {
+    h += `<div class="row"><span>${GED.name}</span><span><b>${I.ged.solved}문제</b> · 정답 ${I.ged.correct}${I.ged.poems ? ` · 시 ${I.ged.poems}편 저장` : ""}</span></div>`;
+    if (I.ged.wrong.length) h += `<details><summary>틀린 문제 ${I.ged.wrong.length}개 보기</summary><ul class="items">${I.ged.wrong.map(w => `<li class="bad">${esc(w)}</li>`).join("")}</ul></details>`;
+  }
   h += `</div>`;
   const wl = (data.drill.wrongList || []).length;
   h += `<div class="card"><h2>📌 지금 상태</h2>
@@ -104,6 +110,7 @@ function week() {
   let h = `<table class="week"><tr><th></th>${ks.map(k => `<th>${label(k)}</th>`).join("")}</tr>`;
   for (const a of data.anki) h += `<tr><td>${a.name}</td>${ks.map(k => { const L = (a.st.log || {})[k]; return `<td>${L ? L.n : "–"}</td>`; }).join("")}</tr>`;
   h += `<tr><td>${DRILL.name}</td>${ks.map(k => { const L = (data.drill.log || {})[k]; return `<td>${L ? L.solved : "–"}</td>`; }).join("")}</tr>`;
+  h += `<tr><td>${GED.name}</td>${ks.map(k => { const L = (data.ged.log || {})[k]; return `<td>${L ? L.solved : "–"}</td>`; }).join("")}</tr>`;
   h += `<tr><td>${TREE.name}</td>${ks.map(k => `<td>${(data.tree.log || {})[k] || "–"}</td>`).join("")}</tr></table>`;
   document.getElementById("week").innerHTML = h;
 }
@@ -115,6 +122,7 @@ function reportText(k) {
   for (const a of I.anki) if (a.L) lines.push(`${a.name}: ${a.L.n}번 (맞음 ${a.L.n - a.L.again}, 다시 ${a.L.again})`);
   if (I.drill) lines.push(`${DRILL.name}: ${I.drill.solved}문제, 정답 ${I.drill.correct}`);
   if (I.tree) lines.push(`${TREE.name}: ${I.tree}개`);
+  if (I.ged) lines.push(`${GED.name}: ${I.ged.solved}문제, 정답 ${I.ged.correct}${I.ged.poems ? `, 시 ${I.ged.poems}편` : ""}`);
   const wl = (data.drill.wrongList || []).length;
   lines.push(`오답 보관함: ${wl}개`);
   if (I.drill && I.drill.wrong.length) { lines.push("", "틀린 문제:"); I.drill.wrong.slice(0, 10).forEach(w => lines.push("- " + w)); }

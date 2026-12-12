@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="학습">
+<meta name="theme-color" content="#c2410c">
+<title>Gedichte schreiben · 시 짓기 연습</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #ffedd5 0%, #f8fafc 40%); color: #0f172a; padding: 18px 14px 60px; }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  a.back { color: #c2410c; text-decoration: none; font-weight: 600; }
+  h1 { font-size: 23px; margin: 10px 0 4px; }
+  h2 { font-size: 19px; margin: 0 0 10px; }
+  h3 { font-size: 16px; margin: 14px 0 6px; }
+  .sub { color: #475569; margin: 0 0 14px; font-size: 14px; }
+  .card { background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 4px 16px rgba(0,0,0,.06); margin-bottom: 14px; }
+  .ko { color: #b45309; font-size: 14px; }
+  .de { font-weight: 600; }
+  .nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; position: sticky; top: 0; background: #fff7ed; padding: 8px 0; z-index: 5; }
+  .nav a { text-decoration: none; background: #fff; border: 1px solid #fdba74; color: #9a3412; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 600; }
+  .plan li { margin-bottom: 8px; }
+  .plan label { cursor: pointer; }
+  .rule { border-left: 5px solid #f97316; background: #fff7ed; border-radius: 10px; padding: 10px 12px; margin: 10px 0; }
+  .rule .t { font-weight: 700; color: #9a3412; }
+  .poem { font-family: Georgia, 'Times New Roman', serif; background: #f8fafc; border-radius: 10px; padding: 10px 14px; line-height: 1.6; white-space: pre-line; }
+  .tag { display: inline-block; font-family: Consolas, monospace; font-weight: 700; color: #fff; background: #f97316; border-radius: 6px; padding: 0 6px; margin-left: 6px; font-size: 13px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tabs button { border: 1px solid #fdba74; background: #fff; border-radius: 999px; padding: 7px 12px; font-size: 14px; cursor: pointer; }
+  .tabs button.active { background: #ea580c; color: #fff; border-color: #ea580c; }
+  .score { font-weight: 700; color: #c2410c; margin-bottom: 8px; }
+  .qbox { font-size: 22px; text-align: center; padding: 14px 6px; background: #fff7ed; border-radius: 12px; line-height: 1.5; }
+  .qko { color: #b45309; font-size: 14px; text-align: center; margin: 6px 0 10px; }
+  .choices { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .choices button { font-size: 18px; padding: 12px 16px; border-radius: 12px; border: 2px solid #fdba74; background: #fff; cursor: pointer; min-width: 90px; }
+  .choices button.ok { background: #dcfce7; border-color: #16a34a; }
+  .choices button.bad { background: #fee2e2; border-color: #dc2626; }
+  .syl { display: inline-block; margin: 3px; padding: 8px 10px; border: 2px solid #fdba74; border-radius: 10px; background: #fff; font-size: 20px; cursor: pointer; }
+  .syl.on { background: #fed7aa; border-color: #ea580c; font-weight: 700; }
+  .syl.ok { background: #dcfce7; border-color: #16a34a; }
+  .syl.bad { background: #fee2e2; border-color: #dc2626; }
+  .mark { display: block; font-family: Consolas, monospace; font-size: 13px; color: #64748b; text-align: center; }
+  .fb { margin-top: 10px; font-size: 15px; min-height: 22px; text-align: center; }
+  .fb.ok { color: #15803d; } .fb.bad { color: #b91c1c; }
+  .btn { margin-top: 10px; font-size: 16px; padding: 12px 16px; border: 0; border-radius: 12px; background: #0d9488; color: #fff; font-weight: 700; cursor: pointer; }
+  .btn.orange { background: #ea580c; }
+  .btn.gray { background: #64748b; }
+  .full { width: 100%; }
+  select, input[type=text] { font-size: 16px; padding: 8px 10px; border: 2px solid #fdba74; border-radius: 10px; background: #fff; }
+  textarea { width: 100%; min-height: 220px; font-size: 18px; line-height: 1.6; padding: 12px; border: 2px solid #fdba74; border-radius: 12px; font-family: Georgia, 'Times New Roman', serif; }
+  table.an { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
+  table.an td, table.an th { border-bottom: 1px solid #e2e8f0; padding: 6px 4px; text-align: left; }
+  .letter { font-family: Consolas, monospace; font-weight: 800; font-size: 17px; }
+  .muted { color: #64748b; font-size: 13px; }
+  .check label { display: block; padding: 6px 0; cursor: pointer; }
+  .words { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .words span { background: #ffedd5; border-radius: 8px; padding: 4px 8px; cursor: pointer; }
+  details summary { cursor: pointer; font-weight: 600; color: #9a3412; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">← 학습 허브</a>
+  <h1>✍️ Gedichte schreiben · 시 짓기 연습</h1>
+  <p class="sub">Deutschbuch 5 · 9. Kapitel «Tierisches Vergnügen»(S.153~170) 기준 · 위에서부터 순서대로 하면 돼요.</p>
+
+  <div class="nav">
+    <a href="#plan">📅 순서</a><a href="#regeln">📖 규칙</a><a href="#uebung">🎯 연습</a><a href="#werkstatt">✏️ 직접 쓰기</a><a href="#check">✅ 점검</a>
+  </div>
+
+  <!-- 1. 순서 -->
+  <div class="card" id="plan">
+    <h2>📅 수요일 수업까지 «이거 해» 순서</h2>
+    <p class="ko">엄마용: 하루 20~30분이에요. 끝난 칸은 눌러서 체크하세요(이 기기에 저장돼요).</p>
+    <ol class="plan" id="planList"></ol>
+  </div>
+
+  <!-- 2. 규칙 -->
+  <div class="card" id="regeln">
+    <h2>📖 Regeln · 꼭 알아야 할 규칙 5개</h2>
+
+    <div class="rule"><div class="t">① Vers und Strophe (S.154)</div>
+      <div class="de">Eine Zeile = <b>Vers</b>. Ein Absatz (mehrere Verse) = <b>Strophe</b>.</div>
+      <div class="ko">시의 한 줄 = 시행(Vers), 여러 줄이 모인 덩어리(빈 줄로 나뉨) = 연(Strophe).</div></div>
+
+    <div class="rule"><div class="t">② Reim (S.154)</div>
+      <div class="de">Zwei Wörter reimen sich, wenn sie <b>vom letzten betonten Vokal an</b> gleich klingen: <i>Eule – Geheule, Haus – Maus</i>.</div>
+      <div class="ko">마지막으로 «세게 읽는 모음»부터 끝까지 소리가 같으면 운이 맞아요. <b>Hase – Nase</b> ✅ (ase=ase) · <b>Haus – Hose</b> ❌ (aus≠ose). 글자가 아니라 <b>소리</b>로 판단!</div></div>
+
+    <div class="rule"><div class="t">③ Reimformen (S.157) — 같은 운 = 같은 소문자</div>
+      <div class="poem">… Haus <span class="tag">a</span>
+… Maus <span class="tag">a</span>      → <b>Paarreim (aabb)</b> 짝운: 바로 옆 줄끼리
+… Baum <span class="tag">b</span>
+… Traum <span class="tag">b</span></div>
+      <div class="poem">… Haus <span class="tag">a</span>
+… Baum <span class="tag">b</span>      → <b>Kreuzreim (abab)</b> 교차운: 1-3, 2-4줄
+… Maus <span class="tag">a</span>
+… Traum <span class="tag">b</span></div>
+      <div class="poem">… Haus <span class="tag">a</span>
+… Baum <span class="tag">b</span>      → <b>umarmender Reim (abba)</b> 포옹운: 바깥 두 줄이 안쪽 짝운을 «안고» 있음
+… Traum <span class="tag">b</span>
+… Maus <span class="tag">a</span></div></div>
+
+    <div class="rule"><div class="t">④ Versmaß / Metrum (S.158)</div>
+      <div class="de">Betonte (X́) und unbetonte Silben (x) wechseln sich regelmäßig ab.</div>
+      <div class="poem">x  X́  x  X́
+Ein gu-tes Tier</div>
+      <div class="ko">세게 읽는 음절(X́)과 약하게 읽는 음절(x)이 규칙적으로 번갈아 나와요. 확인 방법: 소리 내어 읽으며 <b>세게 읽는 음절에 손뼉</b>. 좋은 시는 줄마다 손뼉 수가 비슷해요.</div></div>
+
+    <div class="rule"><div class="t">⑤ So dichtet man (S.163~166) — 교과서에 나온 시 짓기 방법 4가지</div>
+      <div class="ko">
+        <b>A. Mit vorgegebenen Reimen dichten</b> — 운 사전(Reimlexikon)에서 같은 끝소리 단어(-appen, -eifen, -ogen …)를 골라 동물 4줄 시 쓰기 (S.163)<br>
+        <b>B. Zwischenrede</b> — 남의 시 줄 사이에 내 말(질문·생각)을 끼워 넣기 (S.163~164)<br>
+        <b>C. Parallelgedicht</b> — 시의 «틀»은 그대로 두고 주제만 바꿔 쓰기. 예: «Die Wühlmaus»처럼 점점 작아지는 것(Mond, Pizza, Kartoffel …) (S.164)<br>
+        <b>D. Klanggedicht</b> — 내용과 소리를 맞추기: 딱딱한 소리 <b>p t k</b> (코끼리·딱따구리) / 부드러운 소리 <b>b d g l m n</b> (고양이·벌) (S.166)
+      </div></div>
+
+    <a class="btn orange" href="./deutsch-5-anki.html?tag=Deutsch_Gedichte&label=시 규칙 카드" style="display:inline-block;text-decoration:none;">📕 안키로 시 규칙 카드 외우기 ➡️</a>
+  </div>
+
+  <!-- 3. 연습 -->
+  <div class="card" id="uebung">
+    <h2>🎯 Übungen · 연습 (무한 문제 · 자동 채점)</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="score" id="score"></div>
+    <div id="quiz"></div>
+  </div>
+
+  <!-- 4. 직접 쓰기 -->
+  <div class="card" id="werkstatt">
+    <h2>✏️ Schreibwerkstatt · 직접 써 보기</h2>
+    <p class="ko">과제를 고르고 시를 쓰면 아래에서 <b>줄 수·연 수·운 맞춤(a/b/c)·운 형식·손뼉 수</b>를 자동으로 보여 줘요. (운 판정은 컴퓨터 추측이라 꼭 소리 내어 읽어서 확인!)</p>
+    <select id="task" class="full"></select>
+    <div id="taskInfo" class="rule"></div>
+    <div id="wordHelp"></div>
+    <input type="text" id="title" placeholder="Überschrift (제목)" class="full" style="margin-bottom:8px;">
+    <textarea id="poem" placeholder="Hier dein Gedicht schreiben …&#10;Eine Zeile = ein Vers.&#10;Leere Zeile = neue Strophe."></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn" id="btnSave" type="button">💾 저장</button>
+      <button class="btn gray" id="btnRead" type="button">🔊 독일어로 읽어 주기</button>
+      <button class="btn gray" id="btnNew" type="button">🗑 새로 쓰기</button>
+    </div>
+    <div id="analysis"></div>
+    <details style="margin-top:12px;"><summary>📚 저장한 시 보기</summary><div id="saved"></div></details>
+  </div>
+
+  <!-- 5. 점검 -->
+  <div class="card" id="check">
+    <h2>✅ Checkliste · 다 쓰고 고치기 (Überarbeiten)</h2>
+    <p class="ko">수업 시간에 쓰고 나서도 이 순서로 스스로 점검하게 하세요.</p>
+    <div class="check" id="checkList"></div>
+  </div>
+</div>
+
+<script>
+const STORE = "kinder_deutsch5_gedicht_v1";
+let st = { plan: {}, check: {}, poems: [], log: {}, right: 0, total: 0 };
+try { Object.assign(st, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) {}
+const save = () => localStorage.setItem(STORE, JSON.stringify(st));
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+function logAnswer(ok, text) {
+  const k = today(); const L = st.log[k] || (st.log[k] = { solved: 0, correct: 0, wrong: [] });
+  L.solved++; if (ok) L.correct++; else if (L.wrong.length < 40) L.wrong.push(text);
+  st.total++; if (ok) st.right++; save(); showScore();
+}
+
+/* ---------- 1. 순서 ---------- */
+const PLAN = [
+  ["토·일", "📖 규칙 5개 읽기 (엄마는 한국어, 아이는 독일어 소리 내어)"],
+  ["토·일", "📕 안키 «시 규칙 카드» 12장"],
+  ["일", "🎯 연습 ① Reimt sich das? 20문제 + ② Reimwort finden 20문제"],
+  ["월", "🎯 연습 ③ Reimform erkennen 15문제 + ④ Betonung 15문제"],
+  ["월", "✏️ 과제 A (동물 4줄 시, 운 사전 사용) 한 편 쓰기"],
+  ["화", "🎯 연습 ⑤ Metrum 손뼉 10문제"],
+  ["화", "✏️ 과제 C 또는 D 한 편 + ✅ 점검표로 고쳐 쓰기"],
+  ["화", "🔊 쓴 시를 엄마 앞에서 소리 내어 낭독 (세게 읽는 음절 손뼉)"]
+];
+function renderPlan() {
+  document.getElementById("planList").innerHTML = PLAN.map((p, i) =>
+    `<li><label><input type="checkbox" data-i="${i}" ${st.plan[i] ? "checked" : ""}> <b>${p[0]}</b> · ${p[1]}</label></li>`).join("");
+  document.querySelectorAll("#planList input").forEach(c => c.onchange = () => { st.plan[c.dataset.i] = c.checked; save(); });
+}
+renderPlan();
+
+/* ---------- 운 판정 ---------- */
+const V = "aeiouäöüy";
+function norm(w) {
+  return w.toLowerCase().replace(/[^a-zäöüß]/g, "")
+    .replace(/ß/g, "ss").replace(/ee/g, "e").replace(/aa/g, "a").replace(/oo/g, "o").replace(/ie/g, "i").replace(/äu/g, "eu").replace(/ai/g, "ei").replace(/ä/g, "e")
+    .replace(new RegExp(`([${V}])h(?=[^${V}]|$)`, "g"), "$1").replace(/dt$/, "t").replace(/d$/, "t").replace(/ck/g, "k");
+}
+function rkey(w) {
+  w = norm(w); if (!w) return "";
+  const re = /(eu|au|ei|aa|ee|oo|[aeiouöüy])/g; const g = []; let m;
+  while ((m = re.exec(w))) g.push(m.index);
+  if (!g.length) return w;
+  let i = g[g.length - 1];
+  if (g.length > 1 && w[i] === "e" && /^e(n|l|r|m|s|rn|ln|nt|t)?$/.test(w.slice(i))) i = g[g.length - 2];
+  return w.slice(i);
+}
+const rhymes = (a, b) => norm(a) !== norm(b) && rkey(a) === rkey(b);
+function syllables(line) {
+  const w = norm(line.replace(/\s+/g, " ").split(" ").join("x"));
+  return (w.match(/(eu|au|ei|aa|ee|oo|[aeiouöüy])/g) || []).length;
+}
+
+/* ---------- 3. 연습 데이터 ---------- */
+const GROUPS = [
+  ["Haus", "Maus", "raus", "Laus", "Klaus", "Applaus"],
+  ["Hund", "bunt", "rund", "Mund", "Grund", "kunterbunt"],
+  ["Nacht", "lacht", "macht", "gedacht", "sacht", "Pracht"],
+  ["Schnee", "See", "Fee", "Tee", "Klee", "Zeh"],
+  ["Hase", "Nase", "Vase", "Blase", "Phase"],
+  ["Fliege", "Ziege", "Wiege", "Stiege", "Siege"],
+  ["klein", "Bein", "Schwein", "fein", "Stein", "allein"],
+  ["Ball", "Knall", "Stall", "Fall", "überall", "Schall"],
+  ["singen", "springen", "klingen", "bringen", "gelingen"],
+  ["Baum", "Traum", "Raum", "Schaum", "kaum"],
+  ["Socke", "Glocke", "Locke", "Flocke", "Hocke"],
+  ["schnappen", "Lappen", "tappen", "Kappen", "klappen"],
+  ["greifen", "pfeifen", "Reifen", "schleifen", "Streifen"],
+  ["Bogen", "flogen", "gelogen", "gezogen", "Wogen"],
+  ["Katze", "Tatze", "Glatze", "Matratze", "Fratze"],
+  ["Igel", "Spiegel", "Riegel", "Siegel", "Ziegel"],
+  ["Tiger", "Sieger", "Krieger", "Flieger"],
+  ["Sonne", "Wonne", "Tonne", "Nonne"],
+  ["Bär", "schwer", "leer", "Meer", "sehr"],
+  ["Kuh", "Schuh", "zu", "du", "Ruh"],
+  ["Wald", "kalt", "bald", "Gestalt", "alt"],
+  ["Fisch", "Tisch", "frisch", "Gezisch"],
+  ["Mond", "wohnt", "lohnt", "verschont"],
+  ["Eule", "Beule", "Keule", "Geheule"],
+  ["Ente", "Rente", "Ente", "Momente"]
+].map(g => [...new Set(g)]);
+const NEAR = [["Haus", "Hose"], ["Hund", "Hand"], ["Katze", "Kasse"], ["Baum", "Bauch"], ["Nacht", "Nase"], ["Tisch", "Tasche"],
+  ["Sonne", "Sohn"], ["Maus", "Mais"], ["Wald", "Welt"], ["singen", "sagen"], ["Igel", "Vogel"], ["Bär", "Bier"],
+  ["Fisch", "Frosch"], ["Schnee", "Schnecke"], ["klein", "Kleid"], ["Ball", "Bell"], ["Tiger", "Tage"], ["Hase", "Hose"], ["Mond", "Mund"]];
+const STRESS = [["Ha|se", 0], ["Ba|na|ne", 1], ["E|le|fant", 2], ["Kro|ko|dil", 2], ["Kat|ze", 0], ["Pa|pa|gei", 2], ["Gi|raf|fe", 1],
+  ["Schmet|ter|ling", 0], ["Sa|la|man|der", 2], ["Ka|nin|chen", 1], ["Pin|gu|in", 0], ["Re|gen|wurm", 0], ["Ti|ger", 0], ["Ka|mel", 1],
+  ["Mu|sik", 1], ["Ge|dicht", 1], ["Ge|schich|te", 1], ["Kla|vier", 1], ["Fuß|ball", 0], ["Spa|ghet|ti", 1],
+  ["To|ma|te", 1], ["Schild|krö|te", 0], ["Fle|der|maus", 0], ["Ka|rot|te", 1], ["Ge|burts|tag", 1], ["Dra|che", 0], ["Le|o|pard", 0],
+  ["Ho|nig", 0], ["Ka|kao", 1], ["Pa|pier", 1], ["Ba|by", 0], ["Schu|le", 0], ["Hy|ä|ne", 1], ["Vul|kan", 1]];
+const METRUM = [
+  ["Ein gu|tes Tier", "xXxX", "Wilhelm Busch, S.158"],
+  ["Ist das Kla|vier", "xXxX", "Wilhelm Busch, S.158"],
+  ["Der Mond ist auf|ge|gan|gen", "xXxXxXx", "Matthias Claudius"],
+  ["Ein Vo|gel woll|te Hoch|zeit ma|chen", "xXxXxXxXx", "Volkslied, S.154"],
+  ["Die Kat|ze schläft im war|men Haus", "xXxXxXxX", ""],
+  ["Im Wald da sin|gen Vö|gel laut", "xXxXxXxX", ""],
+  ["Al|le mei|ne Ent|chen", "XxXxXx", "Kinderlied"],
+  ["Der Ha|se hüpft im ho|hen Gras", "xXxXxXxX", ""],
+  ["Mor|gens früh um sech|se", "XxXxXx", "Volksreim"],
+  ["Die Maus ist klein, der Bär ist schwer", "xXxXxXxX", ""]
+];
+
+/* ---------- 연습 엔진 ---------- */
+const TYPES = [
+  { id: "r", name: "① Reimt sich das?" },
+  { id: "w", name: "② Reimwort finden" },
+  { id: "f", name: "③ Reimform erkennen" },
+  { id: "b", name: "④ Betonung" },
+  { id: "m", name: "⑤ Metrum 손뼉" }
+];
+let cur = st.type || "r";
+function showScore() { document.getElementById("score").textContent = `오늘 ${(st.log[today()] || { solved: 0 }).solved}문제 · 맞음 ${(st.log[today()] || { correct: 0 }).correct}`; }
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = TYPES.map(t => `<button class="${t.id === cur ? "active" : ""}" data-t="${t.id}">${t.name}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { cur = b.dataset.t; st.type = cur; save(); renderTabs(); next(); });
+}
+function nextBtn() { return `<button class="btn full" id="nx">Weiter ➡️ 다음 문제</button>`; }
+function bindNext() { const b = document.getElementById("nx"); if (b) b.onclick = next; }
+function choiceQ(html, ko, opts, correct, explain, logText) {
+  const q = document.getElementById("quiz");
+  q.innerHTML = `<div class="qbox">${html}</div><div class="qko">${ko}</div><div class="choices">${opts.map((o, i) => `<button data-i="${i}">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb"></div><div id="nxw"></div>`;
+  q.querySelectorAll(".choices button").forEach(b => b.onclick = () => {
+    if (q.dataset.done === "1") return; q.dataset.done = "1";
+    const i = +b.dataset.i, ok = i === correct;
+    b.classList.add(ok ? "ok" : "bad"); q.querySelectorAll(".choices button")[correct].classList.add("ok");
+    const fb = document.getElementById("fb"); fb.className = "fb " + (ok ? "ok" : "bad");
+    fb.innerHTML = (ok ? "✅ Richtig! " : "❌ Leider falsch. ") + explain;
+    logAnswer(ok, logText); document.getElementById("nxw").innerHTML = nextBtn(); bindNext();
+  });
+  q.dataset.done = "0";
+}
+function next() {
+  const t = cur;
+  if (t === "r") {
+    let a, b, yes = Math.random() < 0.5;
+    if (yes) { const g = pick(GROUPS); [a, b] = shuffle(g).slice(0, 2); } else { [a, b] = shuffle(pick(NEAR)); }
+    const ex = yes ? `<b>${a}</b>와 <b>${b}</b>는 세게 읽는 모음부터 «-${rkey(a)}» 소리가 같아요.` : `<b>${a}</b>(-${rkey(a)})와 <b>${b}</b>(-${rkey(b)})는 끝소리가 달라요.`;
+    choiceQ(`${a} – ${b}`, "두 단어가 운이 맞나요? (소리 내어 읽어 보기)", ["Ja, das reimt sich ✅", "Nein ❌"], yes ? 0 : 1, ex, `${a} – ${b}: ${yes ? "reimt" : "reimt nicht"}`);
+  } else if (t === "w") {
+    const g = pick(GROUPS); const [w, r] = shuffle(g).slice(0, 2);
+    const others = shuffle(GROUPS.filter(x => x !== g)).slice(0, 3).map(x => pick(x));
+    const opts = shuffle([r, ...others]); const c = opts.indexOf(r);
+    choiceQ(`Was reimt sich auf <b>${w}</b>?`, `«${w}»와 운이 맞는 단어를 고르세요`, opts, c, `같은 끝소리 단어들: ${g.join(", ")}`, `Reim auf ${w} → ${r}`);
+  } else if (t === "f") {
+    const forms = [["aabb", "Paarreim"], ["abab", "Kreuzreim"], ["abba", "umarmender Reim"]];
+    const [pat, name] = pick(forms);
+    const [g1, g2] = shuffle(GROUPS).slice(0, 2);
+    const A = shuffle(g1).slice(0, 2), B = shuffle(g2).slice(0, 2); const ia = [0, 0], src = { a: A, b: B };
+    const ends = [...pat].map(ch => src[ch][ia[ch === "a" ? 0 : 1]++]);
+    const html = ends.map(e => `<div>… ${e}</div>`).join("");
+    choiceQ(html, "네 줄의 끝 단어예요. 같은 운에 같은 소문자(a, b)를 붙여 보고 운 형식을 고르세요", forms.map(f => `${f[1]} (${f[0]})`), forms.findIndex(f => f[0] === pat),
+      `순서: ${[...pat].join(" ")} → <b>${name}</b>`, `${ends.join(" / ")} → ${name}`);
+  } else if (t === "b") {
+    const [w, s] = pick(STRESS); const parts = w.split("|");
+    const q = document.getElementById("quiz");
+    q.innerHTML = `<div class="qbox">${parts.map((p, i) => `<span class="syl" data-i="${i}">${p}</span>`).join("")}</div>
+      <div class="qko">어느 음절을 세게(betont) 읽나요? 소리 내어 읽고 눌러 보세요</div><div class="fb" id="fb"></div><div id="nxw"></div>`;
+    q.dataset.done = "0";
+    q.querySelectorAll(".syl").forEach(b => b.onclick = () => {
+      if (q.dataset.done === "1") return; q.dataset.done = "1";
+      const ok = +b.dataset.i === s; b.classList.add(ok ? "ok" : "bad"); q.querySelectorAll(".syl")[s].classList.add("ok");
+      const fb = document.getElementById("fb"); fb.className = "fb " + (ok ? "ok" : "bad");
+      fb.innerHTML = (ok ? "✅ Richtig! " : "❌ ") + parts.map((p, i) => i === s ? `<b>${p.toUpperCase()}</b>` : p).join("-");
+      logAnswer(ok, `Betonung: ${parts.join("-")} → ${parts[s]}`); speak(parts.join(""));
+      document.getElementById("nxw").innerHTML = nextBtn(); bindNext();
+    });
+  } else if (t === "m") {
+    const [line, pat, src] = pick(METRUM); const parts = line.replace(/,/g, "").split(/[ |]/);
+    const q = document.getElementById("quiz");
+    q.innerHTML = `<div class="qbox">${parts.map((p, i) => `<span class="syl" data-i="${i}">${p}</span>`).join("")}</div>
+      <div class="qko">소리 내어 읽으면서 손뼉 치는(세게 읽는) 음절을 모두 누르세요 → «확인»${src ? `<br><span class="muted">${src}</span>` : ""}</div>
+      <div style="text-align:center"><button class="btn gray" id="hear">🔊 들어 보기</button> <button class="btn orange" id="chk">확인</button></div>
+      <div class="fb" id="fb"></div><div id="nxw"></div>`;
+    q.querySelectorAll(".syl").forEach(b => b.onclick = () => { if (q.dataset.done !== "1") b.classList.toggle("on"); });
+    q.dataset.done = "0";
+    document.getElementById("hear").onclick = () => speak(line.replace(/\|/g, ""), 0.7);
+    document.getElementById("chk").onclick = () => {
+      if (q.dataset.done === "1") return; q.dataset.done = "1";
+      let ok = true; const sy = q.querySelectorAll(".syl");
+      sy.forEach((b, i) => { const want = pat[i] === "X", got = b.classList.contains("on"); if (want !== got) ok = false; b.classList.remove("on"); b.classList.add(want === got ? "ok" : "bad"); });
+      const marks = [...pat].map(c => c === "X" ? "X́" : "x").join("  ");
+      const fb = document.getElementById("fb"); fb.className = "fb " + (ok ? "ok" : "bad");
+      fb.innerHTML = (ok ? "✅ Super! " : "❌ 정답: ") + `<span style="font-family:Consolas">${marks}</span> · 손뼉 ${[...pat].filter(c => c === "X").length}번`;
+      logAnswer(ok, `Metrum: ${parts.join("-")} → ${pat}`); document.getElementById("nxw").innerHTML = nextBtn(); bindNext();
+    };
+  }
+}
+function speak(text, rate) {
+  try { const u = new SpeechSynthesisUtterance(text); u.lang = "de-DE"; u.rate = rate || 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+}
+renderTabs(); showScore(); next();
+
+/* ---------- 4. 직접 쓰기 ---------- */
+const TASKS = [
+  { n: "A · Tier-Vierzeiler mit Reimwörtern (S.163)", de: "Schreibe über ein Tier ein Gedicht in 4 Versen. Benutze Reimwörter aus dem Reimlexikon unten. Reimform: Paarreim oder Kreuzreim.",
+    ko: "동물 하나를 골라 4줄 시 쓰기. 아래 운 사전 단어(누르면 복사)를 써서 짝운(aabb)이나 교차운(abab)으로. 교과서 «Robben-Spiele»처럼 말장난도 좋아요.", words: true, want: 4 },
+  { n: "B · Zwischenrede (S.163~164)", de: "Nimm ein Gedicht aus Kapitel 9 und schreibe nach jeder Strophe oder jedem zweiten Vers eine eigene Frage oder einen Gedanken dazwischen.",
+    ko: "교과서 9단원 시 하나를 옮겨 쓰고, 두 줄마다 내 생각·질문 한 줄을 끼워 넣기(교과서 S.164 «Die singende Muschel» 예시처럼). 끼워 넣은 줄 앞에 «→» 표시.", words: false, want: 0 },
+  { n: "C · Parallelgedicht nach dem «Wühlmaus»-Muster (S.164)", de: "Etwas wird immer kleiner: der Mond, eine Pizza, eine Kartoffel, ein Ball … Schreibe ein Gedicht nach dem Muster der «Wühlmaus».",
+    ko: "«Die Wühlmaus»처럼 무언가가 조금씩 사라지는 시: Mond(달), Pizza, Kartoffel, Ball, Milch … 줄마다 조금씩 작아지고, 짝운(aabb)으로 끝 단어 맞추기.", words: true, want: 8 },
+  { n: "D · Klanggedicht über ein Tier (S.166)", de: "Wähle ein Tier: Hummel, Flusspferd, Specht, Katze, Regenwurm, Papagei, Elefant. Inhalt und Klang müssen zusammenpassen.",
+    ko: "동물 하나 고르기 → 소리 맞추기. 딱딱한 동물(Specht 딱따구리, Elefant)은 <b>p t k</b> 소리 많은 단어(klopft, tappt, trampelt), 부드러운 동물(Katze, Hummel)은 <b>m n l b d g</b> 소리 단어(brummt, summt, mümmelt).", words: false, want: 4,
+    help: "<b>hart:</b> klopfen, picken, tappen, trampeln, knacken, stampfen, poltern, kratzen<br><b>weich:</b> summen, brummen, mümmeln, schnurren, gleiten, lallen, murmeln, wiegen" },
+  { n: "E · Elfchen (보너스 · 교과서 밖, 수업에 자주 나옴)", de: "Elfchen = 11 Wörter in 5 Zeilen: 1 – 2 – 3 – 4 – 1 Wort(e).",
+    ko: "11단어 5줄 시: 1줄 1단어(색이나 느낌) · 2줄 2단어(무엇) · 3줄 3단어(어디서/무엇을 하나) · 4줄 4단어(나는…) · 5줄 1단어(마무리). 운 안 맞춰도 돼요.", words: false, want: 5, elf: true }
+];
+const taskSel = document.getElementById("task");
+taskSel.innerHTML = TASKS.map((t, i) => `<option value="${i}">${t.n}</option>`).join("");
+taskSel.value = st.task || 0;
+const poemEl = document.getElementById("poem"), titleEl = document.getElementById("title");
+poemEl.value = st.draft || ""; titleEl.value = st.draftTitle || "";
+function renderTask() {
+  const t = TASKS[+taskSel.value]; st.task = +taskSel.value; save();
+  document.getElementById("taskInfo").innerHTML = `<div class="de">${t.de}</div><div class="ko" style="margin-top:6px">${t.ko}</div>${t.help ? `<div class="ko" style="margin-top:6px">${t.help}</div>` : ""}`;
+  document.getElementById("wordHelp").innerHTML = t.words ? `<details><summary>📒 Reimlexikon · 운 사전 (누르면 시 끝에 붙어요)</summary>${GROUPS.map(g => `<div class="words">${g.map(w => `<span>${w}</span>`).join("")}</div>`).join("")}</details>` : "";
+  document.querySelectorAll("#wordHelp .words span").forEach(s => s.onclick = () => { poemEl.value += (poemEl.value && !/[\s]$/.test(poemEl.value) ? " " : "") + s.textContent; analyse(); poemEl.focus(); });
+  analyse();
+}
+taskSel.onchange = renderTask;
+const FORMS = { aabb: "Paarreim 짝운", abab: "Kreuzreim 교차운", abba: "umarmender Reim 포옹운", aaaa: "lauter gleiche Reime", abcb: "halber Kreuzreim (2·4줄만)" };
+function analyse() {
+  st.draft = poemEl.value; st.draftTitle = titleEl.value; save();
+  const t = TASKS[+taskSel.value];
+  const strophes = poemEl.value.replace(/\r/g, "").split(/\n\s*\n/).map(s => s.split("\n").map(l => l.trim()).filter(Boolean)).filter(s => s.length);
+  const lines = strophes.flat();
+  if (!lines.length) { document.getElementById("analysis").innerHTML = ""; return; }
+  let h = `<h3>🔍 자동 분석</h3><div>${lines.length} Verse · ${strophes.length} Strophe(n)${t.want ? ` <span class="muted">(과제 목표: ${t.want}줄 이상)</span>` : ""}</div>`;
+  if (t.elf) {
+    const want = [1, 2, 3, 4, 1];
+    h += `<table class="an"><tr><th>Zeile</th><th>Text</th><th>단어 수</th></tr>${lines.map((l, i) => { const n = l.split(/\s+/).filter(Boolean).length; const ok = want[i] === n; return `<tr><td>${i + 1}</td><td>${esc(l)}</td><td>${n} ${want[i] ? (ok ? "✅" : `❌ (${want[i]})`) : "❌ 줄이 너무 많아요"}</td></tr>`; }).join("")}</table>`;
+  } else {
+    strophes.forEach((s, si) => {
+      const keys = [], letters = [];
+      s.forEach(l => { const w = (l.match(/[A-Za-zÄÖÜäöüß]+/g) || [""]).pop(); const k = rkey(w); let idx = keys.indexOf(k); if (idx < 0 || !k) { keys.push(k || Math.random() + ""); idx = keys.length - 1; } letters.push(String.fromCharCode(97 + idx)); });
+      const allLetters = letters.join("");
+      const form = s.length === 4 ? FORMS[allLetters] : null;
+      const claps = s.map(l => syllables(l));
+      h += `<h3>Strophe ${si + 1} ${form ? `→ <b>${form}</b>` : (s.length >= 2 && new Set(letters).size === s.length ? "→ ⚠️ 운 맞는 줄이 하나도 없어요" : "")}</h3>
+        <table class="an"><tr><th>Vers</th><th>끝 단어</th><th>운</th><th>음절</th></tr>${s.map((l, i) => {
+          const w = (l.match(/[A-Za-zÄÖÜäöüß]+/g) || [""]).pop();
+          const alone = letters.filter(x => x === letters[i]).length === 1;
+          return `<tr><td>${esc(l)}</td><td>${esc(w)}</td><td class="letter" style="color:${alone ? "#94a3b8" : "#ea580c"}">${letters[i]}</td><td>${claps[i]}</td></tr>`;
+        }).join("")}</table>`;
+      const mx = Math.max(...claps), mn = Math.min(...claps);
+      if (mx - mn > 3) h += `<div class="muted">⚠️ 줄마다 음절 수 차이가 커요(${mn}~${mx}). 소리 내어 읽으면서 리듬이 비슷해지게 고쳐 보세요.</div>`;
+    });
+    h += `<div class="muted">회색 글자 = 짝이 없는 줄 · 운은 컴퓨터 추측이라 소리로 꼭 확인 · 음절 수는 손뼉 리듬 참고용</div>`;
+  }
+  if (!titleEl.value.trim()) h += `<div class="muted" style="color:#b45309">✏️ 제목(Überschrift)을 아직 안 썼어요.</div>`;
+  document.getElementById("analysis").innerHTML = h;
+}
+poemEl.oninput = analyse; titleEl.oninput = analyse;
+document.getElementById("btnRead").onclick = () => speak((titleEl.value ? titleEl.value + ". " : "") + poemEl.value, 0.8);
+document.getElementById("btnNew").onclick = () => { if (poemEl.value.trim() && !st.poems.some(p => p.text === poemEl.value)) savePoem(); poemEl.value = ""; titleEl.value = ""; analyse(); };
+function savePoem() {
+  if (!poemEl.value.trim()) return;
+  st.poems.unshift({ d: today(), task: TASKS[+taskSel.value].n, title: titleEl.value, text: poemEl.value });
+  st.poems = st.poems.slice(0, 30); const k = today(); const L = st.log[k] || (st.log[k] = { solved: 0, correct: 0, wrong: [] }); L.poems = (L.poems || 0) + 1; save(); renderSaved();
+}
+document.getElementById("btnSave").onclick = () => { savePoem(); document.getElementById("btnSave").textContent = "✅ 저장됨"; setTimeout(() => document.getElementById("btnSave").textContent = "💾 저장", 1500); };
+function renderSaved() {
+  document.getElementById("saved").innerHTML = st.poems.length ? st.poems.map(p => `<div class="rule"><div class="muted">${p.d} · ${esc(p.task)}</div><div class="t">${esc(p.title || "(ohne Titel)")}</div><div class="poem">${esc(p.text)}</div></div>`).join("") : `<div class="muted">아직 없어요.</div>`;
+}
+renderSaved(); renderTask();
+
+/* ---------- 5. 점검 ---------- */
+const CHECK = [
+  ["Hat mein Gedicht eine Überschrift?", "제목이 있나요? (내용을 궁금하게)"],
+  ["Stehen die Reimwörter am Ende der Verse?", "운 맞는 단어가 줄 «끝»에 있나요?"],
+  ["Bleibt die Reimform gleich (z. B. immer aabb)?", "운 형식이 처음부터 끝까지 같나요?"],
+  ["Reimen sich die Wörter wirklich? (laut lesen!)", "소리 내어 읽어서 정말 운이 맞나요?"],
+  ["Haben die Verse ungefähr gleich viele Betonungen? (klatschen)", "손뼉 쳐서 줄마다 박자 수가 비슷한가요?"],
+  ["Passt der Klang zum Inhalt?", "소리가 내용과 어울리나요? (딱딱한 동물 = p t k)"],
+  ["Nomen großgeschrieben? Satzzeichen richtig?", "명사 첫 글자 대문자, 쉼표·마침표 맞나요?"],
+  ["Habe ich das Gedicht laut und betont vorgelesen?", "세게 읽을 곳 살려서 낭독해 봤나요?"]
+];
+document.getElementById("checkList").innerHTML = CHECK.map((c, i) => `<label><input type="checkbox" data-i="${i}" ${st.check[i] ? "checked" : ""}> <span class="de">${c[0]}</span><br><span class="ko">${c[1]}</span></label>`).join("") +
+  `<button class="btn gray" id="chkReset" type="button">새 시 점검 시작(체크 지우기)</button>`;
+document.querySelectorAll("#checkList input").forEach(c => c.onchange = () => { st.check[c.dataset.i] = c.checked; save(); });
+document.getElementById("chkReset").onclick = () => { st.check = {}; save(); document.querySelectorAll("#checkList input").forEach(c => c.checked = false); };
+</script>
+</body>
+</html>
