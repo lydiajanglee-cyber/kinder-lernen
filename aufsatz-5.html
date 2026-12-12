@@ -351,9 +351,9 @@ function renderCheck() {
   $("cr").onclick = () => { st.check = {}; save(); renderCheck(); };
 }
 const VIDEOS = [
-  ["geschichte-1.mp4", "1편 · 이야기의 짜임 · 과거형 · 절정은 슬로모션"],
-  ["geschichte-2.mp4", "2편 · 딱 맞는 동사 · 대사 · 형용사 · 감각 · 그림 시험"],
-  ["geschichte-quiz.mp4", "그림 퀴즈 · 무서운 그림 · 웃긴 그림으로 이야기 만들기"],
+  ["geschichte-1.mp4?v=2", "1편 · 이야기의 짜임 · 과거형 · 절정은 슬로모션"],
+  ["geschichte-2.mp4?v=2", "2편 · 딱 맞는 동사 · 대사 · 형용사 · 감각 · 그림 시험"],
+  ["geschichte-quiz.mp4?v=2", "그림 퀴즈 · 무서운 그림 · 웃긴 그림으로 이야기 만들기"],
   ["verben-lied.mp4", "🎵 동사 노래 · gehen – ging – ist gegangen"]
 ];
 $("vlist").innerHTML = VIDEOS.map(([f, t]) => `<details style="margin:8px 0"><summary>▶️ ${t}</summary><video controls preload="none" src="./${f}" style="width:100%;border-radius:12px;margin-top:8px"></video></details>`).join("");
