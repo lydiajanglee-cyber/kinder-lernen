@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엄마 독일어 C1 트레이너</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#22201c;--mute:#7b7468;--acc:#1f6f8b;--acc2:#e07a2f;--ok:#2f8f5b;--bad:#c4453a;--line:#e4ded3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.55}
+header{background:#1d3b47;color:#fff;padding:16px 18px 0}
+header .in{max-width:860px;margin:auto}
+header a{color:#cfe3ea;text-decoration:none;font-size:14px}
+h1{font-size:23px;margin:6px 0 2px}
+.streak{font-size:14px;opacity:.85}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:860px;margin:12px auto 0;scrollbar-width:none}
+nav button{flex:none;border:none;background:transparent;color:#cfe3ea;font:inherit;font-size:15px;padding:10px 12px;border-radius:10px 10px 0 0;cursor:pointer}
+nav button.on{background:var(--bg);color:var(--ink);font-weight:700}
+main{max-width:860px;margin:auto;padding:16px 16px 80px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+h2{font-size:20px;margin:4px 0 10px}h3{font-size:17px;margin:14px 0 6px}
+.mute{color:var(--mute);font-size:14px}
+.btn{font:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;cursor:pointer;font-size:15px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.btn.o{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:700}
+.btn.g{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.r{background:var(--bad);border-color:var(--bad);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,textarea,input[type=text]{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff}
+textarea{width:100%;min-height:110px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:2px 9px;background:#e9f2f5;color:var(--acc);margin-right:4px}
+.big-ko{font-size:25px;font-weight:700;margin:8px 0 2px}
+.big-en{font-size:16px;color:var(--mute)}
+.model{font-size:22px;font-weight:700;color:var(--acc);margin:10px 0 4px}
+.heard{font-size:17px;margin:6px 0}
+.heard .m{color:var(--ok);font-weight:700}.heard .x{color:var(--bad);text-decoration:line-through}
+.timer{font-size:44px;font-weight:800;color:var(--acc2);text-align:center}
+.mic{width:96px;height:96px;border-radius:50%;border:none;background:var(--acc2);color:#fff;font-size:40px;cursor:pointer;box-shadow:0 6px 18px #e07a2f55}
+.mic.rec{background:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.center{text-align:center}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:#f0ece4;font-size:13px;margin:2px}
+.w{cursor:pointer;border-radius:4px;padding:0 1px}.w.miss{background:#ffd9d4;color:var(--bad)}
+.hide{filter:blur(7px);user-select:none}
+.step{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.step input{width:20px;height:20px;margin-top:3px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.cal div{aspect-ratio:1;border-radius:8px;background:#efebe3;display:flex;align-items:center;justify-content:center;font-size:13px}
+.cal div.done{background:var(--ok);color:#fff;font-weight:700}.cal div.today{outline:2px solid var(--acc2)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.tip{background:#fff6ea;border:1px solid #f0d4b0;border-radius:12px;padding:10px 12px;font-size:14.5px}
+.quizopt{margin:4px 4px 0 0}
+details summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a href="./index.html">← 처음으로</a>
+  <h1>🇩🇪 엄마 독일어 C1 트레이너</h1>
+  <div class="streak" id="streak"></div>
+  <nav id="nav"></nav>
+</div></header>
+<main>
+
+<!-- ① 계획 -->
+<section id="t-plan">
+  <div class="card">
+    <h2>🗺 왜 입에서 안 나올까 — 진단</h2>
+    <p>머릿속에서 <b>한국어(또는 영어) 문장을 먼저 완성 → 단어 하나씩 독일어로 번역</b>하는 길을 쓰고 있어서예요. 이 길은 느리고, 긴 한국어 문장은 독일어 어순(동사 둘째 자리·맨 끝)과 안 맞아서 중간에 무너져요.</p>
+    <p>런던쌤 원리로 바꾸면 해결책은 세 가지예요.</p>
+    <ol>
+      <li><b>덩어리로 꺼내기</b> — 단어가 아니라 «Ich habe den Eindruck, dass…» 같은 2~4단어 덩어리를 통째로 입에 붙여요. 말은 덩어리를 이어 붙여 나와요.</li>
+      <li><b>한국어를 먼저 쪼개기</b> — 긴 한국어 1문장 → 아주 쉬운 짧은 문장 2~3개로 바꾼 뒤 말해요. («숙제가 너무 많아서 애가 힘들어하는 것 같아요» → <i>Es sind viele Hausaufgaben. Mein Kind ist müde.</i>)</li>
+      <li><b>모드 전환 훈련</b> — 하루에 여러 번, 짧게, 바로 독일어로 3문장. 머리가 하얘지는 건 실력이 아니라 «전환» 연습이 없어서예요.</li>
+    </ol>
+    <p class="mute">섀도잉·낭독만으로는 말하기가 안 늘어요(작문이 빠졌으니까요). 이 앱의 핵심은 <b>«한국어/영어 보고 → 내가 직접 독일어로 말하기»</b>예요.</p>
+  </div>
+
+  <div class="card">
+    <h2>⏱ 하루 계획 — 시간 없는 날 기준</h2>
+    <table>
+      <tr><th>바쁜 날 (15분)</th><td>🗣 말하기 스프린트 10장 (5분) · ✍️ 3문장 1번 (2분) · 🎧 자투리 듣기: 운전·설거지 때 <a href="./mama-deutsch.html">엄마 목소리 반복 음성</a></td></tr>
+      <tr><th>보통 날 (40분)</th><td>위 15분 + 이번 달 «몰입 과제» 하나만 25분</td></tr>
+      <tr><th>여유 있는 날</th><td>🎧 귀 뚫기 1시간 훈련 (주 1회면 충분)</td></tr>
+    </table>
+    <p class="tip">💡 런던쌤 규칙: 하루 계획은 <b>1~2단계만</b>. 요일마다 바꾸지 말고 <b>한 달에 한 분야</b>. 복습은 시간을 따로 내지 말고 «환경»에 두기(전투형 단어장을 식탁에 펼쳐 두기).</p>
+  </div>
+
+  <div class="card">
+    <h2>📅 달마다 하나만 — 몰입 과제 (C1 의사 면허까지)</h2>
+    <table id="months"></table>
+    <p class="mute">※ 런던쌤 기준으로 «쉬운 책을 읽는 중급 → 잘한다»까지 매일 1~2시간에 6개월~1년이에요. 마라톤이니까 1위는 «포기하지 않기».</p>
+  </div>
+
+  <div class="card">
+    <h2>🩺 목표 시험 — 의사 면허용 독일어</h2>
+    <p>보통 의사 면허(Approbation)에는 일반 독일어 B2 증명과, 주 의사협회(바이에른은 Bayerische Landesärztekammer)의 <b>의료 전문 언어 시험(Fachsprachprüfung, C1 수준)</b>이 필요해요. 시험은 대개 세 부분, 각 20분 안팎이에요.</p>
+    <ol>
+      <li><b>의사-환자 대화</b>: 배우 환자에게 문진(Anamnese)하고 쉬운 말로 설명 → 앱 «🩺 문진»·«🗣 환자 설명» 카드</li>
+      <li><b>기록</b>: 들은 내용을 의사 편지·문진표로 쓰기 → «✍️ 3문장»을 의료 기록 연습으로</li>
+      <li><b>의사-의사 대화</b>: 동료에게 환자 보고, 전문어 ↔ 쉬운 말 바꾸기 → «👩‍⚕️ 환자 보고»·«🔁 전문어→쉬운 말» 카드</li>
+    </ol>
+    <p class="mute">정확한 신청 조건과 시험 형식은 바이에른 의사협회 안내에서 꼭 다시 확인하세요.</p>
+  </div>
+
+  <div class="card">
+    <h2>📈 2~3달마다 진단</h2>
+    <p>일주일 만에 늘었는지 보면 안 돼요. 2~3달마다 아래를 보세요. 하나라도 오르면 맞는 길이에요.</p>
+    <ul><li>읽기 속도(«📈 기록» 탭에서 재기)</li><li>한 번에 들리는 덩어리 길이</li><li>월 1회 같은 주제로 2분 말하기 녹음 → 지난달과 비교</li></ul>
+  </div>
+</section>
+
+<!-- ② 말하기 스프린트 -->
+<section id="t-sprint">
+  <div class="card">
+    <h2>🗣 말하기 스프린트 — 한국어 보고 바로 독일어로</h2>
+    <div class="row">
+      <select id="deck"></select>
+      <label class="pill"><input type="checkbox" id="showEn"> 영어 힌트도 보기</label>
+      <select id="voiceRate"><option value="0.8">🐢 느리게 듣기</option><option value="0.95" selected>보통 듣기</option></select>
+    </div>
+    <p class="mute" id="deckInfo"></p>
+  </div>
+  <div class="card center" id="sprintCard">
+    <div><span class="tag" id="sBox"></span><span class="tag" id="sLeft"></span></div>
+    <div class="big-ko" id="sKo"></div>
+    <div class="big-en" id="sEn"></div>
+    <div class="timer" id="sTimer"></div>
+    <div style="margin:10px 0"><button class="mic" id="mic">🎤</button></div>
+    <div class="mute" id="micHint">마이크를 누르고 독일어로 말하세요 · 막히면 쉬운 말로 돌려 말해도 돼요</div>
+    <div class="heard" id="sHeard"></div>
+    <div id="sReveal" style="display:none">
+      <div class="model" id="sDe"></div>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="sPlay">🔊 듣기</button>
+        <button class="btn" id="sShadow">🗣 따라 말하기 <span id="shN">0</span>/3</button>
+      </div>
+      <p class="mute">스스로 채점하세요 — 다음에 언제 다시 나올지가 정해져요</p>
+      <div class="row" style="justify-content:center">
+        <button class="btn r" data-g="0">😵 안 나왔어</button>
+        <button class="btn" data-g="1">🙂 느리게 나왔어</button>
+        <button class="btn g" data-g="2">⚡ 바로 나왔어</button>
+      </div>
+      <p class="mute" id="sVariant"></p>
+    </div>
+    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="sShow">👀 정답 보기</button><button class="btn" id="sSkip">⏭ 넘기기</button></div>
+  </div>
+  <div class="card tip">💡 «반응 시간»이 짧아지는 게 목표예요. 문장을 다 만들고 말하지 말고 <b>첫 덩어리부터 일단 내뱉기</b>. 정답이 «한 가지»는 아니에요 — 뜻이 통하면 🙂를 누르세요.</div>
+</section>
+
+<!-- ③ 3문장 -->
+<section id="t-drei">
+  <div class="card">
+    <h2>✍️ 3문장 루틴 — 모드 전환 훈련</h2>
+    <p>알람이 울리면 <b>지금 하는 일·생각·보이는 것·기분</b>을 독일어로 최소 3문장. 사전·번역기 없이, 틀려도 그냥 써요. 바쁘면 건너뛰어도 돼요.</p>
+    <div class="row"><label class="pill"><input type="checkbox" id="alarmOn"> ⏰ 이 화면이 열려 있는 동안 1시간마다 알림</label><span class="mute" id="alarmInfo"></span></div>
+    <div class="row" style="margin-top:8px"><select id="dreiMode"><option value="free">자유 (지금 내 상황)</option><option value="med">의료 기록 연습 (오늘 본 환자 상상)</option><option value="expr">오늘의 표현 넣어서</option></select><span class="mute" id="dreiPrompt"></span></div>
+    <textarea id="dreiText" placeholder="Ich sitze gerade in der Küche. Die Kinder sind in der Schule. Ich bin ein bisschen müde, aber ich will lernen."></textarea>
+    <div class="row"><button class="btn" id="dreiMic">🎤 말로 받아쓰기</button><button class="btn p" id="dreiSave">저장</button><button class="btn" id="dreiCopy">🧺 AI 교정 부탁문 복사</button><span class="mute" id="dreiCount"></span></div>
+    <p class="mute">교정은 가끔만(주 1~2번). 실수의 대부분은 듣기·읽기를 계속하면 저절로 고쳐져요. «AI 교정 부탁문 복사»를 눌러 ChatGPT나 Claude에 붙여 넣으면 돼요.</p>
+  </div>
+  <div class="card"><h3>지난 기록</h3><div id="dreiLog"></div></div>
+</section>
+
+<!-- ④ 귀 뚫기 -->
+<section id="t-hoer">
+  <div class="card">
+    <h2>🎧 귀 뚫기 1시간 — 듣기 속도 끌어올리기</h2>
+    <p class="mute">조용한 곳, 커피 한 잔, 피곤하지 않을 때. 처음 30~40분은 안 들리는 게 정상이에요(정체기). 주 1회면 충분해요.</p>
+    <div class="row"><select id="hText"></select><select id="hRate"><option value="0.75">0.75배</option><option value="0.9">0.9배</option><option value="1" selected>1배</option><option value="1.1">1.1배</option></select></div>
+  </div>
+  <div class="card" id="hSteps"></div>
+  <div class="card">
+    <div class="row"><button class="btn o" id="hPlay">▶ 재생</button><button class="btn" id="hStop">⏹ 멈춤</button><button class="btn" id="hToggle">👁 글 보이기/숨기기</button><span class="pill">들은 횟수 <b id="hCount">0</b></span></div>
+    <p class="mute">글자를 누르면 «안 들린 단어»로 빨갛게 표시돼요.</p>
+    <div id="hBody" class="hide" style="font-size:18px;line-height:1.9;margin-top:8px"></div>
+  </div>
+</section>
+
+<!-- ⑤ 전투형 단어장 -->
+<section id="t-heft">
+  <div class="card">
+    <h2>📒 전투형 단어장</h2>
+    <p>보면 다 아는데 <b>입으로 빨리 안 나오는 쉬운 표현</b>만 모아요. 1~3달 안에 쓸 것만. 2~4단어 덩어리로.</p>
+    <div class="row"><input type="text" id="hfDe" placeholder="독일어 덩어리 (예: Ich habe den Eindruck, dass …)" style="flex:2;min-width:220px"><input type="text" id="hfKo" placeholder="한국어 뜻" style="flex:1;min-width:140px"><button class="btn p" id="hfAdd">추가</button></div>
+  </div>
+  <div class="card">
+    <h3>🌞 오늘의 표현 — 하루 종일 이 표현으로 문장 만들기</h3>
+    <p class="mute">런던쌤 «하루 50문장»을 바쁜 엄마용으로 줄였어요: 오늘 하루 생긴 일에 이 표현을 붙여서 <b>10문장</b>.</p>
+    <div class="model" id="todayExpr"></div>
+    <div class="row"><input type="text" id="exprSent" placeholder="이 표현으로 지금 내 상황 문장" style="flex:1"><button class="btn" id="exprMic">🎤</button><button class="btn p" id="exprAdd">+1</button><button class="btn" id="exprNext">다른 표현</button></div>
+    <div class="bar" style="margin-top:8px"><i id="exprBar"></i></div>
+    <div id="exprList" class="mute" style="margin-top:6px"></div>
+  </div>
+  <div class="card"><h3>내 단어장 <span class="mute" id="hfN"></span></h3><div class="row"><button class="btn o" id="hfQuiz">🔁 가리고 말해 보기</button></div><div id="hfQ" class="center"></div><table id="hfList"></table></div>
+</section>
+
+<!-- ⑥ 주간 주제 -->
+<section id="t-fsi">
+  <div class="card">
+    <h2>🗓 주간 주제 — 미국 외교관 방식</h2>
+    <p>일주일에 주제 하나. 같은 주제를 반복하면 지식망이 생겨서 새 표현이 10배 빨리 붙어요.</p>
+    <select id="fsiSel"></select>
+  </div>
+  <div class="card" id="fsiBox"></div>
+</section>
+
+<!-- ⑦ 헷갈리는 짝 -->
+<section id="t-paar">
+  <div class="card"><h2>⚖️ 헷갈리는 짝 1분 컷</h2><p class="mute">런던쌤 쇼츠의 영어 짝(약속=appointment?, have to/should …)을 한국 사람이 독일어에서 똑같이 틀리는 짝으로 바꿨어요.</p></div>
+  <div id="paarList"></div>
+</section>
+
+<!-- ⑧ 기록 -->
+<section id="t-log">
+  <div class="card">
+    <h2>📈 이번 달 기록</h2>
+    <div id="calHead" class="mute"></div>
+    <div class="cal" id="cal"></div>
+  </div>
+  <div class="card">
+    <h3>📖 읽기 속도 재기 (2~3달마다)</h3>
+    <p class="mute">평소 속도로, 이해하면서 읽어요. 다 읽으면 멈춤.</p>
+    <button class="btn p" id="rsStart">시작</button>
+    <div id="rsText" style="display:none;font-size:17px;margin-top:10px"></div>
+    <div id="rsRes" class="mute"></div>
+  </div>
+  <div class="card">
+    <h3>🎙 월 1회 2분 말하기 녹음</h3>
+    <p class="mute">주제: «Erzählen Sie von sich und Ihrem Ziel in Deutschland.» 녹음 파일은 이 기기에 내려받아 두고 다음 달과 비교해요.</p>
+    <div class="row"><button class="btn o" id="recBtn">⏺ 녹음 시작</button><span id="recInfo" class="mute"></span></div>
+    <div id="recOut"></div>
+  </div>
+  <div class="card"><h3>기록</h3><table id="logTable"></table><p class="mute">기록은 이 기기(브라우저)에만 저장돼요.</p></div>
+</section>
+</main>
+
+<script>
+// [ko, en, de] — 말하기 스프린트 카드 (덩어리 중심)
+const DECKS = {
+ "alltag": {name: "🏠 생활 말 트기", items: [
+  ["오늘 너무 피곤해.", "I'm so tired today.", "Ich bin heute total müde."],
+  ["잠깐만 기다려 줄래?", "Can you wait a moment?", "Kannst du kurz warten?"],
+  ["그건 내가 할게.", "I'll take care of that.", "Das übernehme ich."],
+  ["생각해 볼게.", "I'll think about it.", "Ich überlege es mir."],
+  ["그게 문제야.", "That's the problem.", "Das ist ja das Problem."],
+  ["왜 그런지 모르겠어.", "I don't know why.", "Ich weiß nicht, warum."],
+  ["오늘 저녁에 시간 있어?", "Do you have time this evening?", "Hast du heute Abend Zeit?"],
+  ["늦어서 미안해.", "Sorry I'm late.", "Entschuldige, dass ich zu spät bin."],
+  ["그럴 줄 알았어.", "I knew it.", "Das habe ich mir schon gedacht."],
+  ["그렇게 중요하진 않아.", "It's not that important.", "Das ist nicht so wichtig."],
+  ["내 말은 그런 뜻이 아니었어.", "That's not what I meant.", "So habe ich das nicht gemeint."],
+  ["그럴 시간이 없어.", "I don't have time for that.", "Dafür habe ich keine Zeit."],
+  ["지금 바로 갈게.", "I'm coming right now.", "Ich komme sofort."],
+  ["어떻게 됐어?", "How did it go?", "Wie ist es gelaufen?"],
+  ["그럼 그렇게 하자.", "Let's do it that way then.", "Dann machen wir es so."],
+  ["확실하지 않아.", "I'm not sure.", "Ich bin mir nicht sicher."],
+  ["그건 좀 어려울 것 같아.", "That might be a bit difficult.", "Das wird wohl etwas schwierig."],
+  ["네 말이 맞아.", "You're right.", "Da hast du recht."],
+  ["나도 그렇게 생각해.", "I think so too.", "Das finde ich auch."],
+  ["장 보러 가야 해.", "I still have to go shopping.", "Ich muss noch einkaufen gehen."],
+  ["애들 재우고 전화할게.", "I'll call you when the kids are in bed.", "Ich rufe dich an, wenn die Kinder im Bett sind."],
+  ["오늘 뭐 먹을까?", "What shall we eat today?", "Was essen wir heute?"],
+  ["거의 다 했어.", "I'm almost done.", "Ich bin fast fertig."],
+  ["그건 상황에 따라 달라.", "It depends on the situation.", "Das kommt auf die Situation an."],
+  ["하마터면 잊어버릴 뻔했어.", "I almost forgot.", "Das hätte ich fast vergessen."],
+ ]},
+ "schule": {name: "🏫 학교·선생님", items: [
+  ["오늘 선생님이랑 상담이 있어.", "I have a meeting with the teacher today.", "Ich habe heute ein Gespräch mit der Lehrerin."],
+  ["아이가 요즘 학교에 가기 싫어해요.", "My child hasn't wanted to go to school lately.", "Mein Kind will in letzter Zeit nicht in die Schule gehen."],
+  ["집에서는 독일어를 거의 안 써요.", "We hardly speak German at home.", "Zu Hause sprechen wir kaum Deutsch."],
+  ["어떻게 도와주면 좋을지 알려 주세요.", "Please tell me how I can support my child.", "Sagen Sie mir bitte, wie ich mein Kind unterstützen kann."],
+  ["시험 준비를 같이 하고 있어요.", "We're preparing for the test together.", "Wir bereiten uns zusammen auf die Probe vor."],
+  ["숙제가 좀 많은 것 같아요.", "I have the impression there's too much homework.", "Ich habe den Eindruck, dass es zu viele Hausaufgaben sind."],
+  ["그 점은 저도 걱정하고 있어요.", "I'm worried about that too.", "Darüber mache ich mir auch Sorgen."],
+  ["좋은 제안 감사합니다.", "Thank you for the good suggestion.", "Danke für den guten Vorschlag."],
+  ["다음 주에 다시 연락드릴게요.", "I'll get back to you next week.", "Ich melde mich nächste Woche wieder."],
+  ["그날은 제가 일해야 해요.", "I have to work that day.", "An dem Tag muss ich arbeiten."],
+ ]},
+ "amt": {name: "📞 전화·관공서·가게", items: [
+  ["예약을 잡고 싶어요.", "I'd like to make an appointment.", "Ich möchte gern einen Termin vereinbaren."],
+  ["가장 빠른 날짜가 언제예요?", "When is the next available date?", "Wann ist der nächste freie Termin?"],
+  ["어떤 서류가 필요해요?", "Which documents do I need?", "Welche Unterlagen brauche ich?"],
+  ["서류를 이메일로 보내도 되나요?", "Can I send the documents by email?", "Kann ich die Unterlagen per E-Mail schicken?"],
+  ["잘 이해하지 못했어요. 조금 천천히 말씀해 주시겠어요?", "I didn't quite understand. Could you speak more slowly?", "Das habe ich nicht ganz verstanden. Könnten Sie bitte etwas langsamer sprechen?"],
+  ["제가 제대로 이해했는지 확인하고 싶어요.", "I want to make sure I understood you correctly.", "Ich möchte sichergehen, dass ich Sie richtig verstanden habe."],
+  ["그러니까 다음 주 월요일까지 내야 한다는 거죠?", "So I have to hand it in by next Monday, right?", "Das heißt, ich muss es bis nächsten Montag abgeben, oder?"],
+  ["이거 교환하고 싶어요.", "I'd like to exchange this.", "Ich würde das gern umtauschen."],
+  ["환불받을 수 있나요?", "Can I get my money back?", "Kann ich das Geld zurückbekommen?"],
+  ["난방이 고장 났어요.", "The heating is broken.", "Die Heizung ist kaputt."],
+  ["언제 와 주실 수 있어요?", "When can you come by?", "Wann können Sie vorbeikommen?"],
+  ["카드로 결제할게요.", "I'll pay by card.", "Ich zahle mit Karte."],
+ ]},
+ "meinung": {name: "💬 의견 말하기 (B2→C1)", items: [
+  ["제 생각에는 그게 더 나아요.", "In my opinion, that's better.", "Meiner Meinung nach ist das besser."],
+  ["한편으로는 편하지만, 다른 한편으로는 비싸요.", "On the one hand it's convenient, on the other it's expensive.", "Einerseits ist es praktisch, andererseits ist es teuer."],
+  ["그 말에 전적으로 동의해요.", "I completely agree with you.", "Da stimme ich Ihnen völlig zu."],
+  ["저는 그걸 좀 다르게 봐요.", "I see that a bit differently.", "Das sehe ich etwas anders."],
+  ["예를 하나 들어 볼게요.", "Let me give you an example.", "Ich nenne Ihnen mal ein Beispiel."],
+  ["중요한 건 우리가 함께 결정한다는 거예요.", "What matters is that we decide together.", "Wichtig ist, dass wir gemeinsam entscheiden."],
+  ["무슨 뜻인지 알겠어요.", "I know what you mean.", "Ich verstehe, was Sie meinen."],
+  ["솔직히 말하면 잘 모르겠어요.", "To be honest, I don't really know.", "Ehrlich gesagt weiß ich es nicht genau."],
+  ["요약하자면 두 방법 다 장점이 있어요.", "To sum up, both approaches have advantages.", "Zusammenfassend kann man sagen, dass beide Ansätze Vorteile haben."],
+  ["저는 한국 출신이고 독일에 산 지 몇 년 됐어요.", "I'm from Korea and have lived in Germany for a few years.", "Ich komme aus Korea und lebe seit ein paar Jahren in Deutschland."],
+  ["한국에서 의사로 일했어요.", "I worked as a doctor in Korea.", "In Korea habe ich als Ärztin gearbeitet."],
+  ["지금 의사 면허 인정을 준비하고 있어요.", "I'm currently preparing for my medical licence.", "Ich bereite mich gerade auf die Approbation vor."],
+ ]},
+ "anamnese": {name: "🩺 문진 (의사→환자)", items: [
+  ["무슨 일로 오셨어요?", "What brings you here?", "Was führt Sie zu mir?"],
+  ["어디가 아프세요?", "Where does it hurt?", "Wo tut es Ihnen weh?"],
+  ["언제부터 그러셨어요?", "Since when have you had these symptoms?", "Seit wann haben Sie die Beschwerden?"],
+  ["통증이 1부터 10까지 중 몇 점이에요?", "How strong is the pain on a scale from one to ten?", "Wie stark sind die Schmerzen auf einer Skala von eins bis zehn?"],
+  ["통증이 다른 곳으로 퍼지나요?", "Does the pain radiate anywhere?", "Strahlen die Schmerzen irgendwohin aus?"],
+  ["찌르는 듯한 통증인가요, 누르는 듯한 통증인가요?", "Is the pain stabbing or pressing?", "Sind die Schmerzen eher stechend oder drückend?"],
+  ["열이 있으셨어요?", "Have you had a fever?", "Hatten Sie Fieber?"],
+  ["메스껍거나 토하셨어요?", "Have you felt sick or vomited?", "Ist Ihnen übel oder mussten Sie sich übergeben?"],
+  ["대변이나 소변에 변화가 있었어요?", "Any changes in your bowel movements or urination?", "Hat sich beim Stuhlgang oder beim Wasserlassen etwas verändert?"],
+  ["의도하지 않게 살이 빠지셨어요?", "Have you lost weight unintentionally?", "Haben Sie ungewollt abgenommen?"],
+  ["밤에 땀을 흘리세요?", "Do you have night sweats?", "Haben Sie Nachtschweiß?"],
+  ["지병이 있으세요?", "Do you have any pre-existing conditions?", "Haben Sie Vorerkrankungen?"],
+  ["수술받으신 적 있어요?", "Have you ever had an operation?", "Sind Sie schon einmal operiert worden?"],
+  ["정기적으로 드시는 약이 있어요?", "Do you take any medication regularly?", "Nehmen Sie regelmäßig Medikamente ein?"],
+  ["알레르기가 있으세요?", "Do you have any allergies?", "Haben Sie Allergien?"],
+  ["담배 피우세요? 하루에 몇 개비요?", "Do you smoke? How many cigarettes a day?", "Rauchen Sie? Wie viele Zigaretten am Tag?"],
+  ["술은 얼마나 드세요?", "How much alcohol do you drink?", "Wie viel Alkohol trinken Sie?"],
+  ["가족 중에 비슷한 병을 앓은 분이 있어요?", "Has anyone in your family had a similar illness?", "Gibt es in Ihrer Familie ähnliche Erkrankungen?"],
+  ["직업이 무엇이에요?", "What do you do for a living?", "Was sind Sie von Beruf?"],
+  ["마지막 생리가 언제였어요?", "When was your last period?", "Wann war Ihre letzte Regelblutung?"],
+  ["다른 증상은 없으세요?", "Do you have any other symptoms?", "Haben Sie noch andere Beschwerden?"],
+  ["이제 진찰해 볼게요.", "I'd like to examine you now.", "Ich würde Sie jetzt gern untersuchen."],
+  ["숨을 깊게 들이쉬세요.", "Please take a deep breath.", "Atmen Sie bitte tief ein."],
+  ["여기 누르면 아프세요?", "Does it hurt when I press here?", "Tut es weh, wenn ich hier drücke?"],
+ ]},
+ "vorstellung": {name: "👩‍⚕️ 환자 보고 (의사→의사)", items: [
+  ["52세 남자 환자가 3일 전부터 있는 흉통으로 왔어요.", "A 52-year-old male patient presented with chest pain for three days.", "Ein 52-jähriger Patient stellte sich mit seit drei Tagen bestehenden Thoraxschmerzen vor."],
+  ["통증은 누르는 듯하고 왼팔로 퍼져요.", "The pain is pressing and radiates into the left arm.", "Die Schmerzen sind drückend und strahlen in den linken Arm aus."],
+  ["기저질환으로 고혈압과 2형 당뇨가 있어요.", "Known conditions are hypertension and type 2 diabetes.", "An Vorerkrankungen sind eine arterielle Hypertonie und ein Diabetes mellitus Typ 2 bekannt."],
+  ["흡연력은 30갑년이에요.", "He has a smoking history of 30 pack-years.", "Es besteht eine Raucheranamnese von 30 Packungsjahren."],
+  ["신체 검사에서 특이 소견은 없었어요.", "The physical examination was unremarkable.", "Die körperliche Untersuchung war unauffällig."],
+  ["가장 의심되는 진단은 급성 관상동맥 증후군이에요.", "The most likely diagnosis is acute coronary syndrome.", "Am ehesten handelt es sich um ein akutes Koronarsyndrom."],
+  ["감별진단으로 폐색전증과 대동맥 박리를 고려해야 해요.", "Pulmonary embolism and aortic dissection should be considered as differential diagnoses.", "Differenzialdiagnostisch kommen eine Lungenarterienembolie und eine Aortendissektion in Betracht."],
+  ["심전도를 찍고 트로포닌을 확인하겠어요.", "I would record an ECG and check the troponin.", "Ich würde ein EKG schreiben und das Troponin bestimmen."],
+  ["추가로 흉부 엑스레이를 하겠어요.", "Additionally, I would order a chest X-ray.", "Zusätzlich würde ich ein Röntgen-Thorax veranlassen."],
+  ["결과에 따라 심장내과에 협진을 요청하겠어요.", "Depending on the findings, I would involve cardiology.", "Je nach Befund würde ich die Kollegen der Kardiologie hinzuziehen."],
+ ]},
+ "aufklaerung": {name: "🗣 환자에게 설명 (쉬운 말)", items: [
+  ["걱정 많이 되시죠.", "I can understand that you're worried.", "Ich kann gut verstehen, dass Sie sich Sorgen machen."],
+  ["쉽게 설명해 드릴게요.", "Let me explain it simply.", "Ich erkläre Ihnen das mal ganz einfach."],
+  ["심장에 피를 보내는 혈관이 좁아졌을 수 있어요.", "The vessels that supply the heart with blood may be narrowed.", "Es kann sein, dass die Gefäße, die das Herz mit Blut versorgen, verengt sind."],
+  ["그래서 검사가 몇 가지 필요해요.", "That's why we need a few tests.", "Deshalb müssen wir ein paar Untersuchungen machen."],
+  ["이 검사는 아프지 않아요.", "This examination doesn't hurt.", "Diese Untersuchung tut nicht weh."],
+  ["드물게 출혈이나 감염이 생길 수 있어요.", "In rare cases, bleeding or infection can occur.", "In seltenen Fällen kann es zu Blutungen oder Infektionen kommen."],
+  ["궁금한 점 있으세요?", "Do you have any questions?", "Haben Sie noch Fragen?"],
+  ["제가 설명한 걸 본인 말로 다시 말씀해 주시겠어요?", "Could you tell me in your own words what I explained?", "Können Sie mir mit eigenen Worten sagen, was ich Ihnen erklärt habe?"],
+  ["결정은 천천히 하셔도 돼요.", "You can take your time with the decision.", "Sie können sich mit der Entscheidung ruhig Zeit lassen."],
+  ["증상이 심해지면 바로 다시 오세요.", "If the symptoms get worse, please come back immediately.", "Wenn die Beschwerden schlimmer werden, kommen Sie bitte sofort wieder."],
+ ]},
+ "laien": {name: "🔁 전문어 → 쉬운 말", items: [
+  ["환자에게 쉬운 말로: Hypertonie", "Plain German for: hypertension", "Bluthochdruck"],
+  ["환자에게 쉬운 말로: Diabetes mellitus", "Plain German for: diabetes", "Zuckerkrankheit"],
+  ["환자에게 쉬운 말로: Myokardinfarkt", "Plain German for: myocardial infarction", "Herzinfarkt"],
+  ["환자에게 쉬운 말로: Apoplex", "Plain German for: stroke", "Schlaganfall"],
+  ["환자에게 쉬운 말로: Dyspnoe", "Plain German for: dyspnoea", "Atemnot"],
+  ["환자에게 쉬운 말로: Nausea", "Plain German for: nausea", "Übelkeit"],
+  ["환자에게 쉬운 말로: Emesis", "Plain German for: vomiting", "Erbrechen"],
+  ["환자에게 쉬운 말로: Diarrhoe", "Plain German for: diarrhoea", "Durchfall"],
+  ["환자에게 쉬운 말로: Obstipation", "Plain German for: constipation", "Verstopfung"],
+  ["환자에게 쉬운 말로: Cephalgie", "Plain German for: headache", "Kopfschmerzen"],
+  ["환자에게 쉬운 말로: Tachykardie", "Plain German for: tachycardia", "Herzrasen"],
+  ["환자에게 쉬운 말로: Pneumonie", "Plain German for: pneumonia", "Lungenentzündung"],
+  ["환자에게 쉬운 말로: Fraktur", "Plain German for: fracture", "Knochenbruch"],
+  ["환자에게 쉬운 말로: Appendizitis", "Plain German for: appendicitis", "Blinddarmentzündung"],
+  ["환자에게 쉬운 말로: Thrombose", "Plain German for: thrombosis", "Blutgerinnsel in einer Vene"],
+  ["환자에게 쉬운 말로: Exanthem", "Plain German for: rash", "Hautausschlag"],
+  ["환자에게 쉬운 말로: Synkope", "Plain German for: syncope", "kurze Ohnmacht"],
+  ["환자에게 쉬운 말로: Ikterus", "Plain German for: jaundice", "Gelbsucht"],
+ ]},
+};
+
+// 귀 뚫기 1시간 훈련용 텍스트 (200~300단어, 브라우저 독일어 음성으로 재생)
+const HOER = [
+ {t: "Elterngespräch in der Schule", lvl: "B1–B2", text:
+`Lehrerin: Guten Tag, Frau Kim. Schön, dass Sie Zeit haben. Setzen Sie sich doch.
+Mutter: Danke. Ich wollte gern wissen, wie es meinem Sohn in der Schule geht.
+Lehrerin: Insgesamt macht er das sehr gut. Er ist aufmerksam und arbeitet im Unterricht gut mit. In Mathematik gehört er zu den Besten der Klasse.
+Mutter: Das freut mich. Und im Fach Deutsch?
+Lehrerin: Im Deutschen hat er noch ein paar Schwierigkeiten, vor allem beim Schreiben. Seine Geschichten sind spannend, aber er wechselt oft die Zeitform. Er beginnt im Präteritum und springt dann ins Perfekt.
+Mutter: Ah, verstehe. Was können wir zu Hause tun?
+Lehrerin: Am besten liest er jeden Tag zwanzig Minuten ein Buch, das ihm Spaß macht. Danach kann er Ihnen in zwei, drei Sätzen erzählen, was passiert ist. Das hilft beim Wortschatz und beim Erzählen.
+Mutter: Das ist eine gute Idee. Soll ich seine Texte auch korrigieren?
+Lehrerin: Nicht jeden Fehler. Konzentrieren Sie sich auf eine Sache, zum Beispiel die Zeitform. Wenn er das sicher kann, kommt das Nächste.
+Mutter: Gut. Und wie verhält er sich gegenüber den anderen Kindern?
+Lehrerin: Er ist beliebt und hilfsbereit. Manchmal ist er in der Pause etwas still, aber er hat zwei gute Freunde.
+Mutter: Vielen Dank für das Gespräch. Darf ich mich melden, wenn ich noch Fragen habe?
+Lehrerin: Selbstverständlich. Schreiben Sie mir einfach eine E-Mail.`},
+ {t: "Anamnese: Bauchschmerzen", lvl: "B2–C1 Medizin", text:
+`Ärztin: Guten Tag, ich bin Frau Doktor Lee. Was führt Sie zu mir?
+Patient: Ich habe seit gestern Abend starke Bauchschmerzen.
+Ärztin: Wo genau tut es weh? Zeigen Sie mir bitte die Stelle.
+Patient: Zuerst war es hier um den Bauchnabel herum. Seit heute Morgen ist es eher rechts unten.
+Ärztin: Wie stark sind die Schmerzen auf einer Skala von eins bis zehn?
+Patient: Ungefähr eine Sieben. Beim Gehen und beim Husten wird es schlimmer.
+Ärztin: Ist Ihnen übel? Mussten Sie sich übergeben?
+Patient: Mir ist übel, und heute Nacht habe ich einmal erbrochen.
+Ärztin: Hatten Sie Fieber?
+Patient: Ich habe heute früh gemessen, achtunddreißig Komma zwei.
+Ärztin: Hat sich beim Stuhlgang oder beim Wasserlassen etwas verändert?
+Patient: Nein, eigentlich nicht.
+Ärztin: Haben Sie Vorerkrankungen oder sind Sie schon einmal operiert worden?
+Patient: Nein, ich bin sonst gesund. Nur die Mandeln wurden als Kind entfernt.
+Ärztin: Nehmen Sie regelmäßig Medikamente? Haben Sie Allergien?
+Patient: Keine Medikamente. Ich bin allergisch gegen Penicillin.
+Ärztin: Danke, das ist wichtig. Rauchen Sie oder trinken Sie Alkohol?
+Patient: Ich rauche nicht. Alkohol nur selten am Wochenende.
+Ärztin: Gut. Ich würde Sie jetzt gern untersuchen. Danach nehmen wir Blut ab und machen einen Ultraschall vom Bauch. Es könnte sich um eine Blinddarmentzündung handeln. Das müssen wir abklären.`},
+ {t: "Patientenvorstellung", lvl: "C1 Medizin", text:
+`Ich möchte Ihnen kurz Herrn Wagner vorstellen. Herr Wagner ist ein vierundzwanzigjähriger Student, der sich heute Morgen mit seit etwa zwölf Stunden bestehenden Bauchschmerzen in unserer Notaufnahme vorgestellt hat. Die Schmerzen begannen periumbilikal und sind im Verlauf in den rechten Unterbauch gewandert. Der Patient gibt die Schmerzintensität mit sieben von zehn an. Begleitend bestehen Übelkeit, einmaliges Erbrechen sowie Fieber bis achtunddreißig Komma zwei Grad. Stuhlgang und Miktion sind unauffällig.
+An Vorerkrankungen ist nichts bekannt. Im Kindesalter erfolgte eine Tonsillektomie. Der Patient nimmt keine Dauermedikation ein. Es besteht eine Allergie gegen Penicillin. Er ist Nichtraucher und trinkt gelegentlich Alkohol.
+In der körperlichen Untersuchung zeigte sich ein Druckschmerz im rechten Unterbauch mit Loslassschmerz. Das McBurney-Zeichen war positiv.
+Am ehesten handelt es sich um eine akute Appendizitis. Differenzialdiagnostisch kommen eine Gastroenteritis, eine Lymphadenitis mesenterialis sowie Erkrankungen der Harnwege in Betracht.
+Als weiteres Vorgehen würde ich ein Labor mit Blutbild und CRP sowie eine Urinuntersuchung veranlassen. Außerdem würde ich eine Sonografie des Abdomens durchführen. Bei Bestätigung des Verdachts würde ich die Kollegen der Chirurgie hinzuziehen. Wegen der Penicillinallergie müsste die Antibiose entsprechend angepasst werden.`},
+];
+
+// 미국 외교관(FSI) 방식 주간 주제 — 생활 → 의료
+const FSI = [
+ {w: "1주", t: "나의 하루 (엄마의 일과)", q: "Erzählen Sie von Ihrem typischen Tag.", chunks: ["Morgens bringe ich die Kinder zur Schule.", "Danach habe ich ein bisschen Zeit für mich.", "Am Nachmittag helfe ich bei den Hausaufgaben.", "Abends bin ich meistens ziemlich erschöpft.", "Am liebsten würde ich mehr Zeit zum Lernen haben."]},
+ {w: "2주", t: "독일 학교 vs 한국 학교", q: "Was ist in der Schule in Deutschland anders als in Korea?", chunks: ["Im Vergleich zu Korea ...", "Ein großer Unterschied ist, dass ...", "Was mir hier gut gefällt, ist ...", "Was mir schwerfällt, ist ...", "Insgesamt würde ich sagen, dass ..."]},
+ {w: "3주", t: "왜 독일에서 의사가 되고 싶은가", q: "Warum möchten Sie in Deutschland als Ärztin arbeiten?", chunks: ["Ich habe in Korea Medizin studiert.", "Mein Ziel ist es, die Approbation zu bekommen.", "Mir ist der Kontakt mit Patienten wichtig.", "Ich möchte mich gern im Bereich ... weiterbilden.", "Die größte Herausforderung für mich ist die Sprache."]},
+ {w: "4주", t: "독일 의료 시스템 (Hausarzt·Überweisung)", q: "Wie funktioniert das Gesundheitssystem in Deutschland?", chunks: ["Zuerst geht man normalerweise zum Hausarzt.", "Für einen Facharzt braucht man oft eine Überweisung.", "Die Krankenkasse übernimmt die Kosten.", "Im Notfall ruft man die 112 an.", "Ein Nachteil sind die langen Wartezeiten."]},
+ {w: "5주", t: "문진: 흉통", q: "Führen Sie eine Anamnese bei Brustschmerzen durch.", chunks: ["Seit wann haben Sie die Schmerzen?", "Strahlen die Schmerzen aus?", "Haben die Schmerzen bei Belastung angefangen?", "Haben Sie Atemnot oder Schweißausbrüche?", "Gibt es Herzerkrankungen in Ihrer Familie?"]},
+ {w: "6주", t: "문진: 두통", q: "Führen Sie eine Anamnese bei Kopfschmerzen durch.", chunks: ["Wie würden Sie den Kopfschmerz beschreiben?", "Ist er plötzlich oder langsam aufgetreten?", "Haben Sie Sehstörungen oder Lichtempfindlichkeit?", "Ist Ihr Nacken steif?", "Nehmen Sie Schmerzmittel? Wie oft?"]},
+ {w: "7주", t: "환자 보고 (Vorstellung)", q: "Stellen Sie den Patienten aus der Anamnese einer Kollegin vor.", chunks: ["... stellte sich mit ... vor.", "Begleitend bestehen ...", "An Vorerkrankungen ist ... bekannt.", "Am ehesten handelt es sich um ...", "Als weiteres Vorgehen würde ich ... veranlassen."]},
+ {w: "8주", t: "설명·동의 (Aufklärung)", q: "Klären Sie einen Patienten über eine Magenspiegelung auf.", chunks: ["Ich erkläre Ihnen kurz, was wir machen.", "Sie bekommen vorher ein leichtes Schlafmittel.", "Die Untersuchung dauert etwa zehn Minuten.", "Mögliche Risiken sind ...", "Haben Sie dazu noch Fragen?"]},
+];
+
+const PAAR = [
+ {t:"약속 = Termin?", rule:"Termin = 병원·관청·업무 «예약» / verabredet sein = 친구와 만날 약속 / etwas vorhaben = 선약 있음 / versprechen = 약속하다(맹세)", ex:[["Ich habe einen Termin beim Zahnarzt.","치과 예약이 있어요."],["Ich bin heute mit einer Freundin verabredet.","오늘 친구랑 약속 있어."],["Ich habe heute Abend schon etwas vor.","오늘 저녁엔 선약이 있어요."]], q:[["오늘 저녁엔 친구랑 약속 있어: Ich bin heute Abend mit einer Freundin ___.",["verabredet","Termin","versprochen"],0],["치과 예약: Ich habe einen ___ beim Zahnarzt.",["Termin","Verabredung","Versprechen"],0]]},
+ {t:"müssen nicht ≠ nicht dürfen", rule:"Du musst nicht … = 안 해도 돼 / Du darfst nicht … = 하면 안 돼. 환자에게 금지를 말할 땐 반드시 dürfen!", ex:[["Sie müssen morgen nicht nüchtern kommen.","내일 굶고 오지 않아도 돼요."],["Sie dürfen heute nichts mehr essen.","오늘은 더 이상 드시면 안 돼요."]], q:[["환자는 수술 전에 아무것도 먹으면 안 돼요: Der Patient ___ vor der OP nichts essen.",["darf","muss"],0],["내일은 일찍 안 일어나도 돼: Morgen ___ ich nicht früh aufstehen.",["muss","darf"],0]]},
+ {t:"Mir ist … vs Ich bin …", rule:"느낌·상태는 Mir ist kalt / langweilig / übel. «Ich bin kalt/langweilig»는 «나는 차가운/지루한 사람»이 돼요.", ex:[["Mir ist kalt.","나 추워."],["Mir ist langweilig.","나 심심해."],["Ist Ihnen übel?","메스꺼우세요?"]], q:[["나 추워: ___ ist kalt.",["Mir","Ich"],0],["환자에게: 어지러우세요? ___ schwindelig?",["Ist Ihnen","Sind Sie"],0]]},
+ {t:"komisch · lustig · Spaß machen", rule:"komisch = «이상하다» 또는 «웃기다» (funny와 같은 함정) / lustig·witzig = 웃기다 / Das macht Spaß = 재밌다", ex:[["Die Laborwerte sehen komisch aus.","검사 수치가 이상해 보여요."],["Der Film war total lustig.","그 영화 진짜 웃겼어."],["Deutsch lernen macht Spaß.","독일어 공부 재밌어."]], q:[["이 결과 좀 이상해요: Der Befund sieht ___ aus.",["komisch","lustig"],0],["독일어 공부 재밌어: Deutsch lernen ___ Spaß.",["macht","ist","hat"],0]]},
+ {t:"seit + 현재형", rule:"«3일 전부터 아파요»는 지금도 아프니까 현재형: Ich habe seit drei Tagen Schmerzen. (habe … gehabt ✗) — 문진의 기본!", ex:[["Seit wann haben Sie die Beschwerden?","언제부터 그러셨어요?"],["Ich wohne seit fünf Jahren in Deutschland.","독일에 산 지 5년 됐어요."]], q:[["언제부터 아프셨어요? Seit wann ___ Sie Schmerzen?",["haben","hatten","haben … gehabt"],0]]},
+ {t:"als · wenn · falls · ob", rule:"als = 과거에 한 번(~했을 때) / wenn = 반복·현재·미래 ~하면/할 때 / falls = 혹시 ~하면 / ob = ~인지", ex:[["Als ich klein war, wohnte ich in Busan.","어렸을 때 부산에 살았어."],["Falls Sie Fieber bekommen, rufen Sie an.","혹시 열이 나면 전화하세요."],["Ich weiß nicht, ob er kommt.","그가 올지 모르겠어."]], q:[["어렸을 때: ___ ich klein war, …",["Als","Wenn","Ob"],0],["그가 오는지 몰라: Ich weiß nicht, ___ er kommt.",["ob","wenn","falls"],0]]},
+ {t:"sagen · erzählen · reden · sprechen", rule:"sagen = 무엇을 말하다(tell도 대부분 sagen) / erzählen = 이야기를 풀어 전하다 / reden = 일상 대화·수다 / sprechen = 격식·전화·언어", ex:[["Sag mir ehrlich, was los ist.","솔직하게 무슨 일인지 말해 줘."],["Erzähl mal, wie war dein Tag?","얘기해 봐, 하루 어땠어?"],["Kann ich bitte Frau Doktor Lee sprechen?","이 선생님과 통화할 수 있을까요?"]], q:[["어제 일 얘기해 줘: ___ mal, was gestern passiert ist.",["Erzähl","Sprich","Sag"],0],["의사 선생님과 통화할 수 있나요? Kann ich die Ärztin ___?",["sprechen","erzählen","reden"],0]]},
+ {t:"noch ein vs ein anderer", rule:"noch ein = 하나 더(같은 것) / ein anderer = 다른 것 / der andere = 둘 중 나머지", ex:[["Noch einen Kaffee, bitte.","커피 한 잔 더요."],["Haben Sie einen anderen Termin?","다른 날짜 있어요?"]], q:[["커피 한 잔 더: ___ Kaffee, bitte.",["Noch einen","Einen anderen"],0]]},
+ {t:"obwohl · trotz · trotzdem", rule:"obwohl + 문장(동사 끝) / trotz + 명사 / trotzdem = 그런데도(문장 연결)", ex:[["Obwohl ich müde war, habe ich gelernt.","피곤했지만 공부했어."],["Trotz der Müdigkeit habe ich gelernt.","피곤함에도 불구하고 공부했어."],["Ich war müde. Trotzdem habe ich gelernt.","피곤했어. 그런데도 공부했어."]], q:[["___ ich müde war, habe ich gelernt.",["Obwohl","Trotz","Trotzdem"],0],["___ des Regens gehen wir spazieren.",["Trotz","Obwohl","Trotzdem"],0]]},
+ {t:"lassen — 맡겨서 하다", rule:"Ich habe mir die Haare schneiden lassen = 미용실에서 잘랐어 / Ich habe mir die Haare geschnitten = 내가 직접 잘랐어", ex:[["Ich lasse mein Auto reparieren.","차를 수리 맡겨요."],["Wir lassen das Blut untersuchen.","피 검사를 맡길게요."]], q:[["차 수리 맡겼어: Ich habe mein Auto reparieren ___.",["lassen","gelassen","machen"],0]]},
+ {t:"nach Hause vs zu Hause", rule:"nach Hause = 집으로(이동) / zu Hause = 집에(있음)", ex:[["Ich gehe jetzt nach Hause.","이제 집에 가."],["Heute bleibe ich zu Hause.","오늘은 집에 있을래."]], q:[["집에 가자: Lass uns ___ gehen.",["nach Hause","zu Hause"],0],["오늘 집에 있어: Ich bin heute ___.",["zu Hause","nach Hause"],0]]},
+];
+const MONTHS = [
+ ["1달째","🗣 말 트기","말하기 스프린트(생활·학교·전화 카드) + 3문장 루틴. 목표: 쉬운 문장이 3초 안에 나오기"],
+ ["2달째","🎧 귀 뚫기","주 1회 귀 뚫기 1시간 + 매일 자투리 듣기(같은 오디오 2주 반복). 80% 이상 알아듣는 자료만"],
+ ["3달째","🗓 생활 주제 말하기","주간 주제 1~4주(일과·학교·의사가 되려는 이유·의료 제도) 외교관 방식"],
+ ["4달째","🩺 문진","«문진» 카드 + 주간 주제 5~6주 + 귀 뚫기 «Anamnese» 텍스트"],
+ ["5달째","👩‍⚕️ 환자 보고·기록","«환자 보고»·«전문어→쉬운 말» 카드 + 3문장을 의료 기록 모드로"],
+ ["6달째","🗣 설명·모의시험","«환자 설명» 카드 + 주간 주제 8주 + 귀 뚫기 «Patientenvorstellung». 이후 1~6달을 더 어려운 자료로 한 바퀴 더"],
+];
+const EXPR = ["Ich habe den Eindruck, dass …","Es kommt darauf an, ob …","Ich hätte … sollen.","… als erwartet","Ich bin mir nicht sicher, ob …","Es lohnt sich, … zu …","Ich habe vor, … zu …","Am Ende habe ich …","Mir ist aufgefallen, dass …","Ich kann gut verstehen, dass …","Das liegt daran, dass …","Je nachdem, …"];
+const RS_TEXT = "Viele Menschen glauben, dass man eine Sprache vor allem durch das Lernen von Vokabeln beherrscht. Doch Forscher betonen seit Jahren, dass das Verstehen von Texten und Gesprächen mindestens genauso wichtig ist. Wer regelmäßig liest und zuhört, nimmt nicht nur neue Wörter auf, sondern auch typische Verbindungen, die Muttersprachler ganz selbstverständlich benutzen. Besonders Erwachsene profitieren davon, wenn sie Themen wählen, die sie wirklich interessieren. Eine Ärztin, die medizinische Artikel liest, lernt die Fachsprache schneller als jemand, der nur Listen auswendig lernt. Entscheidend ist außerdem die Regelmäßigkeit: Zwanzig Minuten jeden Tag bringen mehr als drei Stunden am Wochenende. Wer zusätzlich jeden Tag ein paar Sätze spricht oder schreibt, verbindet das passive Wissen mit dem aktiven Sprechen. So entsteht nach und nach das Gefühl, dass die Wörter einfach von selbst kommen.";
+
+const KEY = "mama_de_c1_v1";
+const S = Object.assign({cards:{}, days:{}, drei:[], heft:[], expr:{}, hoer:{}, fsi:{}, log:[], deck:"alltag"}, JSON.parse(localStorage.getItem(KEY) || "{}"));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today = () => new Date().toISOString().slice(0, 10);
+const dayNo = () => Math.floor(Date.now() / 864e5);
+function mark(kind) { const d = S.days[today()] || (S.days[today()] = {}); d[kind] = (d[kind] || 0) + 1; save(); streak(); }
+
+/* ---- tabs ---- */
+const TABS = [["plan","🗺 계획"],["sprint","🗣 말하기"],["drei","✍️ 3문장"],["hoer","🎧 귀 뚫기"],["heft","📒 단어장"],["fsi","🗓 주간 주제"],["paar","⚖️ 헷갈리는 짝"],["log","📈 기록"]];
+$("nav").innerHTML = TABS.map(([k, n]) => `<button data-t="${k}">${n}</button>`).join("");
+function tab(k) {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.t === k));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === "t-" + k));
+  location.hash = k; if (k === "log") renderLog();
+}
+$("nav").onclick = e => { const b = e.target.closest("button"); if (b) tab(b.dataset.t); };
+function streak() {
+  let n = 0, d = new Date();
+  while (S.days[d.toISOString().slice(0, 10)]) { n++; d.setDate(d.getDate() - 1); }
+  const t = S.days[today()] || {};
+  $("streak").textContent = `🔥 연속 ${n}일 · 오늘 말하기 ${t.sprint || 0}장 · 3문장 ${t.drei || 0}번`;
+}
+
+/* ---- speech ---- */
+let deVoice = null;
+function pickVoice() { const v = speechSynthesis.getVoices().filter(v => v.lang.startsWith("de")); deVoice = v.find(x => /Google|Online|Natural/i.test(x.name)) || v[0] || null; }
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text, rate, onend) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/…/g, "")); u.lang = "de-DE"; if (deVoice) u.voice = deVoice; u.rate = rate || 0.95;
+  if (onend) u.onend = onend; speechSynthesis.speak(u);
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function listen(onText, onState) {
+  if (!SR) { alertBox("이 브라우저는 음성 인식이 안 돼요. 크롬(안드로이드·PC)이나 사파리(아이폰)에서 열어 주세요."); return null; }
+  const r = new SR(); r.lang = "de-DE"; r.interimResults = true; r.maxAlternatives = 1;
+  let fin = "";
+  r.onstart = () => onState && onState("start");
+  r.onspeechstart = () => onState && onState("speech");
+  r.onresult = e => { let t = ""; for (const x of e.results) t += x[0].transcript; fin = t; onText(t, false); };
+  r.onerror = e => onState && onState("error", e.error);
+  r.onend = () => { onState && onState("end"); onText(fin, true); };
+  r.start(); return r;
+}
+function alertBox(msg) { const d = document.createElement("div"); d.className = "card tip"; d.textContent = msg; document.querySelector("section.on").prepend(d); setTimeout(() => d.remove(), 6000); }
+const norm = s => s.toLowerCase().replace(/[.,!?;:„“"'()…\-]/g, " ").split(/\s+/).filter(Boolean);
+function compare(model, heard) {
+  const a = norm(model), b = norm(heard), dp = Array.from({length: a.length + 1}, () => Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const hit = new Set(); let i = 0, j = 0;
+  while (i < a.length && j < b.length) { if (a[i] === b[j]) { hit.add(i); i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
+  return {score: a.length ? Math.round(dp[0][0] / a.length * 100) : 0, html: model.split(/\s+/).map((w, k) => `<span class="${hit.has(k) ? "m" : "x"}">${esc(w)}</span>`).join(" ")};
+}
+
+/* ---- sprint ---- */
+const INT = [0, 1, 2, 4, 8, 16, 32];
+$("deck").innerHTML = Object.entries(DECKS).map(([k, d]) => `<option value="${k}">${d.name} (${d.items.length})</option>`).join("");
+$("deck").value = S.deck; $("showEn").checked = !!S.showEn;
+let cur = null, t0 = 0, rt = null, rec = null, shadow = 0, tick = null;
+function queue() {
+  const d = DECKS[S.deck], now = dayNo(), due = [], fresh = [];
+  d.items.forEach((it, i) => { const id = S.deck + ":" + i, c = S.cards[id]; if (!c) fresh.push(i); else if (c.due <= now) due.push(i); });
+  const newToday = Object.values(S.cards).filter(c => c.first === now).length;
+  $("deckInfo").textContent = `복습할 카드 ${due.length}장 · 새 카드 ${fresh.length}장 (하루 새 카드 최대 8장 · 오늘 ${newToday}장)`;
+  if (due.length) return due[Math.floor(Math.random() * due.length)];
+  if (fresh.length && newToday < 8) return fresh[0];
+  return null;
+}
+function next() {
+  clearInterval(tick); if (rec) try { rec.abort(); } catch (e) {}
+  const i = queue(); $("sReveal").style.display = "none"; $("sHeard").innerHTML = ""; shadow = 0; $("shN").textContent = 0;
+  if (i === null) { cur = null; $("sKo").textContent = "🎉 오늘 이 묶음은 끝! 다른 묶음을 고르거나 내일 다시 와요."; $("sEn").textContent = ""; $("sTimer").textContent = ""; $("sBox").textContent = ""; return; }
+  cur = {i, it: DECKS[S.deck].items[i], id: S.deck + ":" + i};
+  const c = S.cards[cur.id];
+  $("sBox").textContent = c ? `상자 ${c.b + 1}` : "새 카드"; $("sLeft").textContent = DECKS[S.deck].name;
+  $("sKo").textContent = cur.it[0]; $("sEn").textContent = $("showEn").checked ? "🇬🇧 " + cur.it[1] : "";
+  t0 = performance.now(); rt = null; let sec = 0; $("sTimer").textContent = "0초";
+  tick = setInterval(() => { sec++; $("sTimer").textContent = sec + "초"; if (sec >= 20) clearInterval(tick); }, 1000);
+}
+function reveal() {
+  clearInterval(tick); if (!cur) return;
+  $("sDe").textContent = cur.it[2]; $("sReveal").style.display = "block";
+  $("sVariant").textContent = cur.it[2].length > 25 ? "💡 맞히고 나면: 이 틀 그대로 «내 상황» 문장을 하나 더 말해 보세요 (덩어리 바꾸기)." : "";
+}
+$("mic").onclick = () => {
+  if (!cur) return;
+  if (rec) { rec.stop(); return; }
+  rec = listen((t, fin) => {
+    $("sHeard").innerHTML = "🎙 " + esc(t);
+    if (fin) {
+      rec = null; $("mic").classList.remove("rec");
+      if (!t) { $("sHeard").textContent = "소리가 안 들렸어요. 다시 눌러 말해 보세요."; return; }
+      if (!$("sReveal").style.display || $("sReveal").style.display === "none") reveal();
+      const r = compare(cur.it[2], t);
+      $("sHeard").innerHTML = `🎙 «${esc(t)}»<br>정답과 겹친 단어 <b>${r.score}%</b>${rt ? ` · 반응 시간 <b>${(rt / 1000).toFixed(1)}초</b>` : ""}<br><span class="mute">빨간 줄 = 빠진 단어</span><div class="heard">${r.html}</div>`;
+    }
+  }, (st) => {
+    if (st === "start") $("mic").classList.add("rec");
+    if (st === "speech" && rt === null) rt = performance.now() - t0;
+    if (st === "end" || st === "error") $("mic").classList.remove("rec");
+  });
+};
+$("sShow").onclick = reveal;
+$("sSkip").onclick = next;
+$("sPlay").onclick = () => cur && say(cur.it[2], +$("voiceRate").value);
+$("sShadow").onclick = () => { if (!cur) return; say(cur.it[2], +$("voiceRate").value, () => { shadow = Math.min(3, shadow + 1); $("shN").textContent = shadow; }); };
+document.querySelectorAll("#sReveal [data-g]").forEach(b => b.onclick = () => {
+  if (!cur) return;
+  const g = +b.dataset.g, c = S.cards[cur.id] || {b: 0, first: dayNo()};
+  c.b = g === 0 ? 0 : Math.min(INT.length - 1, c.b + (g === 2 ? 2 : 1));
+  c.due = dayNo() + (g === 0 ? 0 : INT[c.b]); c.n = (c.n || 0) + 1; if (rt) c.rt = Math.round(rt);
+  S.cards[cur.id] = c; mark("sprint"); next();
+});
+$("deck").onchange = () => { S.deck = $("deck").value; save(); next(); };
+$("showEn").onchange = () => { S.showEn = $("showEn").checked; save(); if (cur) $("sEn").textContent = S.showEn ? "🇬🇧 " + cur.it[1] : ""; };
+
+/* ---- 3 Sätze ---- */
+const DREI_P = {free: "지금 하는 일 · 생각 · 보이는 것 · 기분", med: "환자 한 명을 상상: 누구, 무슨 증상, 언제부터, 무엇을 할지 (Der Patient …, seit …, Ich würde …)", expr: ""};
+function dreiPrompt() { const m = $("dreiMode").value; $("dreiPrompt").textContent = m === "expr" ? "오늘의 표현: " + curExpr() : DREI_P[m]; }
+$("dreiMode").onchange = dreiPrompt;
+function renderDrei() {
+  const t = (S.days[today()] || {}).drei || 0; $("dreiCount").textContent = `오늘 ${t}번`;
+  $("dreiLog").innerHTML = S.drei.slice(-30).reverse().map(x => `<div class="step"><span class="pill">${x.d.slice(5)} ${x.h}</span><div>${esc(x.t).replace(/\n/g, "<br>")}</div></div>`).join("") || '<p class="mute">아직 없어요.</p>';
+}
+$("dreiSave").onclick = () => {
+  const t = $("dreiText").value.trim(); if (!t) return;
+  S.drei.push({d: today(), h: new Date().toTimeString().slice(0, 5), t, m: $("dreiMode").value}); $("dreiText").value = ""; mark("drei"); renderDrei();
+};
+let dreiRec = null;
+$("dreiMic").onclick = () => {
+  if (dreiRec) { dreiRec.stop(); return; }
+  const base = $("dreiText").value;
+  dreiRec = listen((t, fin) => { $("dreiText").value = (base ? base + " " : "") + t; if (fin) { dreiRec = null; $("dreiMic").textContent = "🎤 말로 받아쓰기"; } }, st => { if (st === "start") $("dreiMic").textContent = "⏹ 멈춤"; });
+};
+$("dreiCopy").onclick = () => {
+  const last = S.drei.slice(-5).map(x => "- " + x.t.replace(/\n/g, " ")).join("\n") || $("dreiText").value;
+  const p = `Ich lerne Deutsch (Ziel: C1, Fachsprachprüfung Medizin). Bitte korrigiere meine Sätze. Für jeden Satz: 1) korrigierte Version, 2) eine natürlichere Variante, 3) eine kurze Erklärung auf Koreanisch. Am Ende: meine 2 häufigsten Fehlermuster.\n\n${last}`;
+  navigator.clipboard.writeText(p).then(() => alertBox("복사했어요. ChatGPT나 Claude 대화창에 붙여 넣으세요."));
+};
+let alarmT = null;
+function alarmTick() { new Notification("✍️ 독일어 3문장 시간!", {body: "지금 하는 일을 독일어로 3문장"}); }
+$("alarmOn").onchange = async () => {
+  clearInterval(alarmT); $("alarmInfo").textContent = "";
+  if (!$("alarmOn").checked) return;
+  if (!("Notification" in window)) { $("alarmInfo").textContent = "이 브라우저는 알림이 안 돼요. 휴대폰 알람 앱으로 1시간마다 맞춰 주세요."; return; }
+  const p = await Notification.requestPermission();
+  if (p !== "granted") { $("alarmInfo").textContent = "알림이 허용되지 않았어요."; $("alarmOn").checked = false; return; }
+  alarmT = setInterval(alarmTick, 3600e3); $("alarmInfo").textContent = "켜짐 · 휴대폰은 화면이 꺼지면 멈출 수 있어요 (그땐 휴대폰 알람 앱 추천)";
+};
+
+/* ---- Hören ---- */
+$("hText").innerHTML = HOER.map((h, i) => `<option value="${i}">${h.t} · ${h.lvl}</option>`).join("");
+const H_STEPS = ["내용 파악: 글을 보며 한 번 천천히 읽고 모르는 단어(절반 이하)만 확인", "글을 숨기고 같은 오디오 10번 듣기 (단어 하나하나 말고 샤워 물줄기처럼 넓게)", "테스트: 들린 것 말해 보기 — 처음엔 10%도 안 들려도 정상", "다시 10번 듣기 → 들리는 부분이 안정될 때까지", "계속 안 들리는 곳만 글을 보며 확인(누르면 빨간 표시) → 다시 듣기", "마지막: 억양·강세에 맞춰 실시간으로 따라 말하기", "끝! 오늘 들은 오디오는 2주 동안 자투리 시간에 가끔 다시"];
+function renderHoer() {
+  const i = +$("hText").value, st = S.hoer[i] || (S.hoer[i] = {steps: [], miss: [], n: 0});
+  $("hSteps").innerHTML = "<h3>순서</h3>" + H_STEPS.map((s, k) => `<label class="step"><input type="checkbox" data-k="${k}" ${st.steps[k] ? "checked" : ""}><span>${k + 1}. ${s}</span></label>`).join("");
+  let wi = 0;
+  $("hBody").innerHTML = HOER[i].text.split("\n").map(line => line.split(/\s+/).map(w => `<span class="w${st.miss.includes(wi) ? " miss" : ""}" data-w="${wi++}">${esc(w)}</span>`).join(" ")).join("<br>");
+  $("hCount").textContent = st.n;
+}
+$("hText").onchange = renderHoer;
+$("hSteps").onchange = e => { const i = +$("hText").value; S.hoer[i].steps[+e.target.dataset.k] = e.target.checked; save(); };
+$("hBody").onclick = e => { const w = e.target.closest(".w"); if (!w || $("hBody").classList.contains("hide")) return; const i = +$("hText").value, n = +w.dataset.w, m = S.hoer[i].miss; const k = m.indexOf(n); k < 0 ? m.push(n) : m.splice(k, 1); w.classList.toggle("miss"); save(); };
+$("hToggle").onclick = () => $("hBody").classList.toggle("hide");
+$("hPlay").onclick = () => { const i = +$("hText").value; say(HOER[i].text.replace(/^[^:\n]{2,20}:/gm, ""), +$("hRate").value, () => { S.hoer[i].n++; $("hCount").textContent = S.hoer[i].n; mark("hoer"); }); };
+$("hStop").onclick = () => speechSynthesis.cancel();
+
+/* ---- Heft & expression of the day ---- */
+function curExpr() { if (!S.expr.d || S.expr.d !== today()) S.expr = {d: today(), i: ((S.expr.i ?? -1) + 1) % EXPR.length, s: []}; return EXPR[S.expr.i]; }
+function renderExpr() { $("todayExpr").textContent = curExpr(); const n = S.expr.s.length; $("exprBar").style.width = Math.min(100, n * 10) + "%"; $("exprList").innerHTML = `${n}/10 · ` + S.expr.s.map(esc).join(" · "); save(); }
+$("exprAdd").onclick = () => { const t = $("exprSent").value.trim(); if (!t) return; S.expr.s.push(t); $("exprSent").value = ""; mark("expr"); renderExpr(); };
+$("exprNext").onclick = () => { S.expr.i = (S.expr.i + 1) % EXPR.length; S.expr.s = []; renderExpr(); };
+$("exprMic").onclick = () => listen((t, fin) => { $("exprSent").value = t; });
+function renderHeft() {
+  $("hfN").textContent = `(${S.heft.length})`;
+  $("hfList").innerHTML = S.heft.map((h, i) => `<tr><td><b>${esc(h.de)}</b></td><td>${esc(h.ko)}</td><td><button class="btn" data-say="${i}">🔊</button> <button class="btn" data-del="${i}">✕</button></td></tr>`).join("");
+}
+$("hfAdd").onclick = () => { const de = $("hfDe").value.trim(); if (!de) return; S.heft.push({de, ko: $("hfKo").value.trim()}); $("hfDe").value = $("hfKo").value = ""; save(); renderHeft(); };
+$("hfList").onclick = e => { const s = e.target.dataset.say, d = e.target.dataset.del; if (s) say(S.heft[s].de); if (d !== undefined) { S.heft.splice(d, 1); save(); renderHeft(); } };
+$("hfQuiz").onclick = () => {
+  if (!S.heft.length) { $("hfQ").innerHTML = '<p class="mute">먼저 표현을 추가하세요. «말하기» 카드에서 😵 나온 문장을 여기에 적어 두면 좋아요.</p>'; return; }
+  const h = S.heft[Math.floor(Math.random() * S.heft.length)];
+  $("hfQ").innerHTML = `<div class="big-ko">${esc(h.ko || "(뜻 없음)")}</div><button class="btn" id="hfShow">정답</button><div class="model" id="hfA" style="display:none">${esc(h.de)}</div>`;
+  $("hfShow").onclick = () => { $("hfA").style.display = "block"; say(h.de); };
+};
+
+/* ---- FSI ---- */
+$("fsiSel").innerHTML = FSI.map((f, i) => `<option value="${i}">${f.w} · ${f.t}</option>`).join("");
+const FSI_STEPS = ["준비 없이 2분 말하기 — 앞에 사람이 있다고 상상, 실수 말고 «소통»만 (녹음 추천)", "막혔던 곳 메모: 하고 싶었는데 못 한 말", "아래 표현 덩어리 읽고 소리 내서 3번씩", "같은 주제로 다시 말하기 — 이번엔 덩어리를 넣어서", "이번 주에 3~5번 반복 (매번 조금씩 길게)"];
+function renderFsi() {
+  const i = +$("fsiSel").value, f = FSI[i], st = S.fsi[i] || (S.fsi[i] = {s: [], note: ""});
+  $("fsiBox").innerHTML = `<h3>«${esc(f.q)}»</h3><button class="btn" id="fsiSay">🔊 질문 듣기</button>
+   ${FSI_STEPS.map((s, k) => `<label class="step"><input type="checkbox" data-k="${k}" ${st.s[k] ? "checked" : ""}><span>${k + 1}. ${s}</span></label>`).join("")}
+   <h3>표현 덩어리</h3>${f.chunks.map(c => `<div class="step"><button class="btn" data-say="${esc(c)}">🔊</button><b>${esc(c)}</b></div>`).join("")}
+   <h3>막혔던 말 메모</h3><textarea id="fsiNote" placeholder="예: «시차 적응» 독일어로 몰랐음">${esc(st.note)}</textarea>`;
+  $("fsiSay").onclick = () => say(f.q);
+}
+$("fsiSel").onchange = renderFsi;
+$("fsiBox").addEventListener("change", e => { const i = +$("fsiSel").value; if (e.target.dataset.k !== undefined) { S.fsi[i].s[+e.target.dataset.k] = e.target.checked; mark("fsi"); } save(); });
+$("fsiBox").addEventListener("input", e => { if (e.target.id === "fsiNote") { S.fsi[+$("fsiSel").value].note = e.target.value; save(); } });
+$("fsiBox").addEventListener("click", e => { const s = e.target.dataset.say; if (s) say(s, 0.9); });
+
+/* ---- Paare ---- */
+$("paarList").innerHTML = PAAR.map((p, i) => `<div class="card"><details><summary>${i + 1}. ${esc(p.t)}</summary>
+  <p class="tip">${esc(p.rule)}</p>${p.ex.map(e => `<div class="step"><button class="btn" data-say="${esc(e[0])}">🔊</button><div><b>${esc(e[0])}</b><br><span class="mute">${esc(e[1])}</span></div></div>`).join("")}
+  <h3>퀴즈</h3>${p.q.map((q, k) => `<div style="margin:8px 0"><div>${esc(q[0])}</div>${q[1].map((o, j) => `<button class="btn quizopt" data-q="${i}:${k}:${j}">${esc(o)}</button>`).join("")}</div>`).join("")}
+  </details></div>`).join("");
+$("paarList").onclick = e => {
+  const s = e.target.dataset.say; if (s) return say(s, 0.9);
+  const q = e.target.dataset.q; if (!q) return;
+  const [i, k, j] = q.split(":").map(Number), ok = PAAR[i].q[k][2] === j;
+  e.target.classList.add(ok ? "g" : "r"); if (ok) mark("paar");
+};
+
+/* ---- Log ---- */
+function renderLog() {
+  const d = new Date(), y = d.getFullYear(), m = d.getMonth(), first = new Date(y, m, 1).getDay(), n = new Date(y, m + 1, 0).getDate();
+  const cnt = Object.keys(S.days).filter(k => k.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`)).length;
+  $("calHead").textContent = `${m + 1}월 · 공부한 날 ${cnt}일 · 이번 달 몰입 과제: ${MONTHS[Math.min(MONTHS.length - 1, monthIdx())][1]}`;
+  let h = "일월화수목금토".split("").map(c => `<div style="background:none;font-weight:700">${c}</div>`).join("") + "<div style='background:none'></div>".repeat(first);
+  for (let k = 1; k <= n; k++) { const ds = `${y}-${String(m + 1).padStart(2, "0")}-${String(k).padStart(2, "0")}`; h += `<div class="${S.days[ds] ? "done" : ""}${ds === today() ? " today" : ""}">${k}</div>`; }
+  $("cal").innerHTML = h;
+  $("logTable").innerHTML = "<tr><th>날짜</th><th>기록</th></tr>" + S.log.slice().reverse().map(l => `<tr><td>${l.d}</td><td>${esc(l.t)}</td></tr>`).join("");
+}
+function monthIdx() { if (!S.start) { S.start = today(); save(); } return Math.floor((Date.now() - new Date(S.start)) / (30 * 864e5)); }
+let rsT = 0;
+$("rsStart").onclick = () => {
+  if (!rsT) { $("rsText").textContent = RS_TEXT; $("rsText").style.display = "block"; $("rsStart").textContent = "다 읽었어요 ⏹"; rsT = performance.now(); return; }
+  const sec = (performance.now() - rsT) / 1000, wpm = Math.round(RS_TEXT.split(/\s+/).length / sec * 60);
+  rsT = 0; $("rsStart").textContent = "다시 재기"; $("rsText").style.display = "none";
+  $("rsRes").textContent = `분당 ${wpm}단어 (${Math.round(sec)}초)`; S.log.push({d: today(), t: `읽기 속도 ${wpm}단어/분`}); save(); renderLog();
+};
+let mr = null, chunks = [];
+$("recBtn").onclick = async () => {
+  if (mr) { mr.stop(); return; }
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({audio: true}); mr = new MediaRecorder(st); chunks = [];
+    mr.ondataavailable = e => chunks.push(e.data);
+    mr.onstop = () => { st.getTracks().forEach(t => t.stop()); const b = new Blob(chunks, {type: mr.mimeType}); const u = URL.createObjectURL(b);
+      $("recOut").innerHTML = `<audio controls src="${u}"></audio> <a class="btn" download="deutsch_${today()}.webm" href="${u}">⬇ 이 기기에 저장</a>`;
+      S.log.push({d: today(), t: "2분 말하기 녹음"}); save(); mr = null; $("recBtn").textContent = "⏺ 녹음 시작"; $("recInfo").textContent = ""; renderLog(); };
+    mr.start(); $("recBtn").textContent = "⏹ 멈춤"; let s = 0; const iv = setInterval(() => { if (!mr) return clearInterval(iv); s++; $("recInfo").textContent = `${s}초 / 120초`; if (s >= 120) mr.stop(); }, 1000);
+  } catch (e) { alertBox("마이크를 쓸 수 없어요: " + e.message); }
+};
+
+/* ---- init ---- */
+$("months").innerHTML = MONTHS.map((r, i) => `<tr${i === Math.min(MONTHS.length - 1, monthIdx()) ? ' style="background:#fff6ea"' : ""}><th>${r[0]}</th><td><b>${r[1]}</b><br><span class="mute">${r[2]}</span></td></tr>`).join("");
+renderDrei(); dreiPrompt(); renderHoer(); renderExpr(); renderHeft(); renderFsi(); streak(); next();
+tab((location.hash || "#plan").slice(1));
+</script>
+</body>
+</html>
