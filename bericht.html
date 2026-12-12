@@ -60,6 +60,7 @@ const DRILL = { key: "kinder_mathe5_kap2_drill_v1", name: "🧮 수학 드릴" }
 const TREE = { key: "kinder_mathe5_gliederung_v1", name: "🌳 구조 나무" };
 const GED = { key: "kinder_deutsch5_gedicht_v1", name: "✍️ 시 짓기" };
 const HEUTE = { key: "kinder_heute_v1", name: "✅ 오늘 할 일" };
+const AUF = { key: "kinder_aufsatz5_v1", name: "✍️ 작문 연습" };
 const LES = { key: "kinder_lesen4_v1", name: "📖 Leseprobe (4학년)" };
 const GSP = { key: "kinder_deutsch5_gedichtspiel_v1", name: "🎮 시 규칙 게임" };
 const load = k => { try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch (e) { return {}; } };
@@ -69,7 +70,7 @@ const WD = ["일", "월", "화", "수", "목", "금", "토"];
 const lastDays = n => { const a = []; const d = new Date(); for (let i = 0; i < n; i++) { a.push(dstr(d)); d.setDate(d.getDate() - 1); } return a; };
 const label = k => { const d = new Date(k + "T00:00:00"); return `${d.getMonth() + 1}/${d.getDate()}(${WD[d.getDay()]})`; };
 
-const data = { anki: ANKI.map(a => ({ ...a, st: load(a.key) })), drill: load(DRILL.key), tree: load(TREE.key), ged: load(GED.key), gsp: load(GSP.key), heute: load(HEUTE.key), les: load(LES.key) };
+const data = { anki: ANKI.map(a => ({ ...a, st: load(a.key) })), drill: load(DRILL.key), tree: load(TREE.key), ged: load(GED.key), gsp: load(GSP.key), heute: load(HEUTE.key), les: load(LES.key), auf: load(AUF.key) };
 
 function dayInfo(k) {
   const anki = data.anki.map(a => ({ name: a.name, L: (a.st.log || {})[k], streak: a.st.streak || 0 }));
@@ -78,9 +79,10 @@ function dayInfo(k) {
   const ged = (data.ged.log || {})[k];
   const gsp = (data.gsp.log || {})[k];
   const les = (data.les.log || {})[k];
+  const auf = (data.auf.log || {})[k];
   const heute = (data.heute.days || {})[k];
-  const total = anki.reduce((s, x) => s + (x.L ? x.L.n : 0), 0) + (drill ? drill.solved : 0) + tree + (ged ? ged.solved + (ged.poems || 0) : 0) + (gsp ? gsp.solved : 0) + (heute && heute.n ? heute.n : 0) + (les ? les.solved : 0);
-  return { anki, drill, tree, ged, gsp, heute, les, total };
+  const total = anki.reduce((s, x) => s + (x.L ? x.L.n : 0), 0) + (drill ? drill.solved : 0) + tree + (ged ? ged.solved + (ged.poems || 0) : 0) + (gsp ? gsp.solved : 0) + (heute && heute.n ? heute.n : 0) + (les ? les.solved : 0) + (auf ? auf.solved + (auf.texts || 0) : 0);
+  return { anki, drill, tree, ged, gsp, heute, les, auf, total };
 }
 
 function render(k) {
@@ -102,6 +104,10 @@ function render(k) {
   if (I.heute && I.heute.total) {
     h += `<div class="row"><span>${HEUTE.name}</span><span><b>${I.heute.n || 0}/${I.heute.total}</b>${I.heute.n === I.heute.total ? " 🏆" : ""}</span></div>`;
     if (I.heute.items) h += `<details><summary>할 일 목록 보기</summary><ul class="items">${I.heute.items.map(it => `<li class="${it.ok ? "" : "bad"}">${it.ok ? "✅" : "⬜"} ${esc(it.t)}</li>`).join("")}</ul></details>`;
+  }
+  if (I.auf) {
+    h += `<div class="row"><span>${AUF.name}</span><span><b>${I.auf.solved}문제</b> · 정답 ${I.auf.correct}${I.auf.texts ? ` · 쓴 글 ${I.auf.texts}` : ""}</span></div>`;
+    if (I.auf.wrong.length) h += `<details><summary>틀린 문제 ${I.auf.wrong.length}개 보기</summary><ul class="items">${I.auf.wrong.map(w => `<li class="bad">${esc(w)}</li>`).join("")}</ul></details>`;
   }
   if (I.les) {
     h += `<div class="row"><span>${LES.name}</span><span><b>${I.les.solved}문제</b> · 정답 ${I.les.correct}</span></div>`;
@@ -129,6 +135,7 @@ function week() {
   for (const a of data.anki) h += `<tr><td>${a.name}</td>${ks.map(k => { const L = (a.st.log || {})[k]; return `<td>${L ? L.n : "–"}</td>`; }).join("")}</tr>`;
   h += `<tr><td>${DRILL.name}</td>${ks.map(k => { const L = (data.drill.log || {})[k]; return `<td>${L ? L.solved : "–"}</td>`; }).join("")}</tr>`;
   h += `<tr><td>${HEUTE.name}</td>${ks.map(k => { const L = (data.heute.days || {})[k]; return `<td>${L && L.total ? `${L.n || 0}/${L.total}` : "–"}</td>`; }).join("")}</tr>`;
+  h += `<tr><td>${AUF.name}</td>${ks.map(k => { const L = (data.auf.log || {})[k]; return `<td>${L ? L.solved : "–"}</td>`; }).join("")}</tr>`;
   h += `<tr><td>${LES.name}</td>${ks.map(k => { const L = (data.les.log || {})[k]; return `<td>${L ? L.solved : "–"}</td>`; }).join("")}</tr>`;
   h += `<tr><td>${GSP.name}</td>${ks.map(k => { const L = (data.gsp.log || {})[k]; return `<td>${L ? L.solved : "–"}</td>`; }).join("")}</tr>`;
   h += `<tr><td>${GED.name}</td>${ks.map(k => { const L = (data.ged.log || {})[k]; return `<td>${L ? L.solved : "–"}</td>`; }).join("")}</tr>`;
@@ -144,6 +151,7 @@ function reportText(k) {
   if (I.drill) lines.push(`${DRILL.name}: ${I.drill.solved}문제, 정답 ${I.drill.correct}`);
   if (I.tree) lines.push(`${TREE.name}: ${I.tree}개`);
   if (I.heute && I.heute.total) lines.push(`${HEUTE.name}: ${I.heute.n || 0}/${I.heute.total}${I.heute.n === I.heute.total ? " 🏆" : ""}`);
+  if (I.auf) lines.push(`${AUF.name}: ${I.auf.solved}문제, 정답 ${I.auf.correct}${I.auf.texts ? `, 쓴 글 ${I.auf.texts}` : ""}`);
   if (I.les) lines.push(`${LES.name}: ${I.les.solved}문제, 정답 ${I.les.correct}`);
   if (I.gsp) lines.push(`${GSP.name}: ${I.gsp.solved}문제, 정답 ${I.gsp.correct}`);
   if (I.ged) lines.push(`${GED.name}: ${I.ged.solved}문제, 정답 ${I.ged.correct}${I.ged.poems ? `, 시 ${I.ged.poems}편` : ""}`);

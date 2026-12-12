@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="학습">
+<meta name="theme-color" content="#7c3aed">
+<title>Aufsatz-Training · 5. Klasse</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #ede9fe 0%, #f8fafc 40%); color: #0f172a; padding: 16px 12px 60px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  a.back { color: #6d28d9; text-decoration: none; font-weight: 600; }
+  h1 { font-size: 24px; margin: 8px 0 2px; } h2 { font-size: 19px; margin: 0 0 8px; } h3 { font-size: 16px; margin: 12px 0 6px; }
+  .sub { color: #475569; margin: 0 0 12px; font-size: 14px; }
+  .card { background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.06); margin-bottom: 12px; }
+  .ko { color: #5b21b6; font-size: 14px; }
+  .muted { color: #64748b; font-size: 13px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tabs button { border: 2px solid #ddd6fe; background: #fff; border-radius: 12px; padding: 8px 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .tabs button.on { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+  .qbox { font-size: 21px; font-weight: 700; margin: 8px 0; line-height: 1.5; }
+  .qko { font-size: 14px; color: #6d28d9; margin-bottom: 8px; }
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choices button { text-align: left; border: 2px solid #e2e8f0; background: #fff; border-radius: 12px; padding: 11px 12px; font-size: 17px; cursor: pointer; }
+  .choices button.ok { background: #dcfce7; border-color: #16a34a; } .choices button.bad { background: #fee2e2; border-color: #dc2626; }
+  input.ans, textarea { font-size: 18px; padding: 10px; border: 2px solid #ddd6fe; border-radius: 12px; width: 100%; font-family: inherit; }
+  textarea { min-height: 160px; line-height: 1.6; }
+  .btn { margin-top: 10px; font-size: 16px; padding: 11px 15px; border: 0; border-radius: 12px; background: #7c3aed; color: #fff; font-weight: 700; cursor: pointer; }
+  .btn.gray { background: #64748b; } .btn.green { background: #16a34a; }
+  .fb { margin-top: 10px; font-size: 16px; } .fb.good { color: #15803d; } .fb.wrong { color: #b91c1c; }
+  .score { font-size: 14px; color: #475569; margin-bottom: 6px; }
+  .gaps { font-size: 22px; line-height: 2.1; }
+  .gap { display: inline-block; width: 18px; height: 30px; vertical-align: middle; border-radius: 6px; cursor: pointer; text-align: center; font-weight: 900; color: #7c3aed; }
+  .gap:hover { background: #ede9fe; } .gap.on { background: #ddd6fe; } .gap.ok { background: #bbf7d0; color: #15803d; } .gap.bad { background: #fecaca; color: #b91c1c; } .gap.miss { background: #fde68a; color: #b45309; }
+  .ladder { display: flex; flex-direction: column; gap: 6px; }
+  .ladder button { text-align: left; border: 2px solid #ddd6fe; background: #faf5ff; border-radius: 12px; padding: 10px; font-size: 17px; cursor: pointer; }
+  .ladder button.used { opacity: .35; }
+  .rule { border-left: 5px solid #7c3aed; background: #f5f3ff; border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+  .an li { margin-bottom: 4px; }
+  .mark { background: #fecaca; border-radius: 4px; }
+  ol.weak li { margin-bottom: 6px; }
+  details summary { cursor: pointer; font-weight: 700; color: #6d28d9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">← 학습 허브</a>
+  <h1>✍️ Aufsatz-Training · 작문 연습</h1>
+  <p class="sub">Erlebniserzählung · 이야기 글 쓰기 · 보충수업 첨삭에서 나온 약점만 골라 연습</p>
+
+  <div class="card">
+    <h2>👩 엄마용: 첨삭에서 나온 약점 (많은 순서)</h2>
+    <ol class="weak ko">
+      <li><b>시제</b>: 이야기는 <b>Präteritum</b>(ging, sprang)으로! «bin gegangen, hat geknarrt» 같은 말하기 과거(Perfekt)가 10번 넘게 나옴 → 탭 ①②</li>
+      <li><b>요약하지 말고 이야기하기</b>: «Ich erklärte ihr alles», «30 Minuten später»처럼 건너뛰지 말고 장면·대사로 → 탭 ⑥ 느린 화면</li>
+      <li><b>감정 천천히 올리기</b>: 처음부터 최고로 무서우면 «übertrieben». 이상함 → 무서움 → 절정에서 가장 무서움 → 탭 ⑤</li>
+      <li><b>짜임</b>: 도입(언제·어디·누가 + 긴장 한 문장) / 본문 / 마무리, 문단 나누기 → 탭 ⑦</li>
+      <li><b>말 말투 → 글 말투</b>: Schiss, Lachflash, ok, runter, rein, gucken → 탭 ③</li>
+      <li><b>정확한 동사·쉼표</b>: sagte/dachte 대신 flüsterte, murmelte… · dass/als/was 앞 쉼표 → 탭 ④⑧</li>
+    </ol>
+    <p class="muted">하루 10~15분: 탭 하나 + 느린 화면 한 장면. 선생님 팁: «Halte das richtige Tempus ein · Erzähle ausführlich · Steigere die Gefühle langsam».</p>
+  </div>
+
+  <div class="card">
+    <div class="tabs" id="tabs"></div>
+    <div class="score" id="score"></div>
+    <div id="area"></div>
+  </div>
+
+  <div class="card">
+    <h2>✅ Checkliste vor der Abgabe · 내기 전에 확인</h2>
+    <div id="check"></div>
+  </div>
+</div>
+
+<script>
+/* ======================= 데이터 ======================= */
+const VERBS = [["gehen","ging"],["springen","sprang"],["laufen","lief"],["stehen","stand"],["ziehen","zog"],["entscheiden","entschied"],["schleichen","schlich"],["sehen","sah"],["kommen","kam"],["haben","hatte"],["sein","war"],["rennen","rannte"],["denken","dachte"],["bringen","brachte"],["wissen","wusste"],["liegen","lag"],["sitzen","saß"],["fallen","fiel"],["rufen","rief"],["schreien","schrie"],["halten","hielt"],["finden","fand"],["bleiben","blieb"],["schlafen","schlief"],["erschrecken","erschrak"],["nehmen","nahm"],["greifen","griff"],["schließen","schloss"],["beginnen","begann"],["trinken","trank"],["essen","aß"],["lesen","las"],["sprechen","sprach"],["werfen","warf"],["helfen","half"],["fliegen","flog"],["frieren","fror"],["vergessen","vergaß"],["tragen","trug"],["fahren","fuhr"],["können","konnte"],["müssen","musste"],["wollen","wollte"],["dürfen","durfte"],["aufstehen","stand auf"],["einschlafen","schlief ein"],["aufwachen","wachte auf"],["zurückkommen","kam zurück"],["hinuntergehen","ging hinunter"],["anfangen","fing an"],["ausrutschen","rutschte aus"],["zusammenzucken","zuckte zusammen"],["fragen","fragte"],["antworten","antwortete"],["wecken","weckte"],["flüstern","flüsterte"],["hören","hörte"],["öffnen","öffnete"],["lachen","lachte"],["zittern","zitterte"],["klopfen","klopfte"],["knarren","knarrte"],["überlegen","überlegte"],["schauen","schaute"],["warten","wartete"]];
+const PERF = [
+  ["Die Eltern haben sich verabschiedet.", "Die Eltern verabschiedeten sich.", ["Die Eltern verabschiedet sich.", "Die Eltern hatten verabschiedet."]],
+  ["Dann bin ich unter die Decke gesprungen.", "Dann sprang ich unter die Decke.", ["Dann springte ich unter die Decke.", "Dann sprung ich unter die Decke."]],
+  ["Ich habe eine Minute überlegt.", "Ich überlegte eine Minute.", ["Ich überlegt eine Minute.", "Ich überlag eine Minute."]],
+  ["Dann habe ich mich entschieden.", "Dann entschied ich mich.", ["Dann entscheidete ich mich.", "Dann entschiedete ich mich."]],
+  ["Wir sind leise aufgestanden.", "Wir standen leise auf.", ["Wir stehten leise auf.", "Wir aufstanden leise."]],
+  ["Die Treppe hat laut geknarrt.", "Die Treppe knarrte laut.", ["Die Treppe knarr laut.", "Die Treppe knurrte laut."]],
+  ["Wir sind über den Flur gelaufen.", "Wir liefen über den Flur.", ["Wir laufte über den Flur.", "Wir läuften über den Flur."]],
+  ["Ich bin fast ausgerutscht.", "Ich rutschte fast aus.", ["Ich ausrutschte fast.", "Ich rutsch fast aus."]],
+  ["Wir haben uns angeguckt.", "Wir schauten uns an.", ["Wir schaute uns an.", "Wir schauen uns an."]],
+  ["Wir sind wieder nach oben gegangen.", "Wir gingen wieder nach oben.", ["Wir gehten wieder nach oben.", "Wir gangen wieder nach oben."]],
+  ["Meine Schwester hat gefragt: „Was ist los?“", "Meine Schwester fragte: „Was ist los?“", ["Meine Schwester frug: „Was ist los?“", "Meine Schwester fragt: „Was ist los?“"]],
+  ["Ein Geräusch hat mich geweckt.", "Ein Geräusch weckte mich.", ["Ein Geräusch wackte mich.", "Ein Geräusch weckt mich."]],
+  ["Ich habe die Tür geöffnet.", "Ich öffnete die Tür.", ["Ich öffnet die Tür.", "Ich offnete die Tür."]],
+  ["Wir haben laut gelacht.", "Wir lachten laut.", ["Wir lachte laut.", "Wir lochten laut."]],
+  ["Ich habe meine Schwester geweckt.", "Ich weckte meine Schwester.", ["Ich wach meine Schwester.", "Ich weckt meine Schwester."]],
+  ["Plötzlich ist das Licht ausgegangen.", "Plötzlich ging das Licht aus.", ["Plötzlich gehte das Licht aus.", "Plötzlich ausging das Licht."]],
+  ["Ich habe mir die Decke über das Gesicht gezogen.", "Ich zog mir die Decke über das Gesicht.", ["Ich ziehte mir die Decke über das Gesicht.", "Ich zug mir die Decke über das Gesicht."]],
+  ["Wir sind die Treppe hinuntergeschlichen.", "Wir schlichen die Treppe hinunter.", ["Wir schleichten die Treppe hinunter.", "Wir schlichten die Treppe hinunter."]]
+];
+const UMG = [
+  ["Ich hatte so <b>Schiss</b>.", "Ich hatte große Angst.", ["Ich hatte so Schiss.", "Ich hatte voll Angst."]],
+  ["Ich bekam einen <b>Lachflash</b>.", "Ich lachte erleichtert auf.", ["Ich hatte einen Lachflash.", "Ich lachte krass."]],
+  ["„Seid brav, <b>ok</b>?“ (Eltern im Text)", "„Seid brav, ja?“", ["„Seid brav, okay?“", "„Seid brav, oki?“"]],
+  ["Wir schlichen die Treppe <b>runter</b>.", "Wir schlichen die Treppe hinunter.", ["Wir schlichen die Treppe nunter.", "Wir schlichen die Treppe runter."]],
+  ["Ich sprang unter die Decke <b>rein</b>.", "Ich schlüpfte unter die Decke.", ["Ich sprang unter die Decke rein.", "Ich hüpfte rein unter die Decke."]],
+  ["Wir haben uns <b>angeguckt</b>.", "Wir sahen uns an.", ["Wir guckten uns an.", "Wir glotzten uns an."]],
+  ["<b>Nach so 30 min später</b> weckte mich ein Geräusch.", "Plötzlich weckte mich ein Geräusch.", ["Nach so 30 min später weckte mich ein Geräusch.", "So nach 30 min weckte mich ein Geräusch."]],
+  ["Das war <b>voll</b> unheimlich.", "Das war sehr unheimlich.", ["Das war voll unheimlich.", "Das war mega unheimlich."]],
+  ["Ich habe nichts <b>gecheckt</b>.", "Ich verstand nichts.", ["Ich checkte nichts.", "Ich habe nix gecheckt."]],
+  ["Ich <b>kriegte</b> einen Schreck.", "Ich bekam einen Schreck.", ["Ich kriegte einen Schreck.", "Ich krigte einen Schreck."]],
+  ["Das Geräusch war <b>krass</b> laut.", "Das Geräusch war unglaublich laut.", ["Das Geräusch war krass laut.", "Das Geräusch war heftig laut."]],
+  ["<b>Dann</b> … <b>Dann</b> … <b>Dann</b> … (Satzanfänge)", "Plötzlich … Kurz darauf … Im nächsten Moment …", ["Dann … Dann … Und dann …", "Und … Und … Und …"]]
+];
+const VERB = [
+  ["„Wach auf!“, ___ ich leise, damit niemand es hörte.", "flüsterte", ["sagte", "schrie", "lachte"]],
+  ["„Was ist los?“, ___ meine Schwester verschlafen.", "murmelte", ["brüllte", "sagte", "jubelte"]],
+  ["„Hilfe!“, ___ ich so laut ich konnte.", "schrie", ["flüsterte", "murmelte", "meinte"]],
+  ["„W-w-was war das?“, ___ meine Schwester mit zittriger Stimme.", "stotterte", ["sang", "lachte", "befahl"]],
+  ["Auf Zehenspitzen ___ wir die Treppe hinunter.", "schlichen", ["gingen", "rannten", "trampelten"]],
+  ["Im Dunkeln ___ ich über einen Schuh.", "stolperte", ["ging", "flog", "schwamm"]],
+  ["Ich ___ mich, ob ich mir das Geräusch nur einbildete.", "fragte", ["sagte", "dachte", "machte"]],
+  ["Mein Herz ___ wie verrückt.", "raste", ["machte", "ging", "war"]],
+  ["Vorsichtig ___ ich die Türklinke hinunter.", "drückte", ["machte", "tat", "gab"]],
+  ["Als die Katze sprang, ___ ich zusammen.", "zuckte", ["machte", "ging", "lachte"]],
+  ["Der Hund ___ laut, als es klingelte.", "bellte", ["sagte", "sprach", "flüsterte"]],
+  ["Langsam ___ ich die Augen und blinzelte.", "öffnete", ["machte auf", "tat", "gab"]]
+];
+const LADDERS = [
+  { t: "Angst 😨 (wenig → viel)", w: ["Mir war etwas mulmig.", "Mir wurde unheimlich zumute.", "Ich bekam eine Gänsehaut.", "Mein Herz raste wie verrückt.", "Ich war starr vor Angst."] },
+  { t: "Spannung 👀 (wenig → viel)", w: ["Ich hörte ein leises Geräusch.", "Das Geräusch wurde lauter.", "Ich hielt den Atem an.", "Die Türklinke bewegte sich langsam.", "Plötzlich sprang die Tür auf!"] },
+  { t: "Freude 😊 (wenig → viel)", w: ["Ich lächelte.", "Ich freute mich.", "Ich lachte laut.", "Ich hüpfte vor Freude.", "Ich war der glücklichste Mensch der Welt."] },
+  { t: "Erleichterung 😮‍💨 (Angst → Ende)", w: ["Ich zitterte am ganzen Körper.", "Ich traute mich, genauer hinzusehen.", "Ich erkannte zwei Katzen.", "Mir fiel ein Stein vom Herzen.", "Ich lachte erleichtert auf."] }
+];
+// 쉼표: 단어 사이 위치(0 = 첫 단어 뒤)
+const COMMA = [
+  ["Ich hatte solche Angst dass ich mich kaum bewegen konnte.", [3]],
+  ["Als meine Eltern gegangen waren ahnten wir nicht was passieren würde.", [4, 7]],
+  ["Ich wusste nicht ob ich meine Schwester wecken sollte.", [2]],
+  ["Ich flüsterte: „Lena wach auf!“", [2]],
+  ["Ich blieb im Bett weil ich mich nicht traute.", [3]],
+  ["Mein Herz klopfte als ich die Tür öffnete.", [2]],
+  ["Plötzlich hörte ich ein Geräusch das aus dem Wohnzimmer kam.", [4]],
+  ["Wir schlichen leise die Treppe hinunter aber sie knarrte laut.", [5]],
+  ["Als ich die Tür öffnete sah ich zwei Katzen.", [4]],
+  ["Ich glaube dass es nur der Wind war.", [1]],
+  ["Mama ich habe etwas gehört!", [0]],
+  ["Ich holte tief Luft öffnete die Tür und schaute hinein.", [3]]
+];
+const COMMA_KO = "쉼표가 들어갈 틈을 눌러요 (dass · als · weil · ob · was · das(관계) · aber 앞 / 부르는 이름 뒤 / 나열)";
+const ZEIT = [
+  { s: "Ich hörte ein Geräusch und hatte Angst.", ko: "소리를 듣고 무서웠다 → 5문장 이상 «느린 화면»으로" },
+  { s: "Wir gingen die Treppe hinunter.", ko: "계단을 내려갔다 → 한 걸음 한 걸음, 소리·숨·생각" },
+  { s: "Ich öffnete die Tür und sah zwei Katzen.", ko: "문을 열었다 → 손잡이·문 열리는 소리·처음 보인 것·안도" },
+  { s: "Meine Schwester wachte auf.", ko: "동생이 깼다 → 깨우는 말, 동생 반응, 대사 2줄" },
+  { s: "Am Abend gingen meine Eltern weg.", ko: "부모님이 나갔다 → 도입: 언제·어디·누가 + 긴장 문장(Ich ahnte noch nicht, dass …)" }
+];
+const CHECK = [
+  "Aufgabe genau gelesen? (누구 입장? Ich-Perspektive? 주제?)",
+  "Überschrift · 제목 있음",
+  "Einleitung: Wann? Wo? Wer? + spannende Andeutung (Ich ahnte noch nicht, dass …)",
+  "Absätze: Einleitung / Hauptteil / Schluss — 빈 줄로 나눔",
+  "Präteritum durchgehend (ging, sprang) — 대사 안만 현재/Perfekt OK",
+  "Höhepunkt ausführlich: hören, sehen, fühlen, denken + wörtliche Rede",
+  "Gefühle langsam steigern — 절정에서 가장 무섭게",
+  "Keine Umgangssprache (Schiss, ok, runter, gucken …)",
+  "Satzanfänge abwechseln (Plötzlich, Kurz darauf, Doch …) — «Dann» 3번 이하",
+  "Kommas vor dass / als / weil / ob / was · nach der Anrede",
+  "Schluss: Wie ging es aus? Wie fühlte ich mich?"
+];
+
+/* ======================= 저장 ======================= */
+const STORE = "kinder_aufsatz5_v1";
+let st = { log: {}, check: {}, texts: [], tab: 0 };
+try { Object.assign(st, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) {}
+const save = () => localStorage.setItem(STORE, JSON.stringify(st));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const $ = id => document.getElementById(id);
+function log(ok, txt) { const k = today(); const L = st.log[k] || (st.log[k] = { solved: 0, correct: 0, wrong: [] }); L.solved++; if (ok) L.correct++; else if (L.wrong.length < 60) L.wrong.push(txt); save(); showScore(); }
+function showScore() { const L = st.log[today()] || { solved: 0, correct: 0 }; $("score").textContent = `오늘 ${L.solved}문제 · 맞음 ${L.correct}${L.texts ? ` · 쓴 글 ${L.texts}` : ""}`; }
+const nx = () => `<button class="btn" id="nx">Weiter ➡️ 다음</button>`;
+
+/* ======================= 탭 ======================= */
+const TABS = [
+  ["① Präteritum", "동사 과거형 쓰기", prae],
+  ["② Perfekt → Präteritum", "문장 바꾸기", perf],
+  ["③ Schreib-Sprache", "말 말투 → 글 말투", umg],
+  ["④ Treffende Verben", "딱 맞는 동사", verb],
+  ["⑤ Gefühlsleiter", "감정 사다리", ladder],
+  ["⑥ Zeitlupe", "느린 화면 쓰기", zeitlupe],
+  ["⑦ Aufsatz-Check", "글 전체 검사", aufsatz],
+  ["⑧ Kommas", "쉼표 찍기", comma]
+];
+function renderTabs() {
+  $("tabs").innerHTML = TABS.map((t, i) => `<button class="${i === st.tab ? "on" : ""}" data-i="${i}">${t[0]}<br><small style="font-weight:400">${t[1]}</small></button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { st.tab = +b.dataset.i; save(); renderTabs(); TABS[st.tab][2](); });
+}
+function choice(qHtml, ko, right, wrongs, logTxt, explain) {
+  const opts = shuffle([right, ...wrongs]);
+  $("area").innerHTML = `<div class="qbox">${qHtml}</div><div class="qko">${ko}</div><div class="choices">${opts.map(o => `<button>${esc(o)}</button>`).join("")}</div><div class="fb" id="fb"></div><div id="nw"></div>`;
+  document.querySelectorAll(".choices button").forEach(b => b.onclick = () => {
+    if ($("nw").innerHTML) return; const ok = b.textContent === right;
+    document.querySelectorAll(".choices button").forEach(x => { if (x.textContent === right) x.classList.add("ok"); else if (x === b) x.classList.add("bad"); });
+    $("fb").className = "fb " + (ok ? "good" : "wrong"); $("fb").innerHTML = (ok ? "✅ Richtig! " : "❌ ") + (explain || ""); log(ok, logTxt);
+    $("nw").innerHTML = nx(); $("nx").onclick = TABS[st.tab][2];
+  });
+}
+function prae() {
+  const [inf, pr] = pick(VERBS);
+  $("area").innerHTML = `<div class="qbox">${inf} → gestern: ich ___</div><div class="qko">이야기 글 과거형(Präteritum)을 써요 · 분리동사는 «stand auf»처럼 띄어 써요</div><input class="ans" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. ging"><button class="btn" id="ok">Prüfen · 확인</button><div class="fb" id="fb"></div><div id="nw"></div>`;
+  const go = () => { if ($("nw").innerHTML) return; const v = $("in").value.trim().toLowerCase().replace(/\s+/g, " "); const ok = v === pr || v === "ich " + pr;
+    $("fb").className = "fb " + (ok ? "good" : "wrong"); $("fb").innerHTML = ok ? `✅ Richtig! ich <b>${pr}</b>` : `❌ Richtig ist: ich <b>${pr}</b> · wir <b>${pr.split(" ")[0]}${/e$/.test(pr.split(" ")[0]) ? "n" : "en"}${pr.includes(" ") ? " " + pr.split(" ")[1] : ""}</b>`;
+    log(ok, `${inf} → ${pr} (${v || "leer"})`); $("nw").innerHTML = nx(); $("nx").onclick = prae; $("nx").focus(); };
+  $("ok").onclick = go; $("in").onkeydown = e => { if (e.key === "Enter") go(); }; $("in").focus();
+}
+function perf() { const [p, r, w] = pick(PERF); choice(`<span style="color:#b91c1c">${esc(p)}</span>`, "말하기 과거(Perfekt) → 이야기 과거(Präteritum)로 바꾸면?", r, w, `${p} → ${r}`, `<b>${esc(r)}</b> · haben/sein 빼고 동사 하나로!`); }
+function umg() { const [p, r, w] = pick(UMG); choice(p, "굵은 부분은 말할 때 쓰는 말이에요. 글(Aufsatz)에 맞는 문장은?", r, w, `${p.replace(/<[^>]+>/g, "")} → ${r}`, `<b>${esc(r)}</b>`); }
+function verb() { const [p, r, w] = pick(VERB); choice(esc(p).replace("___", "<span style='border-bottom:3px solid #7c3aed'>______</span>"), "sagen · gehen · machen 대신 장면이 보이는 동사를 골라요", r, w, `${p} → ${r}`, `<b>${r}</b> — 읽는 사람이 장면을 더 잘 상상해요`); }
+function ladder() {
+  const L = pick(LADDERS); const pool = shuffle(L.w); let got = [];
+  const draw = () => {
+    $("area").innerHTML = `<div class="qbox">${L.t}</div><div class="qko">약한 것부터 강한 것 순서로 눌러요. 이야기에서도 이 순서로 천천히 올려야 해요!</div>
+      <div class="ladder">${pool.map(w => `<button class="${got.includes(w) ? "used" : ""}">${esc(w)}</button>`).join("")}</div>
+      <div class="rule">${got.map((w, i) => `${i + 1}. ${esc(w)}`).join("<br>") || "…"}</div><div class="fb" id="fb"></div><div id="nw"></div>`;
+    document.querySelectorAll(".ladder button").forEach(b => b.onclick = () => { if (got.includes(b.textContent) || got.length === 5) return; got.push(b.textContent); draw(); if (got.length === 5) fin(); });
+  };
+  const fin = () => { const n = got.filter((w, i) => w === L.w[i]).length; const ok = n >= 4;
+    $("fb").className = "fb " + (ok ? "good" : "wrong"); $("fb").innerHTML = (ok ? "✅ Super! " : "❌ ") + "정답 순서:<br>" + L.w.map((w, i) => `${i + 1}. ${esc(w)}`).join("<br>");
+    log(ok, `Gefühlsleiter ${L.t}`); $("nw").innerHTML = nx(); $("nx").onclick = ladder; };
+  draw();
+}
+function comma() {
+  const [s, pos] = pick(COMMA); const words = s.split(" "); const on = new Set();
+  $("area").innerHTML = `<div class="qko">${COMMA_KO}</div><div class="gaps">${words.map((w, i) => esc(w) + (i < words.length - 1 ? `<span class="gap" data-i="${i}">·</span>` : "")).join(" ")}</div><button class="btn" id="ok">Prüfen · 확인</button><div class="fb" id="fb"></div><div id="nw"></div>`;
+  document.querySelectorAll(".gap").forEach(g => g.onclick = () => { if ($("nw").innerHTML) return; const i = +g.dataset.i; if (on.has(i)) { on.delete(i); g.classList.remove("on"); g.textContent = "·"; } else { on.add(i); g.classList.add("on"); g.textContent = ","; } });
+  $("ok").onclick = () => { if ($("nw").innerHTML) return; let ok = true;
+    document.querySelectorAll(".gap").forEach(g => { const i = +g.dataset.i, need = pos.includes(i); if (need) { g.textContent = ","; g.classList.add(on.has(i) ? "ok" : "miss"); if (!on.has(i)) ok = false; } else if (on.has(i)) { g.classList.add("bad"); ok = false; } });
+    const fixed = words.map((w, i) => w + (pos.includes(i) ? "," : "")).join(" ");
+    $("fb").className = "fb " + (ok ? "good" : "wrong"); $("fb").innerHTML = (ok ? "✅ Richtig! " : "❌ 노란색 = 빠진 쉼표, 빨간색 = 필요 없는 쉼표<br>") + `<b>${esc(fixed)}</b>`;
+    log(ok, `Komma: ${fixed}`); $("nw").innerHTML = nx(); $("nx").onclick = comma; };
+}
+
+/* ---------- 글 분석 ---------- */
+const UMG_WORDS = ["schiss", "lachflash", "ok", "okay", "runter", "rauf", "rein", "raus", "gucken", "guckte", "guckten", "geguckt", "angeguckt", "reingesprungen", "reingegangen", "rausgegangen", "krass", "voll", "mega", "kriegen", "kriegte", "gekriegt", "checken", "checkte", "gecheckt", "nix", "halt", "so 30", "min"];
+const FEEL = ["angst", "furcht", "gänsehaut", "herz", "zitter", "mulmig", "unheimlich", "schreck", "erschrak", "starr", "atem", "schweiß", "erleichtert", "stein vom herzen", "freute", "glücklich", "traurig", "wütend", "neugierig", "aufgeregt", "panik"];
+const SENSES = { hören: /hörte|geräusch|klang|knarrte|flüster|laut|leise|musik|ton|stille/i, sehen: /sah|erkannte|dunkel|licht|schatten|blickte|schaute/i, fühlen: /spürte|kalt|warm|zitter|gänsehaut|herz|hand|fuß|füße/i, denken: /dachte|fragte mich|überlegte|ahnte|wusste|glaubte|vielleicht/i };
+function analyse(text, mode) {
+  const raw = text.replace(/\r/g, "");
+  const noSpeech = raw.replace(/[„"«»“”][^„"«»“”]*[“”"«»]/g, " ");
+  const sents = raw.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+  const words = raw.split(/\s+/).filter(Boolean).length;
+  const out = [];
+  const perfRe = /\b(habe|hast|hat|haben|habt|bin|bist|ist|sind|seid)\b[^.!?„“"]*?\b(ge[a-zäöüß]{2,}(t|en)|[a-zäöüß]+(ge)[a-zäöüß]+(t|en)|[a-zäöüß]+iert)\b/gi;
+  const perf = [...noSpeech.matchAll(perfRe)].map(m => m[0]);
+  out.push(perf.length ? `<li>❌ <b>Perfekt ${perf.length}번</b> → Präteritum으로: ${perf.slice(0, 6).map(p => `<span class="mark">${esc(p)}</span>`).join(" · ")}</li>` : `<li>✅ 시제: Perfekt가 안 보여요 (Präteritum 잘 지킴)</li>`);
+  const low = " " + raw.toLowerCase().replace(/[^a-zäöüß0-9 ]/g, " ") + " ";
+  const um = UMG_WORDS.filter(w => low.includes(" " + w + " "));
+  out.push(um.length ? `<li>❌ 말 말투: ${um.map(w => `<span class="mark">${w}</span>`).join(", ")} → 탭 ③</li>` : `<li>✅ 말 말투 없음</li>`);
+  const dann = (raw.match(/(^|[.!?“"]\s*)Dann\b/gm) || []).length;
+  out.push(dann > 2 ? `<li>⚠️ «Dann»으로 시작한 문장 ${dann}개 → Plötzlich · Kurz darauf · Im nächsten Moment · Doch</li>` : `<li>✅ 문장 시작이 다양해요</li>`);
+  const speech = (raw.match(/[„"«“]/g) || []).length >= 1;
+  out.push(speech ? `<li>✅ 대사(wörtliche Rede) 있음</li>` : `<li>⚠️ 대사가 없어요 → „…“, flüsterte ich.</li>`);
+  const fe = FEEL.filter(f => raw.toLowerCase().includes(f));
+  out.push(fe.length >= 2 ? `<li>✅ 감정 표현 ${fe.length}개</li>` : `<li>⚠️ 감정 표현이 적어요 → 탭 ⑤ 감정 사다리</li>`);
+  const sn = Object.entries(SENSES).filter(([k, r]) => r.test(raw)).map(([k]) => k);
+  out.push(`<li>${sn.length >= 3 ? "✅" : "⚠️"} 감각: ${["hören", "sehen", "fühlen", "denken"].map(k => sn.includes(k) ? `<b>${k}</b>` : `<s>${k}</s>`).join(" · ")} (3개 이상이면 장면이 살아나요)</li>`);
+  const short = raw.match(/\d+\s*min\b|\bspäter\b.*\bspäter\b|erklärte (ihr|ihm) alles|und so weiter/i);
+  if (short) out.push(`<li>⚠️ 요약처럼 보이는 곳: <span class="mark">${esc(short[0])}</span> → 장면으로 풀어 쓰기</li>`);
+  if (mode === "zeit") out.unshift(`<li>${sents.length >= 5 ? "✅" : "❌"} 문장 ${sents.length}개 (목표 5개 이상) · 단어 ${words}개</li>`);
+  else {
+    const paras = raw.split(/\n\s*\n/).filter(p => p.trim()).length;
+    out.unshift(`<li>${paras >= 3 ? "✅" : "❌"} 문단 ${paras}개 (도입·본문·마무리 = 3개 이상, 빈 줄로 나누기) · 단어 ${words}개</li>`);
+    if (!/ahnte|wusste noch nicht|konnte noch nicht ahnen|ahnten/i.test(raw.split(/\n\s*\n/)[0] || "")) out.push(`<li>💡 도입 끝에 긴장 문장: «Ich ahnte noch nicht, dass diese Nacht ganz anders werden würde.»</li>`);
+  }
+  return `<h3>🔍 자동 검사</h3><ul class="an">${out.join("")}</ul><p class="muted">컴퓨터 추측이에요. 엄마가 같이 읽고 최종 확인!</p>`;
+}
+function writer(mode, prompt) {
+  const key = mode + (prompt ? prompt.s : "");
+  $("area").innerHTML = (mode === "zeit" ? `<div class="qbox">«${esc(prompt.s)}»</div><div class="qko">${prompt.ko}</div>
+    <div class="rule ko">👂 hören · 👀 sehen · ✋ fühlen · 💭 denken · 💬 sagen(대사) 중 3개 이상 넣기 · Präteritum · 감정은 천천히</div>`
+    : `<div class="qko">글 전체를 붙여 넣거나 써요. 문단은 빈 줄로 나눠요. 대사 안의 현재형·Perfekt는 괜찮아요.</div><input class="ans" id="ti" placeholder="Überschrift (제목)" style="margin-bottom:8px">`) +
+    `<textarea id="tx" placeholder="Hier schreiben …"></textarea><button class="btn" id="an">🔍 검사</button><button class="btn green" id="sv">💾 저장</button>${mode === "zeit" ? `<button class="btn gray" id="ot">🔄 다른 장면</button>` : ""}
+    <div id="res"></div><details style="margin-top:10px"><summary>📚 저장한 글 ${st.texts.length}개</summary>${st.texts.map(t => `<div class="rule"><b>${esc(t.d)} · ${esc(t.p)}</b><br>${esc(t.text).replace(/\n/g, "<br>")}</div>`).join("")}</details>`;
+  const tx = $("tx"); tx.value = (st.draft || {})[key] || "";
+  tx.oninput = () => { st.draft = st.draft || {}; st.draft[key] = tx.value; save(); };
+  $("an").onclick = () => { if (mode === "full" && !$("ti").value.trim()) $("res").innerHTML = `<div class="fb wrong">✏️ 제목(Überschrift)부터 써요!</div>`; else $("res").innerHTML = ""; $("res").innerHTML += analyse(tx.value, mode); };
+  $("sv").onclick = () => { if (!tx.value.trim()) return; st.texts.unshift({ d: today(), p: mode === "zeit" ? "Zeitlupe: " + prompt.s : "Aufsatz: " + ($("ti").value || "ohne Titel"), text: tx.value }); st.texts = st.texts.slice(0, 30);
+    const k = today(); const L = st.log[k] || (st.log[k] = { solved: 0, correct: 0, wrong: [] }); L.texts = (L.texts || 0) + 1; save(); showScore(); $("sv").textContent = "✅ 저장됨"; };
+  if ($("ot")) $("ot").onclick = zeitlupe;
+}
+let zi = -1;
+function zeitlupe() { zi = (zi + 1) % ZEIT.length; writer("zeit", ZEIT[zi]); }
+function aufsatz() { writer("full"); }
+
+function renderCheck() {
+  $("check").innerHTML = CHECK.map((c, i) => `<label style="display:block;margin:6px 0;font-size:16px"><input type="checkbox" data-i="${i}" ${st.check[i] ? "checked" : ""} style="width:20px;height:20px;vertical-align:middle"> ${esc(c)}</label>`).join("") + `<button class="btn gray" id="cr">새 글 점검 시작(체크 지우기)</button>`;
+  document.querySelectorAll("#check input").forEach(c => c.onchange = () => { st.check[c.dataset.i] = c.checked; save(); });
+  $("cr").onclick = () => { st.check = {}; save(); renderCheck(); };
+}
+renderTabs(); renderCheck(); showScore(); TABS[st.tab][2]();
+</script>
+</body>
+</html>
