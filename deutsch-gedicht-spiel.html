@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="학습">
+<meta name="theme-color" content="#7c2d12">
+<title>Reim-Abenteuer · 시 규칙 게임</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  body { margin: 0; font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at 20% 0%, #fde68a 0%, #fb923c 35%, #7c2d12 100%) fixed; color: #0f172a; min-height: 100vh; padding: 14px 12px 50px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .top { display: flex; align-items: center; gap: 8px; color: #fff; font-weight: 700; flex-wrap: wrap; }
+  .top a { color: #fff; text-decoration: none; }
+  .pill { background: rgba(0,0,0,.25); border-radius: 999px; padding: 5px 11px; font-size: 14px; }
+  .grow { flex: 1; }
+  h1 { color: #fff; font-size: 26px; margin: 12px 0 2px; text-shadow: 0 2px 6px rgba(0,0,0,.3); }
+  .sub { color: #ffedd5; margin: 0 0 14px; font-size: 14px; }
+  .card { background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,.18); margin-bottom: 14px; }
+  .worlds { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .world { border-radius: 20px; padding: 14px; color: #fff; cursor: pointer; position: relative; box-shadow: 0 6px 18px rgba(0,0,0,.2); transition: transform .1s; }
+  .world:active { transform: scale(.97); }
+  .world .ico { font-size: 38px; }
+  .world .nm { font-size: 18px; font-weight: 800; margin-top: 4px; }
+  .world .ko { font-size: 13px; opacity: .9; }
+  .world .st { margin-top: 8px; font-size: 18px; letter-spacing: 2px; }
+  .world.locked { filter: grayscale(1) brightness(.8); }
+  .lv { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 14px; background: #fff7ed; margin-bottom: 8px; cursor: pointer; border: 2px solid #fed7aa; }
+  .lv .n { font-weight: 800; font-size: 17px; flex: 1; }
+  .lv .s { font-size: 20px; }
+  .lv.locked { opacity: .45; cursor: not-allowed; }
+  .hud { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-weight: 800; }
+  .hearts { font-size: 22px; letter-spacing: 2px; }
+  .combo { color: #c2410c; }
+  .bar { height: 12px; background: #fde68a; border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, #f97316, #dc2626); width: 0; transition: width .3s; }
+  .timer { height: 6px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 10px; }
+  .timer > div { height: 100%; background: #0ea5e9; width: 100%; }
+  .q { font-size: 21px; text-align: center; padding: 14px 8px; background: #fff7ed; border-radius: 14px; line-height: 1.55; }
+  .poem { font-family: Georgia, 'Times New Roman', serif; text-align: left; display: inline-block; font-size: 19px; }
+  .poem .gap { height: 12px; }
+  .qko { color: #b45309; font-size: 14px; text-align: center; margin: 8px 0 10px; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+  .choices button { font-size: 18px; padding: 14px 10px; border-radius: 14px; border: 3px solid #fdba74; background: #fff; cursor: pointer; font-weight: 600; }
+  .choices button.ok { background: #dcfce7; border-color: #16a34a; }
+  .choices button.bad { background: #fee2e2; border-color: #dc2626; animation: shake .3s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .syl { display: inline-block; margin: 3px; padding: 9px 11px; border: 3px solid #fdba74; border-radius: 12px; background: #fff; font-size: 21px; cursor: pointer; }
+  .syl.on { background: #fed7aa; border-color: #ea580c; font-weight: 800; }
+  .syl.ok { background: #dcfce7; border-color: #16a34a; } .syl.bad { background: #fee2e2; border-color: #dc2626; }
+  .lrow { display: flex; align-items: center; gap: 10px; justify-content: space-between; padding: 4px 0; font-family: Georgia, serif; font-size: 18px; text-align: left; }
+  .lbtn { min-width: 48px; font-size: 20px; font-weight: 800; padding: 6px 10px; border-radius: 10px; border: 3px solid #fdba74; background: #fff; font-family: Consolas, monospace; cursor: pointer; }
+  .lbtn.ok { background: #dcfce7; border-color: #16a34a; } .lbtn.bad { background: #fee2e2; border-color: #dc2626; }
+  .fb { margin-top: 10px; font-size: 16px; min-height: 22px; text-align: center; font-weight: 600; }
+  .fb.ok { color: #15803d; } .fb.bad { color: #b91c1c; }
+  .btn { margin-top: 10px; font-size: 17px; padding: 13px 16px; border: 0; border-radius: 14px; background: #ea580c; color: #fff; font-weight: 800; cursor: pointer; }
+  .btn.green { background: #16a34a; } .btn.gray { background: #64748b; } .btn.blue { background: #0284c7; }
+  .full { width: 100%; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .hint { background: #fef9c3; border-radius: 12px; padding: 10px; font-size: 14px; color: #713f12; margin-top: 8px; display: none; }
+  .big { font-size: 54px; text-align: center; }
+  .center { text-align: center; }
+  .muted { color: #64748b; font-size: 13px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { background: #fff7ed; border: 2px solid #fdba74; border-radius: 12px; padding: 6px 10px; font-size: 14px; }
+  .badge.off { opacity: .35; }
+  .pop { position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%); font-size: 46px; font-weight: 900; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.4); pointer-events: none; animation: pop .8s forwards; z-index: 50; }
+  @keyframes pop { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.6); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -90%) scale(1); } }
+  .conf { position: fixed; top: -30px; font-size: 26px; pointer-events: none; animation: fall 2.2s linear forwards; z-index: 40; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="./index.html">← 허브</a>
+    <span class="grow"></span>
+    <span class="pill" id="rank"></span>
+    <span class="pill" id="xp"></span>
+    <span class="pill" id="mute" style="cursor:pointer">🔊</span>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+/* ================= 저장 ================= */
+const STORE = "kinder_deutsch5_gedichtspiel_v1";
+let S = { xp: 0, stars: {}, best: {}, log: {}, badges: {}, mute: false, total: 0, right: 0 };
+try { Object.assign(S, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) {}
+const save = () => localStorage.setItem(STORE, JSON.stringify(S));
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ri = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const $ = id => document.getElementById(id);
+
+/* ================= 소리 ================= */
+let AC = null;
+function beep(ok) {
+  if (S.mute) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = ok ? [660, 880] : [220, 160];
+    notes.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = ok ? "triangle" : "sawtooth"; o.frequency.value = f; g.gain.value = .08;
+      o.connect(g); g.connect(AC.destination); const t = AC.currentTime + i * .11; o.start(t); g.gain.exponentialRampToValueAtTime(.001, t + .15); o.stop(t + .16); });
+  } catch (e) {}
+}
+function speak(t, r) { try { const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = r || .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+function popText(t) { const d = document.createElement("div"); d.className = "pop"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 900); }
+function confetti() { for (let i = 0; i < 26; i++) { const d = document.createElement("div"); d.className = "conf"; d.textContent = pick(["🎉", "⭐", "🌟", "✨", "🎊"]); d.style.left = Math.random() * 100 + "vw"; d.style.animationDelay = Math.random() * .6 + "s"; document.body.appendChild(d); setTimeout(() => d.remove(), 3000); } }
+
+/* ================= 데이터 ================= */
+// 운 그룹 (같은 그룹 = 운이 맞음)
+const GROUPS = [
+  ["Haus", "Maus", "raus", "Laus", "Klaus", "Applaus"], ["Hund", "bunt", "rund", "Mund", "Grund"], ["Nacht", "lacht", "macht", "gedacht", "Pracht"],
+  ["Schnee", "See", "Fee", "Tee", "Klee", "Reh"], ["Hase", "Nase", "Vase", "Blase"], ["Fliege", "Ziege", "Wiege", "Stiege"],
+  ["klein", "Bein", "Schwein", "fein", "Stein", "allein"], ["Ball", "Knall", "Stall", "Fall", "überall"], ["singen", "springen", "klingen", "bringen", "gelingen"],
+  ["Baum", "Traum", "Raum", "Schaum", "kaum"], ["Socke", "Glocke", "Locke", "Flocke"], ["schnappen", "Lappen", "tappen", "Kappen", "klappen"],
+  ["greifen", "pfeifen", "Reifen", "Streifen"], ["Bogen", "flogen", "gelogen", "gezogen"], ["Katze", "Tatze", "Glatze", "Matratze"],
+  ["Igel", "Spiegel", "Riegel", "Ziegel"], ["Tiger", "Sieger", "Flieger"], ["Sonne", "Wonne", "Tonne"], ["Bär", "schwer", "leer", "Meer", "sehr"],
+  ["Kuh", "Schuh", "zu", "du"], ["Wald", "kalt", "bald", "alt"], ["Fisch", "Tisch", "frisch"], ["Eule", "Beule", "Keule"], ["leise", "Reise", "Meise", "Kreise"],
+  ["Hose", "Rose", "Dose", "lose"], ["Bett", "nett", "fett", "Brett"], ["Tag", "mag", "lag", "Schlag"], ["Licht", "Gedicht", "nicht", "Sicht"],
+  ["Hand", "Sand", "Land", "Wand", "Band"], ["Wurm", "Turm", "Sturm"], ["Kopf", "Topf", "Zopf", "Knopf"], ["Uhr", "nur", "Spur"]
+];
+const NEAR = [["Haus", "Hose"], ["Hund", "Hand"], ["Katze", "Kasse"], ["Baum", "Bauch"], ["Nacht", "Nase"], ["Tisch", "Tasche"], ["Sonne", "Sohn"],
+  ["Maus", "Mais"], ["Wald", "Welt"], ["singen", "sagen"], ["Igel", "Vogel"], ["Bär", "Bier"], ["Fisch", "Frosch"], ["Schnee", "Schnecke"],
+  ["klein", "Kleid"], ["Ball", "Bell"], ["Tiger", "Tage"], ["Hase", "Hose"], ["Mond", "Mund"], ["Bett", "Boot"], ["Licht", "Luft"], ["Turm", "Arm"],
+  ["Kopf", "Korb"], ["Rose", "Riese"], ["Hand", "Hund"], ["Tag", "Tür"], ["Reise", "Rasen"], ["Glocke", "Glück"], ["Spiegel", "Spiel"], ["Eule", "Eile"]];
+// 시 줄 (마지막 낱말 = 운). 같은 키 = 운이 맞음
+const LINES = {
+  aus: ["Die kleine Maus wohnt hier im Haus", "Sie schaut ganz leise zum Fenster hinaus", "Am Abend geht das Licht dann aus", "Im Keller wohnt noch eine Laus"],
+  aum: ["Ein Vogel sitzt im hohen Baum", "Er singt so schön, man glaubt es kaum", "Ich lieg im Bett und hab 'nen Traum", "Die Wolke ist so weiß wie Schaum"],
+  acht: ["Der Mond scheint hell in dieser Nacht", "Die Eule ist schon aufgewacht", "Der Igel hat sich still gemacht", "Im Garten hat ein Frosch gelacht"],
+  und: ["Im Garten spielt ein kleiner Hund", "Sein Halsband ist ganz rot und bunt", "Er hat ein Stöckchen in dem Mund", "Er rennt im Kreis, die Welt ist rund"],
+  ee: ["Im Winter fällt der weiße Schnee", "Das Eis liegt dick auf unserm See", "Die Oma kocht uns heißen Tee", "Am Waldrand steht ein kleines Reh"],
+  ein: ["Die Ameise ist winzig klein", "Sie krabbelt über einen Stein", "Sie schleppt ein Korn ganz allein", "Am Abend schläft sie müde ein"],
+  all: ["Die Kinder spielen mit dem Ball", "Da gibt es plötzlich einen Knall", "Das Pferd steht ruhig in dem Stall", "Der Schnee liegt weiß hier überall"],
+  ingen: ["Die Vögel fangen an zu singen", "Die Frösche üben hohes Springen", "Die Glocken hört man laut erklingen", "Der Hase will dir Möhren bringen"],
+  ase: ["Im Feld da hoppelt schnell der Hase", "Er schnuppert mit der kleinen Nase", "Die Blume steht in einer Vase", "Im Wind fliegt eine Seifenblase"],
+  atze: ["Auf dem Sofa liegt die Katze", "Sie leckt sich still die weiche Tatze", "Am Abend schläft sie auf der Matratze"],
+  onne: ["Am Himmel strahlt die warme Sonne", "Die Kinder baden in der Tonne", "Ein Eis zu essen ist 'ne Wonne"],
+  ald: ["Wir gehen heute in den Wald", "Der Wind ist frisch, die Luft ist kalt", "Wir kommen an den Bach schon bald", "Dort steht ein Baum, der ist sehr alt"],
+  isch: ["Im Wasser schwimmt ein bunter Fisch", "Die Suppe steht schon auf dem Tisch", "Der grüne Salat ist knackig frisch"],
+  iege: ["Auf dem Käse sitzt 'ne Fliege", "Im Stall da meckert laut die Ziege", "Das Baby schläft in seiner Wiege"],
+  ocke: ["Am Kirchturm läutet laut die Glocke", "Ich suche meine linke Socke", "Vom Himmel fällt die erste Flocke"],
+  eise: ["Die Schnecke kriecht ganz leise", "Sie geht auf eine lange Reise", "Im Baum da pfeift die kleine Meise", "Die Fische schwimmen ihre Kreise"],
+  icht: ["Ich schreibe heute ein Gedicht", "Die Kerze gibt ein warmes Licht", "Mein Bruder mag das aber nicht"],
+  and: ["Wir bauen Burgen aus dem Sand", "Ich halte Muscheln in der Hand", "Ein Schiff fährt weit in fremdes Land"],
+  opf: ["Die Suppe kocht im großen Topf", "Der Hut sitzt schief auf meinem Kopf", "Am Mantel fehlt ein grüner Knopf"],
+  urm: ["Ein Ritter wohnt im hohen Turm", "Im Garten kriecht ein langer Wurm", "Heut Nacht kommt ein gewaltiger Sturm"]
+};
+const KEYS = Object.keys(LINES);
+const endWord = l => l.match(/[A-Za-zÄÖÜäöüß']+$/)[0];
+// 강세 (|=음절, 숫자=세게 읽는 음절 번호)
+const STRESS = [["Ha|se", 0], ["Ba|na|ne", 1], ["E|le|fant", 2], ["Kro|ko|dil", 2], ["Kat|ze", 0], ["Pa|pa|gei", 2], ["Gi|raf|fe", 1], ["Schmet|ter|ling", 0],
+  ["Sa|la|man|der", 2], ["Ka|nin|chen", 1], ["Pin|gu|in", 0], ["Re|gen|wurm", 0], ["Ti|ger", 0], ["Ka|mel", 1], ["Mu|sik", 1], ["Ge|dicht", 1],
+  ["Ge|schich|te", 1], ["Kla|vier", 1], ["Fuß|ball", 0], ["Spa|ghet|ti", 1], ["To|ma|te", 1], ["Schild|krö|te", 0], ["Fle|der|maus", 0], ["Ka|rot|te", 1],
+  ["Ge|burts|tag", 1], ["Dra|che", 0], ["Le|o|pard", 0], ["Ho|nig", 0], ["Pa|pier", 1], ["Schu|le", 0], ["Hy|ä|ne", 1], ["Vul|kan", 1],
+  ["Ze|bra", 0], ["Gi|tar|re", 1], ["Ba|na|nen|eis", 1], ["Ra|ke|te", 1], ["Pi|rat", 1], ["Ap|fel", 0], ["Ka|ra|wa|ne", 2], ["Lo|ko|mo|ti|ve", 3],
+  ["Schnee|mann", 0], ["Fe|ri|en", 0], ["Va|nil|le", 1], ["Prin|zes|sin", 1], ["A|ben|teu|er", 0], ["Gym|na|si|um", 1], ["Hub|schrau|ber", 0],
+  ["Ham|ster", 0], ["Pa|ket", 1], ["Ma|schi|ne", 1], ["Ge|spenst", 1], ["Ver|steck", 1], ["be|gin|nen", 1], ["er|zäh|len", 1], ["Ka|kao", 1]];
+// 박자 줄 (공백=낱말, |=음절, X=세게)
+const METRUM = [
+  ["Ein gu|tes Tier", "xXxX"], ["Ist das Kla|vier", "xXxX"], ["Der Mond ist auf|ge|gan|gen", "xXxXxXx"], ["Ein Vo|gel woll|te Hoch|zeit ma|chen", "xXxXxXxXx"],
+  ["Die Kat|ze schläft im war|men Haus", "xXxXxXxX"], ["Im Wald da sin|gen Vö|gel laut", "xXxXxXxX"], ["Al|le mei|ne Ent|chen", "XxXxXx"],
+  ["Der Ha|se hüpft im ho|hen Gras", "xXxXxXxX"], ["Mor|gens früh um sech|se", "XxXxXx"], ["Die Maus ist klein, der Bär ist schwer", "xXxXxXxX"],
+  ["Im Win|ter fällt der wei|ße Schnee", "xXxXxXxX"], ["Der Igel hat sich still ge|macht", "xXxXxXxX"], ["Mei|ne Kat|ze schläft so gern", "XxXxXxX"],
+  ["Son|ne, Mond und Ster|ne", "XxXxXx"], ["Kom|men Vö|gel an|ge|flo|gen", "XxXxXxXx"], ["Ich schrei|be heu|te ein Ge|dicht", "xXxXxXxX"],
+  ["Heu|te ist ein schö|ner Tag", "XxXxXxX"], ["Der Hund läuft schnell um un|ser Haus", "xXxXxXxX"], ["Ei|ne Maus im Haus", "XxXxX"], ["Wir ge|hen heu|te in den Wald", "xXxXxXxX"]
+];
+// 손뼉: "Der Igel" fix — Igel = I|gel
+METRUM[11] = ["Der I|gel hat sich still ge|macht", "xXxXxXxX"];
+const HART = ["klopfen", "picken", "tappen", "trampeln", "knacken", "stampfen", "poltern", "kratzen", "Krach", "platzen", "Specht", "trotten", "Tatze", "Kaktus", "Pauke", "Trompete", "kicken", "zack"];
+const WEICH = ["summen", "brummen", "mümmeln", "schnurren", "gleiten", "murmeln", "wiegen", "Hummel", "Wolle", "lallen", "Mond", "Nebel", "Lamm", "Biene", "Wellen", "Melodie", "Daunen", "Mama"];
+const ZWISCHEN = ["Ob sie wohl Angst hat?", "Das finde ich lustig!", "Wie würde ich das machen?", "Warum nur?", "Ich stelle mir das vor.", "Hat das jemand gesehen?", "Das glaube ich nicht!", "Was denkst du darüber?"];
+const ELF_OK = [["Grün", "Der Frosch", "sitzt im Teich", "ich höre ihn quaken", "Sommer"], ["Weiß", "Der Schnee", "fällt ganz leise", "ich baue einen Schneemann", "Winter"],
+  ["Gelb", "Die Sonne", "scheint am Himmel", "ich spiele im Garten", "Freude"], ["Rot", "Der Apfel", "hängt am Baum", "ich esse ihn gern", "Lecker"],
+  ["Blau", "Das Meer", "rauscht am Strand", "ich baue eine Burg", "Ferien"], ["Braun", "Der Hund", "rennt im Park", "ich werfe den Ball", "Glück"]];
+
+/* ================= 문제 만들기 ================= */
+// 문제 형식: {kind:'choice', html, ko, opts, ans, ex, log} | {kind:'syl', parts, single, pattern/ans, ...} | {kind:'label', lines, letters, ...}
+function choice(html, ko, correct, wrongs, ex, log) {
+  const opts = shuffle([correct, ...shuffle(wrongs.filter(w => w !== correct)).slice(0, 3)]);
+  return { kind: "choice", html, ko, opts, ans: opts.indexOf(correct), ex, log };
+}
+function strophe(pat) { // pat 예 "abab" → 줄 배열, 키 배열
+  const ks = shuffle(KEYS).slice(0, new Set(pat).size); const used = {}; const map = {};
+  [...new Set(pat)].forEach((c, i) => { map[c] = shuffle(LINES[ks[i]]); used[c] = 0; });
+  const lines = [...pat].map(c => map[c][used[c]++]);
+  return { lines, keys: [...pat].map(c => ks[[...new Set(pat)].indexOf(c)]) };
+}
+const poemHTML = strs => `<div class="poem">${strs.map(s => s.map(l => `<div>${esc(l)}</div>`).join("")).join('<div class="gap"></div>')}</div>`;
+const FORMS = [["aabb", "Paarreim"], ["abab", "Kreuzreim"], ["abba", "umarmender Reim"]];
+
+const TERMS = [
+  ["Eine Zeile in einem Gedicht heißt …", "Vers", ["Strophe", "Reim", "Satz", "Titel"], "시의 한 줄 = Vers"],
+  ["Mehrere Verse zusammen (ein Absatz) heißen …", "Strophe", ["Vers", "Reim", "Kapitel", "Silbe"], "여러 줄 덩어리 = Strophe(연)"],
+  ["Woran erkennt man eine neue Strophe?", "an einer Leerzeile", ["an einem Komma", "an einem Reim", "an einer Überschrift"], "빈 줄이 있으면 새 연"],
+  ["Gedichte gehören zur Gattung …", "Lyrik", ["Epik", "Dramatik", "Sachtext"], "시 = Lyrik, 이야기 = Epik, 연극 = Dramatik"],
+  ["Geschichten und Märchen gehören zur Gattung …", "Epik", ["Lyrik", "Dramatik", "Grammatik"], "이야기 = Epik"],
+  ["Reimwörter am Ende der Verse nennt man …", "Endreime", ["Anfangsreime", "Strophen", "Silben"], "줄 끝의 운 = Endreim"],
+  ["Wer ein Gedicht schreibt, ist ein …", "Dichter", ["Erzähler", "Schauspieler", "Reporter"], "시인 = Dichter(in)"],
+  ["Ein Gedicht in Strophen hat meistens …", "mehrere Verse pro Strophe", ["nur ein Wort", "keine Zeilen", "nur Sätze ohne Ende"], ""],
+  ["Die Überschrift eines Gedichts heißt auch …", "Titel", ["Vers", "Reim", "Strophe"], "제목 = Titel/Überschrift"],
+  ["Ein Gedicht vortragen heißt …", "es vorlesen oder aufsagen", ["es abschreiben", "es malen", "es übersetzen"], "vortragen = 낭독하다"],
+  ["Ein Gedicht auswendig lernen heißt …", "es ohne Blatt aufsagen können", ["es schön abschreiben", "es laut singen", "es kurz zusammenfassen"], "auswendig = 외워서"]
+];
+const RTERMS = [
+  ["Zwei Wörter reimen sich, wenn sie … gleich klingen.", "vom letzten betonten Vokal an", ["am Anfang", "nur im ersten Buchstaben", "in der Mitte"], "마지막 강세 모음부터 끝까지 소리가 같으면 운"],
+  ["Ob sich Wörter reimen, prüft man am besten …", "durch lautes Lesen", ["mit dem Lineal", "durch Zählen der Buchstaben", "im Wörterbuch"], "소리로 확인!"],
+  ["Ein Reimlexikon ist …", "eine Liste mit Wörtern, die sich reimen", ["ein Buch mit Märchen", "eine Liste mit Verben", "ein Gedicht ohne Reim"], "Reimlexikon = 운 사전"]
+];
+const FTERMS = [
+  ["Verse, die sich reimen, bekommen …", "den gleichen Kleinbuchstaben", ["eine Zahl", "einen Großbuchstaben", "eine Farbe"], "운이 같으면 같은 소문자 a, b …"],
+  ["a a b b heißt …", "Paarreim", ["Kreuzreim", "umarmender Reim", "kein Reim"], "aabb = Paarreim(짝운)"],
+  ["a b a b heißt …", "Kreuzreim", ["Paarreim", "umarmender Reim", "Endreim"], "abab = Kreuzreim(교차운)"],
+  ["a b b a heißt …", "umarmender Reim", ["Kreuzreim", "Paarreim", "Doppelreim"], "abba = umarmender Reim(포옹운)"],
+  ["Beim Kreuzreim reimen sich …", "Vers 1 und 3, Vers 2 und 4", ["Vers 1 und 2, Vers 3 und 4", "Vers 1 und 4, Vers 2 und 3", "alle Verse"], ""],
+  ["Beim Paarreim reimen sich …", "Vers 1 und 2, Vers 3 und 4", ["Vers 1 und 3, Vers 2 und 4", "Vers 1 und 4, Vers 2 und 3", "kein Vers"], ""],
+  ["Beim umarmenden Reim reimen sich …", "Vers 1 und 4, Vers 2 und 3", ["Vers 1 und 2, Vers 3 und 4", "Vers 1 und 3, Vers 2 und 4", "nur Vers 1"], ""],
+  ["Die regelmäßige Abfolge von Endreimen heißt …", "Reimform", ["Versmaß", "Strophe", "Überschrift"], "Reimform = 운 형식"]
+];
+const MTERMS = [
+  ["Die regelmäßige Abfolge von betonten und unbetonten Silben heißt …", "Versmaß (Metrum)", ["Reimform", "Strophe", "Rhythmusgruppe"], "Versmaß/Metrum = 박자"],
+  ["Eine betonte Silbe kennzeichnet man mit …", "X́", ["x", "|", "→"], "세게 = X́, 약하게 = x"],
+  ["Eine unbetonte Silbe kennzeichnet man mit …", "x", ["X́", "||", "▲"], ""],
+  ["Wie findet man betonte Silben?", "laut lesen und klatschen", ["Buchstaben zählen", "leise abschreiben", "Wörter unterstreichen"], "읽으면서 손뼉"],
+  ["x X́ x X́ – wie beginnt dieser Vers?", "mit einer unbetonten Silbe", ["mit einer betonten Silbe", "mit einem Reim", "mit einer Pause"], ""]
+];
+const VTERMS = [
+  ["Im Vortrag bedeutet | …", "eine kurze Pause", ["eine lange Pause", "laut sprechen", "schneller sprechen"], "| 짧게 쉬기"],
+  ["Im Vortrag bedeutet || …", "eine längere Pause", ["eine kurze Pause", "leiser werden", "betonen"], "|| 길게 쉬기"],
+  ["Wörter, die man besonders betonen will, …", "unterstreicht man", ["streicht man durch", "lässt man weg", "schreibt man klein"], "밑줄 = 강조"],
+  ["Ein Pfeil nach rechts (→) über dem Text bedeutet …", "schneller sprechen", ["langsamer sprechen", "Pause machen", "flüstern"], "→ 빠르게, ← 느리게"],
+  ["Ein Dreieck über dem Wort zeigt …", "die Lautstärke (lauter/leiser)", ["die Pause", "den Reim", "die Strophe"], "삼각형 = 소리 크기"],
+  ["Spickzettelhilfe: Auf den Zettel schreibt man nur …", "Versanfänge oder Reimwörter", ["das ganze Gedicht", "die Überschrift", "gar nichts"], "쪽지에는 줄 첫 단어나 운 단어만"],
+  ["«Der Trick mit dem Aufnehmen» heißt: …", "Gedicht aufnehmen und immer wieder anhören", ["Gedicht abmalen", "Gedicht verstecken", "Gedicht schnell lesen"], "녹음해서 반복해 듣기"],
+  ["«Gesten zum Gedicht» heißt: …", "zu jedem Vers eine Geste machen", ["nur still lesen", "Gedicht singen", "Wörter zählen"], "줄마다 몸짓 하나"],
+  ["Was macht man vor dem Vortrag zuerst?", "Gedicht mehrmals leise und laut lesen", ["sofort vortragen", "Bilder malen", "Reime zählen"], ""]
+];
+const METHODS = [
+  ["Man behält das Muster eines Gedichts, wechselt aber das Thema (z. B. Wühlmaus → Pizza).", "Parallelgedicht"],
+  ["Man schreibt eigene Fragen oder Gedanken zwischen die Verse eines Gedichts.", "Zwischenrede"],
+  ["Inhalt und Klang passen zusammen: harte Laute für einen Specht, weiche für eine Hummel.", "Klanggedicht"],
+  ["Man sucht Wörter mit der gleichen Endung (-appen, -eifen, -ogen) und dichtet damit.", "Dichten mit Reimlexikon"],
+  ["11 Wörter in 5 Zeilen: 1 – 2 – 3 – 4 – 1.", "Elfchen"],
+  ["Ein Gedicht aus Fantasiewörtern und Lauten, z. B. «ottos mops» oder «Gruselett».", "Lautgedicht"]
+];
+const METHOD_NAMES = METHODS.map(m => m[1]);
+
+const GEN = {
+  1: [ // Vers & Strophe
+    () => { const t = pick(TERMS); return choice(t[0], "알맞은 말을 고르세요", t[1], t[2], t[3] || t[1], t[0] + " → " + t[1]); },
+    d => { const ns = ri(1, d + 1); const strs = []; for (let i = 0; i < ns; i++) strs.push(strophe(pick(["aabb", "abab", "abba", "aa", "aab", "abab"])).lines.slice(0, ri(2, 4)));
+      const verses = strs.flat().length; const askV = Math.random() < .5; const ans = askV ? verses : ns;
+      return choice(poemHTML(strs) + `<div style="margin-top:8px;font-weight:700">Wie viele ${askV ? "Verse" : "Strophen"}?</div>`, askV ? "줄(Vers)이 모두 몇 개? 빈 줄은 세지 않아요" : "연(Strophe)이 몇 개? 빈 줄로 나뉜 덩어리를 세요",
+        String(ans), [ans - 1, ans + 1, ans + 2, ans - 2].filter(x => x > 0).map(String), `${verses} Verse · ${ns} Strophe(n)`, `Zählen: ${verses} Verse, ${ns} Strophen`); },
+    d => { const ns = ri(2, 3); const strs = []; for (let i = 0; i < ns; i++) strs.push(strophe(pick(["aabb", "abab", "abba"])).lines.slice(0, ri(2, 4)));
+      const k = ri(1, ns); const n = strs[k - 1].length;
+      return choice(poemHTML(strs) + `<div style="margin-top:8px;font-weight:700">Wie viele Verse hat Strophe ${k}?</div>`, `${k}번째 연은 몇 줄?`, String(n), ["1", "2", "3", "4", "5"], `Strophe ${k} hat ${n} Verse.`, `Strophe ${k}: ${n} Verse`); },
+    () => { const s = strophe(pick(["aabb", "abab"])).lines; const k = ri(1, 4);
+      return choice(poemHTML([s]) + `<div style="margin-top:8px;font-weight:700">Wie lautet Vers ${k}?</div>`, `${k}번째 줄(Vers)은?`, s[k - 1], s.filter((_, i) => i !== k - 1), "Vers = Zeile", `Vers ${k}`); }
+  ],
+  2: [ // Reim
+    () => { const yes = Math.random() < .5; let a, b; if (yes) [a, b] = shuffle(pick(GROUPS)).slice(0, 2); else [a, b] = shuffle(pick(NEAR));
+      return { ...choice(`${a} – ${b}`, "운이 맞나요? 소리 내어 읽어 보세요", yes ? "Ja, das reimt sich ✅" : "Nein, kein Reim ❌", [yes ? "Nein, kein Reim ❌" : "Ja, das reimt sich ✅"], yes ? `세게 읽는 모음부터 끝소리가 같아요` : `끝소리가 달라요`, `${a} – ${b}`), say: `${a}, ${b}` }; },
+    () => { const g = pick(GROUPS); const [w, r] = shuffle(g).slice(0, 2); const others = shuffle(GROUPS.filter(x => x !== g)).slice(0, 3).map(x => pick(x));
+      return choice(`Was reimt sich auf <b>${w}</b>?`, `«${w}»와 운이 맞는 단어`, r, others, `운 가족: ${g.join(", ")}`, `Reim auf ${w} → ${r}`); },
+    () => { const g = pick(GROUPS); const three = shuffle(g).slice(0, 3); const odd = pick(pick(GROUPS.filter(x => x !== g)));
+      const opts = shuffle([...three, odd]); return { kind: "choice", html: `Welches Wort reimt sich <b>nicht</b>?`, ko: "운이 안 맞는 단어 하나(Außenseiter) 찾기", opts, ans: opts.indexOf(odd), ex: `${three.join(", ")} reimen sich · ${odd} nicht`, log: `Außenseiter: ${odd}` }; },
+    () => { const k = pick(KEYS); const [l1, l2] = shuffle(LINES[k]).slice(0, 2); const w = endWord(l2); const rest = l2.slice(0, l2.length - w.length);
+      const wrongs = shuffle(KEYS.filter(x => x !== k)).slice(0, 3).map(x => endWord(pick(LINES[x])));
+      return choice(`<div class="poem"><div>${esc(l1)}</div><div>${esc(rest)}<b>___</b></div></div>`, "빈칸에 들어갈 운 맞는 단어", w, wrongs, `${endWord(l1)} – ${w}`, `Lücke: ${w}`); },
+    () => { const g = pick(GROUPS); const [a, b] = shuffle(g).slice(0, 2); const good = `${a} – ${b}`;
+      const wrongs = shuffle(NEAR).slice(0, 3).map(p => `${p[0]} – ${p[1]}`);
+      return choice(`Welches Paar reimt sich?`, "운이 맞는 짝 고르기", good, wrongs, good, `Paar: ${good}`); },
+    () => { const t = pick(RTERMS); return choice(t[0], "규칙 문제", t[1], t[2], t[3], t[0]); }
+  ],
+  3: [ // Reimform
+    () => { const [pat, name] = pick(FORMS); const s = strophe(pat).lines;
+      return choice(poemHTML([s]) + `<div style="margin-top:8px;font-weight:700">Welche Reimform?</div>`, "줄 끝 단어에 a/b를 붙여 보고 고르세요", name, FORMS.map(f => f[1]).concat(["kein Reim"]), `${[...pat].join(" ")} → ${name}`, `${s.map(endWord).join("/")} → ${name}`); },
+    () => { const [pat] = pick(FORMS); const s = strophe(pat).lines; return { kind: "label", lines: s, letters: pat, ko: "줄마다 글자 버튼을 눌러 a/b를 붙이세요 (첫 줄은 a)", log: `Buchstaben: ${pat}` }; },
+    () => { const [pat] = pick(FORMS); const s = strophe(pat).lines; const partner = pat.indexOf("a", 1);
+      return choice(poemHTML([s]) + `<div style="margin-top:8px;font-weight:700">Welcher Vers reimt sich auf Vers 1?</div>`, "1번째 줄과 운이 맞는 줄", `Vers ${partner + 1}`, ["Vers 2", "Vers 3", "Vers 4"], `${endWord(s[0])} – ${endWord(s[partner])}`, `Partner Vers ${partner + 1}`); },
+    () => { const [pat, name] = pick(FORMS); const s = strophe(pat); const ends = s.lines.map(endWord);
+      return choice(ends.map(e => `<div>… ${e}</div>`).join(""), "끝 단어만 보고 운 형식 맞히기", name, FORMS.map(f => f[1]), `${[...pat].join(" ")}`, `${ends.join("/")} → ${name}`); },
+    () => { const [pat, name] = pick(FORMS); const st = strophe(pat); const s = st.lines; const want = s[3];
+      const others = shuffle(KEYS.filter(x => !st.keys.includes(x))).slice(0, 3).map(x => pick(LINES[x]));
+      return choice(`<div class="poem">${s.slice(0, 3).map(l => `<div>${esc(l)}</div>`).join("")}<div><b>???</b></div></div><div style="margin-top:8px;font-weight:700">Ergänze Vers 4 → ${name}</div>`,
+        `4번째 줄을 골라 ${name}(${[...pat].join("")})를 완성하세요`, want, others, `${[...pat].join(" ")}`, `Vers 4 für ${name}`); },
+    () => { const t = pick(FTERMS); return choice(t[0], "규칙 문제", t[1], t[2], t[3] || t[1], t[0]); }
+  ],
+  4: [ // Metrum
+    () => { const [w, s] = pick(STRESS); return { kind: "syl", parts: w.split("|"), single: s, ko: "세게 읽는(betont) 음절 하나를 누르세요", say: w.replace(/\|/g, ""), log: `Betonung ${w}` }; },
+    () => { const [l, p] = pick(METRUM); return { kind: "syl", parts: l.replace(/,/g, "").split(/[ |]/), pattern: p, ko: "읽으면서 손뼉 치는 음절을 모두 누르고 «확인»", say: l.replace(/\|/g, ""), log: `Metrum ${l.replace(/\|/g, "")}` }; },
+    () => { const [l, p] = pick(METRUM); const n = [...p].filter(c => c === "X").length;
+      return { ...choice(`«${l.replace(/\|/g, "")}»<div style="margin-top:8px;font-weight:700">Wie viele Betonungen?</div>`, "손뼉이 몇 번? (🔊 눌러 들어 보기)", String(n), ["2", "3", "4", "5"], `${[...p].map(c => c === "X" ? "X́" : "x").join(" ")}`, `Betonungen: ${n}`), say: l.replace(/\|/g, "") }; },
+    () => { const [l, p] = pick(METRUM); const fake = [p.replace(/x/g, "#").replace(/X/g, "x").replace(/#/g, "X"), "x".repeat(p.length), "X".repeat(p.length)];
+      const m = s => [...s].map(c => c === "X" ? "X́" : "x").join(" ");
+      return { ...choice(`«${l.replace(/\|/g, "")}»`, "이 줄의 박자 무늬는?", m(p), fake.map(m), m(p), `Muster ${p}`), say: l.replace(/\|/g, "") }; },
+    () => { const t = pick(MTERMS); return choice(t[0], "규칙 문제", t[1], t[2], t[3] || t[1], t[0]); }
+  ],
+  5: [ // 시 짓기 방법 · 낭독
+    () => { const [desc, name] = pick(METHODS); return choice(desc, "어떤 시 짓기 방법일까요?", name, METHOD_NAMES, name, `Methode: ${name}`); },
+    () => { const hard = Math.random() < .5; const w = pick(hard ? HART : WEICH);
+      return { ...choice(`<b>${w}</b>`, "딱딱한 소리(p t k)? 부드러운 소리(m n l b d g)?", hard ? "hart 🪨" : "weich 🧸", [hard ? "weich 🧸" : "hart 🪨"], hard ? "p, t, k 소리가 많아요" : "m, n, l, b, d, g 소리가 많아요", `${w}: ${hard ? "hart" : "weich"}`), say: w }; },
+    () => { const e = pick(ELF_OK).slice(); const ok = Math.random() < .5;
+      if (!ok) { const i = ri(1, 3); e[i] = e[i] + pick([" heute", " sehr", " und"]); }
+      return choice(`<div class="poem">${e.map(l => `<div>${esc(l)}</div>`).join("")}</div><div style="margin-top:8px;font-weight:700">Ist das ein richtiges Elfchen?</div>`,
+        "줄마다 단어 수: 1-2-3-4-1 인가요?", ok ? "Ja ✅" : "Nein ❌", [ok ? "Nein ❌" : "Ja ✅"], e.map(l => l.split(" ").length).join("-"), `Elfchen ${ok}`); },
+    () => { const t = pick(VTERMS); return choice(t[0], "낭독·외우기 규칙", t[1], t[2], t[3] || t[1], t[0]); },
+    () => { const s = strophe(pick(["aabb", "abab"])).lines; const z = pick(ZWISCHEN); const pos = ri(1, 4); const all = s.slice(); all.splice(pos, 0, z);
+      return choice(`<div class="poem">${all.map(l => `<div>${esc(l)}</div>`).join("")}</div><div style="margin-top:8px;font-weight:700">Welche Zeile ist die Zwischenrede?</div>`,
+        "원래 시 사이에 끼워 넣은 «내 말» 줄은?", z, s, "Zwischenrede = eigene Frage/Gedanke zwischen den Versen", `Zwischenrede: ${z}`); }
+  ]
+};
+
+/* ================= 월드 ================= */
+const WORLDS = [
+  { id: 1, ico: "📜", nm: "Vers & Strophe", ko: "줄과 연", col: "linear-gradient(135deg,#f59e0b,#d97706)",
+    hint: "한 줄 = <b>Vers</b>(시행) · 빈 줄로 나뉜 덩어리 = <b>Strophe</b>(연). 줄 수를 셀 때 빈 줄은 세지 않아요. 시 = Lyrik, 이야기 = Epik, 연극 = Dramatik." },
+  { id: 2, ico: "🔔", nm: "Reim", ko: "운 맞추기", col: "linear-gradient(135deg,#ec4899,#be185d)",
+    hint: "<b>마지막으로 세게 읽는 모음부터 끝까지</b> 소리가 같으면 운이 맞아요. Hase–Nase(ase) ✅, Haus–Hose ❌. 글자보다 <b>소리</b>! 소리 내어 읽어 보세요." },
+  { id: 3, ico: "🔀", nm: "Reimform", ko: "운 형식", col: "linear-gradient(135deg,#8b5cf6,#6d28d9)",
+    hint: "운이 같은 줄에 같은 소문자. 첫 줄은 항상 a. <b>aabb</b> = Paarreim(짝운) · <b>abab</b> = Kreuzreim(교차운) · <b>abba</b> = umarmender Reim(포옹운)." },
+  { id: 4, ico: "👏", nm: "Metrum", ko: "박자·강세", col: "linear-gradient(135deg,#0ea5e9,#0369a1)",
+    hint: "세게 읽는 음절 = <b>X́</b>, 약하게 = <b>x</b>. 소리 내어 읽으면서 세게 읽는 곳에 손뼉! 단어 강세 예: <b>HA</b>-se, Ba-<b>NA</b>-ne, E-le-<b>FANT</b>." },
+  { id: 5, ico: "✏️", nm: "Dichten & Vortrag", ko: "시 짓기 방법·낭독", col: "linear-gradient(135deg,#22c55e,#15803d)",
+    hint: "Parallelgedicht = 틀 그대로 주제만 바꾸기 · Zwischenrede = 줄 사이에 내 말 · Klanggedicht = 소리와 내용 맞추기(p t k 딱딱 / m n l 부드럽게) · Elfchen = 1-2-3-4-1 단어. 낭독: | 짧게 쉼, || 길게 쉼, 밑줄 = 강조, → 빠르게." },
+  { id: 6, ico: "🐉", nm: "Boss-Kampf", ko: "보스전 · 전부 섞기", col: "linear-gradient(135deg,#1f2937,#7f1d1d)", hint: "다섯 세계 규칙이 다 섞여 나와요. 시간 제한 있어요!" }
+];
+const LEVELS = [
+  { n: "Stufe 1 · leicht", q: 8, d: 1, t: 0 }, { n: "Stufe 2 · mittel", q: 10, d: 2, t: 0 }, { n: "Stufe 3 · schwer ⏱", q: 12, d: 3, t: 25 }
+];
+const RANKS = [[0, "🐣 Reim-Küken"], [300, "📝 Vers-Lehrling"], [900, "🎵 Strophen-Profi"], [2000, "🔔 Reim-Meister"], [4000, "👑 Dichter-König"], [8000, "🐉 Gedicht-Drache"]];
+const BADGES = [
+  ["first", "🎉 첫 판 완료"], ["combo5", "🔥 5연속 정답"], ["combo10", "💥 10연속 정답"], ["perfect", "💯 실수 0 클리어"], ["w1", "📜 줄과 연 마스터"], ["w2", "🔔 운 마스터"],
+  ["w3", "🔀 운 형식 마스터"], ["w4", "👏 박자 마스터"], ["w5", "✏️ 시 짓기 마스터"], ["boss", "🐉 보스 격파"], ["q100", "💪 100문제"], ["q500", "🏆 500문제"]
+];
+const starOf = (w, l) => S.stars[`${w}-${l}`] || 0;
+const starsTxt = n => "★".repeat(n) + "☆".repeat(3 - n);
+function rank() { let r = RANKS[0][1]; for (const [x, n] of RANKS) if (S.xp >= x) r = n; return r; }
+function hdr() { $("rank").textContent = rank(); $("xp").textContent = `⭐ ${S.xp} XP`; $("mute").textContent = S.mute ? "🔇" : "🔊"; }
+$("mute").onclick = () => { S.mute = !S.mute; save(); hdr(); };
+function giveBadge(k) { if (S.badges[k]) return; S.badges[k] = today(); save(); popText(BADGES.find(b => b[0] === k)[1]); }
+const bossOpen = () => [1, 2, 3, 4, 5].every(w => starOf(w, 0) > 0);
+
+/* ================= 화면: 지도 ================= */
+function home() {
+  hdr();
+  const totalStars = Object.values(S.stars).reduce((a, b) => a + b, 0);
+  const L = S.log[today()] || { solved: 0, correct: 0 };
+  $("app").innerHTML = `<h1>🗺 Reim-Abenteuer</h1><p class="sub">교과서 9단원 시 규칙 5개 게임 · 오늘 ${L.solved}문제(정답 ${L.correct}) · 별 ${totalStars}/48</p>
+    <div class="worlds">${WORLDS.map(w => { const lock = w.id === 6 && !bossOpen(); const st = w.id === 6 ? (S.stars["6-0"] || 0) : [0, 1, 2].reduce((a, l) => a + starOf(w.id, l), 0);
+      return `<div class="world ${lock ? "locked" : ""}" style="background:${w.col}" data-w="${w.id}"><div class="ico">${lock ? "🔒" : w.ico}</div><div class="nm">${w.nm}</div><div class="ko">${w.ko}${lock ? " · 1~5 세계 Stufe 1 깨면 열려요" : ""}</div>
+      <div class="st">${w.id === 6 ? starsTxt(st) : `★ ${st}/9`}</div></div>`; }).join("")}</div>
+    <div class="card" style="margin-top:14px"><b>🏅 배지</b><div class="badges" style="margin-top:8px">${BADGES.map(b => `<span class="badge ${S.badges[b[0]] ? "" : "off"}">${b[1]}</span>`).join("")}</div>
+    <div class="muted" style="margin-top:8px">💡 엄마용: 문제마다 «💡 한국어 도움» 버튼이 있어요. 규칙 원문·번역은 PDF로 따로 저장해 두었어요.</div></div>`;
+  document.querySelectorAll(".world").forEach(el => el.onclick = () => { const w = +el.dataset.w; if (w === 6) { if (bossOpen()) start(6, 0); else popText("🔒"); } else world(w); });
+}
+function world(w) {
+  const W = WORLDS[w - 1];
+  $("app").innerHTML = `<h1>${W.ico} ${W.nm}</h1><p class="sub">${W.ko}</p>
+    <div class="card"><div class="hint" style="display:block">${W.hint}</div><div style="margin-top:12px">
+    ${LEVELS.map((L, i) => { const lock = i > 0 && starOf(w, i - 1) === 0; return `<div class="lv ${lock ? "locked" : ""}" data-l="${i}"><span class="n">${lock ? "🔒 " : ""}${L.n} · ${L.q}문제</span><span class="s">${starsTxt(starOf(w, i))}</span></div>`; }).join("")}
+    <div class="lv" data-l="e"><span class="n">♾ Endlos-Training · 끝없이 (하트 3개)</span><span class="s">최고 ${S.best[w] || 0}</span></div></div>
+    <button class="btn gray full" id="back">← Karte</button></div>`;
+  document.querySelectorAll(".lv").forEach(el => el.onclick = () => { if (el.classList.contains("locked")) return; const l = el.dataset.l; start(w, l === "e" ? "e" : +l); });
+  $("back").onclick = home;
+}
+
+/* ================= 게임 진행 ================= */
+let G = null, TT = null;
+function start(w, l) {
+  const endless = l === "e"; const boss = w === 6;
+  const L = boss ? { q: 15, d: 3, t: 20 } : endless ? { q: 9999, d: 2, t: 0 } : LEVELS[l];
+  G = { w, l, endless, boss, L, i: 0, hearts: 3, combo: 0, maxCombo: 0, errors: 0, score: 0, xp: 0, recent: [] };
+  nextQ();
+}
+function genQ() {
+  const w = G.boss ? ri(1, 5) : G.w; const gens = GEN[w];
+  for (let k = 0; k < 8; k++) { const q = pick(gens)(G.L.d); const sig = q.log; if (!G.recent.includes(sig)) { G.recent.push(sig); if (G.recent.length > 12) G.recent.shift(); q.world = w; return q; } }
+  const q = pick(gens)(G.L.d); q.world = w; return q;
+}
+function hud() {
+  const prog = G.endless ? "" : `<div class="bar"><div style="width:${G.i / G.L.q * 100}%"></div></div>`;
+  return `<div class="hud"><span class="hearts">${"❤️".repeat(G.hearts)}${"🤍".repeat(3 - G.hearts)}</span><span class="grow"></span>
+    <span class="combo">${G.combo >= 3 ? `🔥 x${G.combo}` : ""}</span><span>${G.endless ? `✅ ${G.score}` : `${Math.min(G.i + 1, G.L.q)}/${G.L.q}`}</span></div>${prog}${G.L.t ? `<div class="timer"><div id="tbar"></div></div>` : ""}`;
+}
+function nextQ() {
+  clearInterval(TT);
+  if (!G.endless && G.i >= G.L.q) return finish(true);
+  const q = genQ(); G.q = q; G.done = false;
+  const W = WORLDS[q.world - 1];
+  let body = "";
+  if (q.kind === "choice") body = `<div class="q">${q.html}</div><div class="qko">${q.ko}</div><div class="choices">${q.opts.map((o, i) => `<button data-i="${i}">${esc(o)}</button>`).join("")}</div>`;
+  else if (q.kind === "syl") body = `<div class="q">${q.parts.map((p, i) => `<span class="syl" data-i="${i}">${esc(p)}</span>`).join("")}</div><div class="qko">${q.ko}</div>${q.pattern ? `<div class="row"><button class="btn green" id="chk">확인 ✔</button></div>` : ""}`;
+  else if (q.kind === "label") body = `<div class="q">${q.lines.map((l, i) => `<div class="lrow"><span>${esc(l)}</span><button class="lbtn" data-i="${i}">${i === 0 ? "a" : "?"}</button></div>`).join("")}</div><div class="qko">${q.ko}</div><div class="row"><button class="btn green" id="chk">확인 ✔</button></div>`;
+  $("app").innerHTML = `<div class="card" style="margin-top:12px">${hud()}${body}
+    <div class="row"><button class="btn gray" id="hintB" style="font-size:14px;padding:8px 12px">💡 한국어 도움</button>${q.say ? `<button class="btn blue" id="sayB" style="font-size:14px;padding:8px 12px">🔊 듣기</button>` : ""}<button class="btn gray" id="quit" style="font-size:14px;padding:8px 12px">✖ 그만</button></div>
+    <div class="hint" id="hint">${W.hint}</div><div class="fb" id="fb"></div><div id="nx"></div></div>`;
+  $("hintB").onclick = () => { $("hint").style.display = "block"; };
+  if (q.say) $("sayB").onclick = () => speak(q.say, .75);
+  $("quit").onclick = () => { clearInterval(TT); G.endless ? finish(false) : (G.boss ? home() : world(G.w)); };
+  if (q.kind === "choice") document.querySelectorAll(".choices button").forEach(b => b.onclick = () => {
+    if (G.done) return; const ok = +b.dataset.i === q.ans; b.classList.add(ok ? "ok" : "bad"); document.querySelectorAll(".choices button")[q.ans].classList.add("ok"); answer(ok, q.ex); });
+  if (q.kind === "syl") {
+    const sy = document.querySelectorAll(".syl");
+    if (q.pattern == null) sy.forEach(b => b.onclick = () => { if (G.done) return; const ok = +b.dataset.i === q.single; b.classList.add(ok ? "ok" : "bad"); sy[q.single].classList.add("ok");
+      answer(ok, q.parts.map((p, i) => i === q.single ? `<b>${p.toUpperCase()}</b>` : p).join("-")); speak(q.say); });
+    else { sy.forEach(b => b.onclick = () => { if (!G.done) b.classList.toggle("on"); });
+      $("chk").onclick = () => { if (G.done) return; let ok = true; sy.forEach((b, i) => { const want = q.pattern[i] === "X", got = b.classList.contains("on"); if (want !== got) ok = false; b.classList.remove("on"); b.classList.add(want === got ? "ok" : "bad"); });
+        answer(ok, [...q.pattern].map(c => c === "X" ? "X́" : "x").join(" ")); }; }
+  }
+  if (q.kind === "label") {
+    const bs = document.querySelectorAll(".lbtn"); const cyc = ["?", "a", "b", "c"];
+    bs.forEach((b, i) => { if (i > 0) b.onclick = () => { if (G.done) return; b.textContent = cyc[(cyc.indexOf(b.textContent) + 1) % cyc.length]; }; });
+    $("chk").onclick = () => { if (G.done) return; let ok = true; bs.forEach((b, i) => { const r = b.textContent === q.letters[i]; if (!r) ok = false; b.classList.add(r ? "ok" : "bad"); b.textContent = q.letters[i]; });
+      const name = (FORMS.find(f => f[0] === q.letters) || [, ""])[1]; answer(ok, `${[...q.letters].join(" ")} ${name ? "→ " + name : ""}`); };
+  }
+  if (G.L.t) { const t0 = Date.now(); TT = setInterval(() => { const left = 1 - (Date.now() - t0) / (G.L.t * 1000); const tb = $("tbar"); if (tb) tb.style.width = Math.max(0, left * 100) + "%";
+    if (left <= 0) { clearInterval(TT); if (!G.done) answer(false, "⏰ Zeit ist um! 시간 끝"); } }, 100); }
+}
+function answer(ok, ex) {
+  G.done = true; clearInterval(TT); beep(ok);
+  const k = today(); const L = S.log[k] || (S.log[k] = { solved: 0, correct: 0, wrong: [] });
+  L.solved++; S.total++; if (ok) { L.correct++; S.right++; } else if (L.wrong.length < 60) L.wrong.push(G.q.log);
+  if (ok) { G.combo++; G.score++; G.maxCombo = Math.max(G.maxCombo, G.combo); const mult = G.combo >= 6 ? 3 : G.combo >= 3 ? 2 : 1; const gain = 10 * mult * (G.boss ? 2 : 1); G.xp += gain; S.xp += gain;
+    if (G.combo === 3 || G.combo === 6 || G.combo % 10 === 0) popText(`🔥 ${G.combo} Combo!`); else popText(pick(["Super!", "Toll!", "Klasse!", "Prima!", "Stark!", "Genau!"]));
+    if (G.combo >= 5) giveBadge("combo5"); if (G.combo >= 10) giveBadge("combo10"); }
+  else { G.combo = 0; G.errors++; G.hearts--; }
+  if (S.total >= 100) giveBadge("q100"); if (S.total >= 500) giveBadge("q500");
+  save(); hdr();
+  const fb = $("fb"); fb.className = "fb " + (ok ? "ok" : "bad"); fb.innerHTML = (ok ? `✅ Richtig! +${10 * (G.combo >= 6 ? 3 : G.combo >= 3 ? 2 : 1) * (G.boss ? 2 : 1)} XP<br>` : "❌ Leider falsch.<br>") + `<span style="font-weight:400">${ex}</span>`;
+  if (!ok) $("hint").style.display = "block";
+  G.i++;
+  if (G.hearts <= 0) { $("nx").innerHTML = `<button class="btn full" id="go">💔 결과 보기</button>`; $("go").onclick = () => finish(false); return; }
+  $("nx").innerHTML = `<button class="btn green full" id="go">Weiter ➡️</button>`; $("go").onclick = nextQ;
+}
+function finish(cleared) {
+  clearInterval(TT);
+  let stars = 0, msg = "";
+  if (G.endless) { if (G.score > (S.best[G.w] || 0)) { S.best[G.w] = G.score; msg = "🆕 Neuer Rekord! 새 기록!"; } }
+  else if (cleared) { stars = G.errors === 0 ? 3 : G.errors === 1 ? 2 : 1; const key = `${G.w}-${G.boss ? 0 : G.l}`; if (stars > (S.stars[key] || 0)) S.stars[key] = stars;
+    giveBadge("first"); if (G.errors === 0) giveBadge("perfect"); if (G.boss) giveBadge("boss"); else if ([0, 1, 2].every(l => starOf(G.w, l) > 0)) giveBadge("w" + G.w);
+    const bonus = stars * 20; S.xp += bonus; G.xp += bonus; confetti(); }
+  save(); hdr();
+  $("app").innerHTML = `<div class="card center" style="margin-top:14px">
+    <div class="big">${G.endless ? "♾" : cleared ? (stars === 3 ? "🏆" : "🎉") : "💔"}</div>
+    <h2>${G.endless ? `Endlos: ${G.score} richtig` : cleared ? "Geschafft! 성공!" : "Noch mal! 다시 도전!"}</h2>
+    ${G.endless ? `<div>최고 기록 ${S.best[G.w] || 0} ${msg}</div>` : `<div style="font-size:34px;color:#f59e0b">${starsTxt(stars)}</div>`}
+    <div class="muted">+${G.xp} XP · 최고 콤보 ${G.maxCombo} · 실수 ${G.errors}</div>
+    <div class="row"><button class="btn green" id="again">🔁 다시</button>${!G.endless && cleared && !G.boss && G.l < 2 ? `<button class="btn" id="nextL">다음 단계 ➡️</button>` : ""}<button class="btn gray" id="map">🗺 지도</button></div></div>`;
+  $("again").onclick = () => start(G.w, G.endless ? "e" : G.l);
+  if ($("nextL")) $("nextL").onclick = () => start(G.w, G.l + 1);
+  $("map").onclick = () => G.boss ? home() : world(G.w);
+}
+home();
+</script>
+</body>
+</html>
