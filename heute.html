@@ -100,6 +100,7 @@ const DEFAULT = [
   { t: "🏃 쉬기 3분 — 물 마시기·점프 10번", m: 3, d: "몸 움직이고 다시 앉기" },
   { t: "✍️ 시 게임 한 판 (수요일 시 수업 대비)", m: 10, d: "Reim-Abenteuer · 별 3개 목표", link: "./deutsch-gedicht-spiel.html", lt: "게임", until: "2026-12-16" },
   { t: "📚 운 가족 카드 10장", m: 5, d: "안키 · 소리 내어 읽기", link: "./deutsch-5-anki.html?tag=Deutsch_Reimfamilien&label=운 가족", lt: "카드", until: "2026-12-16" },
+  { t: "🔁 같은 틀로 시 바꿔 쓰기 한 편", m: 10, d: "Parallelgedicht · 시험에 가장 많이 나와요", link: "./deutsch-gedicht.html#parallel", lt: "쓰기", until: "2026-12-16" },
   { t: "🏃 쉬기 3분 — 스트레칭", m: 3, d: "" },
   { t: "📘 수학 카드 10장", m: 10, d: "안키 개념 카드", link: "./mathe-5-anki.html", lt: "카드" },
   { t: "📗 영어 단어 10개", m: 10, d: "소리 내어 말하며 입력", link: "./englisch-5-anki.html", lt: "카드" },
@@ -109,6 +110,7 @@ const DEFAULT = [
 let S = { tasks: null, reward: "", days: {} };
 try { Object.assign(S, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) {}
 if (!S.tasks) S.tasks = JSON.parse(JSON.stringify(DEFAULT));
+if ((S.v || 1) < 2) { if (!S.tasks.some(x => /바꿔 쓰기/.test(x.t))) { const j = S.tasks.findIndex(x => /운 가족/.test(x.t)); S.tasks.splice(j < 0 ? S.tasks.length : j + 1, 0, { t: "🔁 같은 틀로 시 바꿔 쓰기 한 편", m: 10, d: "Parallelgedicht · 시험에 가장 많이 나와요", link: "./deutsch-gedicht.html#parallel", lt: "쓰기", until: "2026-12-16" }); } S.v = 2; }
 const save = () => localStorage.setItem(STORE, JSON.stringify(S));
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const visible = () => S.tasks.map((x, i) => ({ ...x, i })).filter(x => !x.until || today() <= x.until);

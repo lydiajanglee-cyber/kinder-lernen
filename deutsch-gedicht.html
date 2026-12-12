@@ -149,6 +149,18 @@ Ein gu-tes Tier</div>
     <details style="margin-top:12px;"><summary>📚 저장한 시 보기</summary><div id="saved"></div></details>
   </div>
 
+  <!-- 4b. 패러렐 -->
+  <div class="card" id="parallel">
+    <h2>🔁 Parallelgedicht · 같은 틀로 바꿔 쓰기 (시험에 가장 많이 나옴)</h2>
+    <p class="ko">시험에서는 시 한 편을 주고 «이 시와 <b>같은 틀</b>로 다른 주제의 시를 써라»가 자주 나와요. 지켜야 할 것: <b>① 줄 수·연 수 같게 ② 운 형식(aabb/abab) 같게 ③ 줄마다 손뼉 수 비슷하게 ④ 반복되는 틀 문장은 그대로</b>. 왼쪽 원래 시를 보고 오른쪽 칸에 한 줄씩 써 보세요.</p>
+    <select id="parSel" class="full"></select>
+    <div id="parInfo" class="rule"></div>
+    <div id="parBox"></div>
+    <div class="rule" style="border-color:#0d9488;background:#f0fdfa">🔎 <b>운 찾기:</b> <input id="rhIn" placeholder="단어 입력 (예: Hund)" style="font-size:16px;padding:6px;border:2px solid #99f6e4;border-radius:8px"> <span class="muted">→ 운 사전에서 같은 끝소리 단어를 찾아줘요</span><div class="words" id="rhOut"></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn orange" id="parChk" type="button">✅ 검사하기</button><button class="btn gray" id="parRead" type="button">🔊 읽어 주기</button><button class="btn" id="parSave" type="button">💾 저장</button></div>
+    <div id="parRes"></div>
+  </div>
+
   <!-- 5. 점검 -->
   <div class="card" id="check">
     <h2>✅ Checkliste · 다 쓰고 고치기 (Überarbeiten)</h2>
@@ -184,6 +196,7 @@ const PLAN = [
   ["월", "✏️ 과제 A (동물 4줄 시, 운 사전 사용) 한 편 쓰기"],
   ["화", "🎯 연습 ⑤ Metrum 손뼉 10문제"],
   ["화", "✏️ 과제 C 또는 D 한 편 + ✅ 점검표로 고쳐 쓰기"],
+  ["매일", "🔁 Parallelgedicht 한 편 (같은 틀로 바꿔 쓰기 · 시험에 가장 많이 나옴)"],
   ["화", "🔊 쓴 시를 엄마 앞에서 소리 내어 낭독 (세게 읽는 음절 손뼉)"]
 ];
 function renderPlan() {
@@ -443,6 +456,50 @@ document.getElementById("checkList").innerHTML = CHECK.map((c, i) => `<label><in
   `<button class="btn gray" id="chkReset" type="button">새 시 점검 시작(체크 지우기)</button>`;
 document.querySelectorAll("#checkList input").forEach(c => c.onchange = () => { st.check[c.dataset.i] = c.checked; save(); });
 document.getElementById("chkReset").onclick = () => { st.check = {}; save(); document.querySelectorAll("#checkList input").forEach(c => c.checked = false); };
+
+/* ---------- 4b. Parallelgedicht ---------- */
+const PAR = [
+  { t: "Die Katze", form: "Paarreim (aabb)", frame: "1줄: 동물이 어디서 무엇을 하나 · 2줄: 그 기분 · 3줄: 갑자기 무슨 일 · 4줄: 그래서 어떻게 됐나",
+    ideas: "Der Hund, Der Hamster, Das Pferd, Die Ente", lines: ["Die Katze liegt im Sonnenschein,", "sie schläft und träumt und ist allein.", "Da hört sie leise eine Maus –", "und schon ist ihre Ruhe aus."] },
+  { t: "Wenn ich ein Vogel wär", form: "Paarreim (aabb) · 틀 문장 «Wenn ich ein … wär» 그대로", frame: "1줄: Wenn ich ein ___ wär (틀 그대로) · 2줄: 그러면 어디로 · 3~4줄: 무엇을 할까",
+    ideas: "Fisch, Riese, Drache, Hase, Bär", lines: ["Wenn ich ein kleiner Vogel wär,", "dann flög ich übers weite Meer.", "Ich säße hoch im Apfelbaum", "und sänge dort von meinem Traum."] },
+  { t: "Ich mag den Winter", form: "Kreuzreim (abab) · 틀 «Ich mag …» 반복", frame: "1줄: Ich mag den ___, wenn … · 2줄: 그 계절의 물건 · 3줄: Ich mag … · 4줄: 마무리",
+    ideas: "Sommer, Herbst, Frühling, meinen Geburtstag", lines: ["Ich mag den Winter, wenn es schneit,", "den Schlitten und den weißen Hang.", "Ich mag die warme Weihnachtszeit", "und Glockenklang den Abend lang."] },
+  { t: "Der Schneemann", form: "Kreuzreim (abab), 2 Strophen", frame: "1연: 누가 어디 있나 · 무엇을 가졌나 · 2연: 무엇이 바뀌나 · 마지막에 남은 것",
+    ideas: "Die Sandburg (Sommer), Der Drachen (Herbst), Die Kerze, Das Eis", lines: ["Im Garten steht ein Mann aus Schnee,", "mit einem Hut und einem Besen.", "Er friert nicht, und ihm tut nichts weh,", "ist nie im Haus bei uns gewesen.", "", "Doch kommt die Sonne hinterm Haus,", "dann wird er klein und immer kleiner.", "Am Ende sieht er traurig aus –", "nur noch ein Hut, sonst sieht ihn keiner."] }
+];
+const parSel = document.getElementById("parSel");
+parSel.innerHTML = PAR.map((p, i) => `<option value="${i}">${i + 1}. «${p.t}» · ${p.form}</option>`).join("");
+const lastWord = l => (l.match(/[A-Za-zÄÖÜäöüß]+/g) || [""]).pop();
+function letterRow(lines) { const out = []; let keys = []; lines.forEach(l => { if (!l.trim()) { keys = []; out.push(""); return; } const k = rkey(lastWord(l)); let i = keys.indexOf(k); if (i < 0 || !k) { keys.push(k || Math.random() + ""); i = keys.length - 1; } out.push(String.fromCharCode(97 + i)); }); return out; }
+function renderPar() {
+  const P = PAR[+parSel.value]; const L = letterRow(P.lines); const mine = (st.par || {})[parSel.value] || [];
+  document.getElementById("parInfo").innerHTML = `<div class="t">Bauplan · 설계도</div><div class="ko">${P.frame}</div><div class="ko" style="margin-top:4px">💡 주제 아이디어: <b>${P.ideas}</b></div>`;
+  document.getElementById("parBox").innerHTML = `<input id="parTitle" class="full" placeholder="Überschrift (새 제목)" value="${esc((st.parT || {})[parSel.value] || "")}" style="margin-bottom:6px"><table class="an"><tr><th>Original</th><th>운</th><th>손뼉</th><th>Dein Vers · 내 줄</th></tr>${P.lines.map((l, i) => l ? `<tr><td>${esc(l)}</td><td class="letter">${L[i]}</td><td>${syllables(l)}</td><td><input class="full pl" data-i="${i}" value="${esc(mine[i] || "")}" style="font-size:16px;padding:6px"></td></tr>` : `<tr><td colspan="4" class="muted">— neue Strophe · 새 연 —</td></tr>`).join("")}</table>`;
+  document.querySelectorAll(".pl,#parTitle").forEach(x => x.oninput = () => { st.par = st.par || {}; st.parT = st.parT || {}; st.par[parSel.value] = [...document.querySelectorAll(".pl")].reduce((a, e) => (a[+e.dataset.i] = e.value, a), []); st.parT[parSel.value] = document.getElementById("parTitle").value; save(); });
+  document.getElementById("parRes").innerHTML = "";
+}
+parSel.onchange = renderPar;
+function parLines() { const P = PAR[+parSel.value]; const v = {}; document.querySelectorAll(".pl").forEach(e => v[+e.dataset.i] = e.value.trim()); return P.lines.map((l, i) => l ? (v[i] || "") : ""); }
+document.getElementById("parChk").onclick = () => {
+  const P = PAR[+parSel.value]; const mine = parLines(); const L0 = letterRow(P.lines);
+  if (mine.some((m, i) => P.lines[i] && !m)) { document.getElementById("parRes").innerHTML = `<div class="fb" style="color:#b91c1c">✏️ 아직 빈 줄이 있어요. 모든 줄을 채워 주세요.</div>`; return; }
+  const L1 = letterRow(mine); let pts = 0, max = 0, h = `<h3>🔍 검사 결과</h3><table class="an"><tr><th>Dein Vers</th><th>운 (원래)</th><th>손뼉 (원래)</th></tr>`;
+  mine.forEach((m, i) => { if (!P.lines[i]) return; const rOk = L1[i] === L0[i]; const s0 = syllables(P.lines[i]), s1 = syllables(m); const sOk = Math.abs(s0 - s1) <= 2; max += 2; pts += rOk + sOk;
+    h += `<tr><td>${esc(m)}</td><td>${L1[i]} (${L0[i]}) ${rOk ? "✅" : "❌"}</td><td>${s1} (${s0}) ${sOk ? "✅" : "⚠️"}</td></tr>`; });
+  h += `</table>`;
+  const title = (document.getElementById("parTitle").value || "").trim();
+  if (!title) h += `<div class="muted" style="color:#b45309">✏️ 새 제목(Überschrift)을 써 주세요.</div>`;
+  const same = mine.filter((m, i) => P.lines[i] && m.toLowerCase() === P.lines[i].toLowerCase()).length;
+  if (same) h += `<div class="muted" style="color:#b45309">⚠️ 원래 시와 똑같은 줄이 ${same}개 있어요. 내용은 새 주제로 바꿔야 해요 (틀 문장만 그대로).</div>`;
+  const pc = Math.round(pts / max * 100);
+  h += `<div class="fb" style="font-size:18px;margin-top:8px">${pc >= 90 ? "🏆 Super! 틀을 완벽하게 지켰어요" : pc >= 70 ? "👍 Gut! ❌ 줄만 고쳐 보세요" : "💪 운 칸(a/b)을 원래와 똑같이 맞춰 보세요 — 위 «운 찾기»를 써요"} (${pc}%)</div><div class="muted">운은 컴퓨터 추측이라 소리 내어 읽어서 꼭 확인 · 손뼉 차이 2 이하면 OK</div>`;
+  document.getElementById("parRes").innerHTML = h; logAnswer(pc >= 70, `Parallelgedicht «${P.t}» ${pc}%`);
+};
+document.getElementById("parRead").onclick = () => speak(((document.getElementById("parTitle").value || "") + ". ") + parLines().join("\n"), 0.8);
+document.getElementById("parSave").onclick = () => { const P = PAR[+parSel.value]; const text = parLines().join("\n"); if (!text.trim()) return; st.poems.unshift({ d: today(), task: `Parallelgedicht zu «${P.t}»`, title: document.getElementById("parTitle").value, text }); st.poems = st.poems.slice(0, 30); const k = today(); const L = st.log[k] || (st.log[k] = { solved: 0, correct: 0, wrong: [] }); L.poems = (L.poems || 0) + 1; save(); renderSaved(); const b = document.getElementById("parSave"); b.textContent = "✅ 저장됨"; setTimeout(() => b.textContent = "💾 저장", 1500); };
+document.getElementById("rhIn").oninput = e => { const w = e.target.value.trim(); const k = rkey(w); const out = []; if (k && typeof REIM_FAMILIEN !== "undefined") REIM_FAMILIEN.forEach(f => f.w.forEach(([x, ko]) => { if (rhymes(x, w)) out.push(`<span title="${ko}">${x} <small style="color:#92400e">${ko}</small></span>`); })); document.getElementById("rhOut").innerHTML = w ? (out.join("") || `<span class="muted">운 사전에 없어요 — 다른 단어를 써 보세요</span>`) : ""; };
+renderPar();
 </script>
 </body>
 </html>
