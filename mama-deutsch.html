@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엄마 독일어 · 학교에서 쓰는 말</title>
+<style>
+:root{--bg:#fdf8f1;--card:#fff;--ink:#2b2622;--mute:#857a6e;--acc:#d9622b;--ok:#2f8f5b;--line:#eadfd2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;padding-bottom:150px}
+header{padding:22px 18px 8px;max-width:760px;margin:auto}
+header a{color:var(--mute);text-decoration:none;font-size:14px}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:var(--mute);font-size:15px;line-height:1.5;margin:0}
+.ctl{max-width:760px;margin:12px auto;padding:0 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl button,.ctl select,.ctl label{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}
+.ctl .main{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.prog{max-width:760px;margin:4px auto 0;padding:0 18px;color:var(--mute);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+main{max-width:760px;margin:auto;padding:0 18px}
+h2{font-size:18px;margin:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;margin:10px 0;display:grid;grid-template-columns:52px 1fr;gap:4px 12px;align-items:center}
+.card.now{border-color:var(--acc);box-shadow:0 0 0 3px #d9622b33}
+.card.done{opacity:.55}
+.play{grid-row:1/3;width:48px;height:48px;border-radius:50%;border:none;background:var(--acc);color:#fff;font-size:20px;cursor:pointer}
+.ko{font-size:15px;color:var(--mute)}
+.de{font-size:21px;font-weight:700;line-height:1.35}
+.meta{grid-column:2;display:flex;gap:12px;align-items:center;font-size:13px;color:var(--mute)}
+.meta label{cursor:pointer}
+#player{position:fixed;left:0;right:0;bottom:0;background:#2b2622;color:#fff;padding:12px 16px 16px}
+#player .in{max-width:760px;margin:auto}
+#nowko{font-size:13px;opacity:.75;min-height:17px}
+#nowde{font-size:19px;font-weight:700;min-height:24px;margin:2px 0 8px}
+#player .row{display:flex;gap:8px;align-items:center}
+#player button{font:inherit;border:none;border-radius:999px;padding:9px 14px;background:#4a423b;color:#fff;cursor:pointer;font-size:16px}
+#player button.big{background:var(--acc);font-weight:700;min-width:64px}
+#player progress{flex:1;height:8px;accent-color:var(--acc)}
+.tip{background:#fff4e6;border:1px solid #f3d3ad;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <a href="./index.html">← 처음으로</a>
+  <h1>🎧 엄마 독일어 · 학교에서 쓰는 말</h1>
+  <p class="sub">엄마 목소리로 한국어를 한 번 말하고, 이어서 독일어를 10번 들려줘요. 처음 3번은 천천히, 나머지 7번은 보통 빠르기예요. 독일어가 나올 때마다 쉬는 틈에 소리 내서 따라 하세요.</p>
+  <div class="tip">💡 화면을 꺼도 계속 들려요. 설거지할 때, 운전할 때 «전체 이어 듣기»를 켜 두세요. 다 외운 문장에 ✅를 누르면 다음부터 건너뛸 수 있어요.</div>
+</header>
+<div class="ctl">
+  <button class="main" id="all">▶ 전체 이어 듣기</button>
+  <select id="cat"></select>
+  <select id="rate" title="빠르기"><option value="0.85">🐢 조금 느리게</option><option value="1" selected>보통 빠르기</option></select>
+  <label><input type="checkbox" id="skip"> ✅ 외운 문장 건너뛰기</label>
+  <label><input type="checkbox" id="shuf"> 🔀 섞어서</label>
+</div>
+<div class="prog"><span id="progt"></span><div class="bar"><i id="progb"></i></div></div>
+<main id="list"></main>
+<div id="player"><div class="in">
+  <div id="nowko">문장을 고르거나 «전체 이어 듣기»를 누르세요</div>
+  <div id="nowde"></div>
+  <div class="row">
+    <button id="prev">⏮</button><button id="pp" class="big">▶</button><button id="next">⏭</button>
+    <progress id="pos" value="0" max="1"></progress>
+  </div>
+</div></div>
+<audio id="au" preload="none"></audio>
+<script>
+const DATA = [{"n": 1, "cat": "🏫 등하교·인사", "ko": "좋은 아침이에요!", "de": "Guten Morgen!", "sec": 29}, {"n": 2, "cat": "🏫 등하교·인사", "ko": "아이를 데리러 왔어요.", "de": "Ich hole mein Kind ab.", "sec": 31}, {"n": 3, "cat": "🏫 등하교·인사", "ko": "오늘은 제가 조금 늦게 데리러 와요.", "de": "Heute hole ich mein Kind etwas später ab.", "sec": 59}, {"n": 4, "cat": "🏫 등하교·인사", "ko": "오늘은 아이가 혼자 집에 가요.", "de": "Heute geht mein Kind allein nach Hause.", "sec": 47}, {"n": 5, "cat": "🏫 등하교·인사", "ko": "오늘은 친구 엄마가 아이를 데리러 와요.", "de": "Heute holt die Mutter einer Freundin mein Kind ab.", "sec": 56}, {"n": 6, "cat": "🏫 등하교·인사", "ko": "오후 돌봄은 몇 시에 끝나요?", "de": "Wann endet die Nachmittagsbetreuung?", "sec": 44}, {"n": 7, "cat": "🏫 등하교·인사", "ko": "좋은 주말 보내세요!", "de": "Schönes Wochenende!", "sec": 33}, {"n": 8, "cat": "🏫 등하교·인사", "ko": "감사합니다, 안녕히 계세요!", "de": "Vielen Dank, auf Wiedersehen!", "sec": 39}, {"n": 9, "cat": "👩‍🏫 선생님과 상담", "ko": "잠깐 시간 있으세요?", "de": "Haben Sie kurz Zeit?", "sec": 31}, {"n": 10, "cat": "👩‍🏫 선생님과 상담", "ko": "상담 약속을 잡고 싶어요.", "de": "Ich möchte gern einen Gesprächstermin vereinbaren.", "sec": 64}, {"n": 11, "cat": "👩‍🏫 선생님과 상담", "ko": "우리 아이는 학교에서 어떻게 지내요?", "de": "Wie geht es meinem Kind in der Schule?", "sec": 43}, {"n": 12, "cat": "👩‍🏫 선생님과 상담", "ko": "수업은 잘 따라가나요?", "de": "Kommt mein Kind im Unterricht gut mit?", "sec": 41}, {"n": 13, "cat": "👩‍🏫 선생님과 상담", "ko": "집에서 무엇을 더 연습하면 좋을까요?", "de": "Was können wir zu Hause noch üben?", "sec": 42}, {"n": 14, "cat": "👩‍🏫 선생님과 상담", "ko": "친구들과는 잘 지내나요?", "de": "Versteht sich mein Kind gut mit den anderen Kindern?", "sec": 58}, {"n": 15, "cat": "👩‍🏫 선생님과 상담", "ko": "제 독일어가 아직 서툴러요. 천천히 말씀해 주세요.", "de": "Mein Deutsch ist noch nicht so gut. Bitte sprechen Sie langsam.", "sec": 82}, {"n": 16, "cat": "👩‍🏫 선생님과 상담", "ko": "다시 한 번 말씀해 주시겠어요?", "de": "Können Sie das bitte noch einmal sagen?", "sec": 44}, {"n": 17, "cat": "👩‍🏫 선생님과 상담", "ko": "이 단어는 무슨 뜻이에요?", "de": "Was bedeutet dieses Wort?", "sec": 35}, {"n": 18, "cat": "👩‍🏫 선생님과 상담", "ko": "이메일로 보내 주실 수 있나요?", "de": "Können Sie mir das bitte per E-Mail schicken?", "sec": 49}, {"n": 19, "cat": "👩‍🏫 선생님과 상담", "ko": "알려 주셔서 감사해요.", "de": "Danke, dass Sie mir Bescheid gesagt haben.", "sec": 50}, {"n": 20, "cat": "🤒 아플 때·결석", "ko": "우리 아이가 오늘 아파서 학교에 못 가요.", "de": "Mein Kind ist heute krank und kann nicht in die Schule kommen.", "sec": 72}, {"n": 21, "cat": "🤒 아플 때·결석", "ko": "열이 나요.", "de": "Mein Kind hat Fieber.", "sec": 31}, {"n": 22, "cat": "🤒 아플 때·결석", "ko": "배가 아파요.", "de": "Mein Kind hat Bauchschmerzen.", "sec": 37}, {"n": 23, "cat": "🤒 아플 때·결석", "ko": "내일은 다시 학교에 갈 것 같아요.", "de": "Morgen kommt mein Kind wahrscheinlich wieder.", "sec": 50}, {"n": 24, "cat": "🤒 아플 때·결석", "ko": "병원 예약 때문에 일찍 데려가야 해요.", "de": "Ich muss mein Kind wegen eines Arzttermins früher abholen.", "sec": 70}, {"n": 25, "cat": "🤒 아플 때·결석", "ko": "결석 사유서는 내일 가져갈게요.", "de": "Ich bringe die Entschuldigung morgen mit.", "sec": 43}, {"n": 26, "cat": "🤒 아플 때·결석", "ko": "숙제는 어떻게 받으면 되나요?", "de": "Wie bekommt mein Kind die Hausaufgaben?", "sec": 42}, {"n": 27, "cat": "🎒 숙제·준비물", "ko": "숙제 다 했어?", "de": "Hast du deine Hausaufgaben gemacht?", "sec": 40}, {"n": 28, "cat": "🎒 숙제·준비물", "ko": "오늘 숙제가 뭐야?", "de": "Was hast du heute für Hausaufgaben?", "sec": 41}, {"n": 29, "cat": "🎒 숙제·준비물", "ko": "책가방 챙겼어?", "de": "Hast du deinen Schulranzen gepackt?", "sec": 39}, {"n": 30, "cat": "🎒 숙제·준비물", "ko": "필통 잊지 마!", "de": "Vergiss dein Mäppchen nicht!", "sec": 35}, {"n": 31, "cat": "🎒 숙제·준비물", "ko": "체육복 챙겨!", "de": "Denk an deine Sportsachen!", "sec": 35}, {"n": 32, "cat": "🎒 숙제·준비물", "ko": "내일 시험 봐?", "de": "Schreibt ihr morgen eine Probe?", "sec": 36}, {"n": 33, "cat": "🎒 숙제·준비물", "ko": "숙제 공책 보여 줘.", "de": "Zeig mir bitte dein Hausaufgabenheft.", "sec": 49}, {"n": 34, "cat": "🎒 숙제·준비물", "ko": "이 종이에 서명해야 하나요?", "de": "Muss ich diesen Zettel unterschreiben?", "sec": 42}, {"n": 35, "cat": "🎒 숙제·준비물", "ko": "준비물이 뭐예요?", "de": "Was muss mein Kind mitbringen?", "sec": 34}, {"n": 36, "cat": "🎒 숙제·준비물", "ko": "시간표를 받을 수 있을까요?", "de": "Kann ich bitte den Stundenplan bekommen?", "sec": 48}, {"n": 37, "cat": "📅 학부모 행사·연락", "ko": "학부모 모임은 언제예요?", "de": "Wann ist der Elternabend?", "sec": 35}, {"n": 38, "cat": "📅 학부모 행사·연락", "ko": "소풍은 언제 가요?", "de": "Wann ist der Ausflug?", "sec": 31}, {"n": 39, "cat": "📅 학부모 행사·연락", "ko": "돈은 얼마 보내야 해요?", "de": "Wie viel Geld muss ich mitgeben?", "sec": 37}, {"n": 40, "cat": "📅 학부모 행사·연락", "ko": "제가 도울 일이 있을까요?", "de": "Kann ich irgendwie helfen?", "sec": 33}, {"n": 41, "cat": "📅 학부모 행사·연락", "ko": "제가 케이크를 하나 구워 갈게요.", "de": "Ich backe gern einen Kuchen.", "sec": 36}, {"n": 42, "cat": "📅 학부모 행사·연락", "ko": "생일 파티에 초대해 줘서 고마워요.", "de": "Danke für die Einladung zum Geburtstag!", "sec": 57}, {"n": 43, "cat": "📅 학부모 행사·연락", "ko": "몇 시에 데리러 가면 돼요?", "de": "Wann soll ich mein Kind abholen?", "sec": 38}, {"n": 44, "cat": "📅 학부모 행사·연락", "ko": "우리 아이는 알레르기가 있어요.", "de": "Mein Kind hat eine Allergie.", "sec": 37}, {"n": 45, "cat": "📅 학부모 행사·연락", "ko": "전화번호를 알려 주실 수 있나요?", "de": "Können Sie mir Ihre Telefonnummer geben?", "sec": 53}, {"n": 46, "cat": "🏠 아이와 학교 이야기", "ko": "오늘 학교 어땠어?", "de": "Wie war es heute in der Schule?", "sec": 34}, {"n": 47, "cat": "🏠 아이와 학교 이야기", "ko": "오늘 뭐 배웠어?", "de": "Was habt ihr heute gelernt?", "sec": 34}, {"n": 48, "cat": "🏠 아이와 학교 이야기", "ko": "누구랑 놀았어?", "de": "Mit wem hast du gespielt?", "sec": 33}, {"n": 49, "cat": "🏠 아이와 학교 이야기", "ko": "쉬는 시간에 뭐 했어?", "de": "Was hast du in der Pause gemacht?", "sec": 36}, {"n": 50, "cat": "🏠 아이와 학교 이야기", "ko": "점심 맛있었어?", "de": "Hat dir das Mittagessen geschmeckt?", "sec": 36}, {"n": 51, "cat": "🏠 아이와 학교 이야기", "ko": "선생님이 뭐라고 하셨어?", "de": "Was hat die Lehrerin gesagt?", "sec": 36}, {"n": 52, "cat": "🏠 아이와 학교 이야기", "ko": "잘했어, 정말 자랑스러워!", "de": "Gut gemacht, ich bin stolz auf dich!", "sec": 45}, {"n": 53, "cat": "🏠 아이와 학교 이야기", "ko": "괜찮아, 다음엔 더 잘될 거야.", "de": "Macht nichts, beim nächsten Mal klappt es besser.", "sec": 57}, {"n": 54, "cat": "🏠 아이와 학교 이야기", "ko": "무슨 일 있었어?", "de": "Ist etwas passiert?", "sec": 31}, {"n": 55, "cat": "🏠 아이와 학교 이야기", "ko": "일찍 자야지, 내일 학교 가야 해.", "de": "Du musst früh ins Bett, morgen ist Schule.", "sec": 61}, {"n": 56, "cat": "🏠 아이와 학교 이야기", "ko": "서둘러, 늦겠다!", "de": "Beeil dich, sonst kommst du zu spät!", "sec": 47}, {"n": 57, "cat": "🏠 아이와 학교 이야기", "ko": "아침 먹었어?", "de": "Hast du gefrühstückt?", "sec": 30}, {"n": 58, "cat": "🏠 아이와 학교 이야기", "ko": "간식 챙겼어?", "de": "Hast du deine Brotzeit dabei?", "sec": 39}, {"n": 59, "cat": "🏠 아이와 학교 이야기", "ko": "오늘도 즐거운 하루 보내!", "de": "Hab einen schönen Tag!", "sec": 34}];
+const KEY = "kinder_mama_de_v1";
+const S = Object.assign({done: {}, last: 0}, JSON.parse(localStorage.getItem(KEY) || "{}"));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const $ = id => document.getElementById(id), au = $("au");
+let queue = [], qi = -1;
+const cats = [...new Set(DATA.map(d => d.cat))];
+$("cat").innerHTML = '<option value="">📚 모든 주제</option>' + cats.map(c => `<option>${c}</option>`).join("");
+function render() {
+  let html = "", cur = "";
+  for (const d of DATA) {
+    if (d.cat !== cur) { cur = d.cat; html += `<h2>${cur}</h2>`; }
+    html += `<div class="card${S.done[d.n] ? " done" : ""}" id="c${d.n}">
+      <button class="play" data-n="${d.n}" aria-label="듣기">▶</button>
+      <div class="ko">${d.n}. ${d.ko}</div><div class="de">${d.de}</div>
+      <div class="meta"><span>⏱ ${Math.round(d.sec / 6) / 10}분</span>
+      <label><input type="checkbox" data-done="${d.n}" ${S.done[d.n] ? "checked" : ""}> ✅ 외웠어요</label></div></div>`;
+  }
+  $("list").innerHTML = html; prog();
+}
+function prog() {
+  const k = Object.values(S.done).filter(Boolean).length;
+  $("progt").textContent = `외운 문장 ${k} / ${DATA.length}`;
+  $("progb").style.width = (k / DATA.length * 100) + "%";
+}
+function buildQueue(startN) {
+  const c = $("cat").value;
+  let q = DATA.filter(d => (!c || d.cat === c) && !($("skip").checked && S.done[d.n]));
+  if ($("shuf").checked) q = q.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+  queue = q; qi = Math.max(0, startN ? q.findIndex(d => d.n === startN) : 0);
+}
+function playAt(i) {
+  if (i < 0 || i >= queue.length) { $("pp").textContent = "▶"; return; }
+  qi = i; const d = queue[i];
+  au.src = `./audio/mama/p${String(d.n).padStart(2, "0")}.mp3`;
+  au.playbackRate = +$("rate").value;
+  au.play();
+  S.last = d.n; save();
+  document.querySelectorAll(".card.now").forEach(e => e.classList.remove("now"));
+  const el = $("c" + d.n); el.classList.add("now"); el.scrollIntoView({behavior: "smooth", block: "center"});
+  $("nowko").textContent = `${d.n}. ${d.ko}`; $("nowde").textContent = d.de;
+  if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({title: d.de, artist: d.ko, album: "엄마 독일어"});
+}
+$("list").addEventListener("click", e => {
+  const b = e.target.closest(".play");
+  if (b) { const n = +b.dataset.n; buildQueue(n); playAt(qi); }
+});
+$("list").addEventListener("change", e => {
+  const n = e.target.dataset.done; if (!n) return;
+  S.done[n] = e.target.checked; save();
+  $("c" + n).classList.toggle("done", e.target.checked); prog();
+});
+$("all").onclick = () => { buildQueue(); playAt(0); };
+$("pp").onclick = () => { if (!au.src) { buildQueue(S.last); playAt(qi); } else if (au.paused) au.play(); else au.pause(); };
+$("next").onclick = () => playAt(qi + 1);
+$("prev").onclick = () => playAt(Math.max(0, qi - 1));
+$("rate").onchange = () => au.playbackRate = +$("rate").value;
+au.onplay = () => $("pp").textContent = "⏸";
+au.onpause = () => $("pp").textContent = "▶";
+au.onended = () => playAt(qi + 1);
+au.ontimeupdate = () => { $("pos").max = au.duration || 1; $("pos").value = au.currentTime; };
+$("pos").onclick = e => { if (au.duration) au.currentTime = e.offsetX / e.target.clientWidth * au.duration; };
+if ("mediaSession" in navigator) {
+  navigator.mediaSession.setActionHandler("nexttrack", () => playAt(qi + 1));
+  navigator.mediaSession.setActionHandler("previoustrack", () => playAt(Math.max(0, qi - 1)));
+}
+render();
+if (S.last) $("nowko").textContent = `지난번 ${S.last}번 문장까지 들었어요 · ▶ 누르면 거기서 이어 들어요`;
+</script>
+</body>
+</html>
