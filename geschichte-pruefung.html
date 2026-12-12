@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="학습">
+<meta name="theme-color" content="#dc2626">
+<title>Geschichte · Schulaufgabe-Training</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #fee2e2 0%, #f8fafc 40%); color: #0f172a; padding: 16px 12px 60px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  a.back { color: #b91c1c; text-decoration: none; font-weight: 600; }
+  h1 { font-size: 24px; margin: 8px 0 2px; } h2 { font-size: 19px; margin: 0 0 8px; } h3 { font-size: 16px; margin: 14px 0 6px; }
+  .sub { color: #475569; margin: 0 0 12px; font-size: 14px; }
+  .card { background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.06); margin-bottom: 12px; }
+  .muted { color: #64748b; font-size: 13px; }
+  .de { font-family: Georgia, 'Times New Roman', serif; }
+  .bad { color: #b91c1c; text-decoration: line-through; } .good { color: #15803d; font-weight: 700; }
+  .rule { border-left: 5px solid #dc2626; background: #fef2f2; border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+  .ok { border-left-color: #16a34a; background: #f0fdf4; }
+  .tip { border-left-color: #7c3aed; background: #f5f3ff; }
+  ol.top > li { margin-bottom: 14px; } ol.top b.t { font-size: 17px; }
+  .pts { display: inline-block; background: #dc2626; color: #fff; border-radius: 10px; padding: 1px 8px; font-size: 12px; font-weight: 700; margin-left: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; } td, th { border-bottom: 1px solid #e2e8f0; padding: 6px; text-align: left; vertical-align: top; }
+  .day { display: grid; grid-template-columns: 90px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px dashed #e2e8f0; }
+  .day.today { background: #fef9c3; border-radius: 10px; padding: 8px; }
+  textarea, input.in { font-size: 17px; padding: 10px; border: 2px solid #fecaca; border-radius: 12px; width: 100%; font-family: inherit; }
+  textarea { min-height: 90px; line-height: 1.6; } textarea.big { min-height: 320px; }
+  .btn { margin-top: 8px; font-size: 15px; padding: 10px 14px; border: 0; border-radius: 12px; background: #dc2626; color: #fff; font-weight: 700; cursor: pointer; }
+  .btn.gray { background: #64748b; } .btn.green { background: #16a34a; } .btn.purple { background: #7c3aed; }
+  .model { display: none; margin-top: 8px; } .model.on { display: block; }
+  .ex { border: 2px solid #fee2e2; border-radius: 14px; padding: 12px; margin: 10px 0; }
+  .timer { font-size: 42px; font-weight: 900; text-align: center; color: #b91c1c; font-variant-numeric: tabular-nums; }
+  .phase { text-align: center; font-weight: 700; color: #475569; }
+  .imgs { display: grid; gap: 8px; margin: 8px 0; } .imgs img { width: 100%; border-radius: 12px; }
+  .raster label { display: block; margin: 6px 0; font-size: 15px; }
+  .raster input[type=checkbox] { width: 20px; height: 20px; vertical-align: middle; }
+  .stop { font-size: 18px; line-height: 1.8; }
+  .stop span { display: inline-block; background: #dc2626; color: #fff; border-radius: 50%; width: 28px; height: 28px; text-align: center; line-height: 28px; margin-right: 6px; font-weight: 900; }
+  @media print { body { background: #fff; } .noprint { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back noprint" href="./index.html">← 학습 허브</a>
+  <h1>🎯 Geschichte · Schulaufgabe-Training</h1>
+  <p class="sub">보충수업 첨삭(선생님 빨간 펜)에서 점수가 깎인 곳만 모아 시험 대비 · 수요일 시험까지 4일 계획</p>
+
+  <div class="card">
+    <h2>🛑 시험 볼 때 외울 5가지 (Fehler-Stopp)</h2>
+    <div class="stop">
+      <div><span>1</span><b>과제 밑줄!</b> 누구 시점(<i class="de">Ich-Perspektive</i> = 누구?)·무슨 이야기·조건</div>
+      <div><span>2</span><b class="de">Erzählen, nicht zusammenfassen</b> — 장면·대사·소리로, 요약 ✗</div>
+      <div><span>3</span><b class="de">Präteritum</b> — ging, stand auf, knarrte (hat/ist + ge… ✗)</div>
+      <div><span>4</span><b>감정은 계단</b> — 처음엔 «이상하다?», 절정에서 가장 무섭게</div>
+      <div><span>5</span><b>빈 줄 3덩어리</b> + 순서대로 + 글 말투(ok·Schiss·runter ✗)</div>
+    </div>
+    <button class="btn gray noprint" onclick="print()">🖨 이 카드 인쇄</button>
+  </div>
+
+  <div class="card">
+    <h2>📊 점수는 어디서 나올까?</h2>
+    <p class="muted">바이에른 김나지움 5학년 이야기 글은 보통 아래 네 영역을 함께 봐요(선생님마다 배점은 달라요). 선생님 빨간 펜이 어디에 몰렸는지 같이 적었어요.</p>
+    <table>
+      <tr><th>영역</th><th>선생님이 보는 것</th><th>윤재 첨삭</th></tr>
+      <tr><td><b>Inhalt · 내용</b><br>(가장 큼)</td><td>과제대로 썼나(시점·소재), 장면을 자세히 «보여 주나», 긴장·감정이 살아 있나</td><td>🔴 시점 틀림 · 🔴 요약 많음 · 🟠 감정 과장</td></tr>
+      <tr><td><b>Aufbau · 짜임</b></td><td>도입(W-질문+궁금증) / 본문(단계별·절정) / 마무리, 문단, 매끄러운 연결</td><td>🔴 문단 없음 · 🟠 첫 단계 너무 짧음 · 🟠 «Aber davor» 순서</td></tr>
+      <tr><td><b>Sprache · 표현</b></td><td>Präteritum, 글 말투, 딱 맞는 동사, 다양한 문장 시작</td><td>🔴 Perfekt 10번+ · 🔴 Schiss·Lachflash·ok·runter</td></tr>
+      <tr><td><b>Rechtschreibung · 맞춤법</b></td><td>대소문자, 쉼표, 따옴표</td><td>🟠 dass/als/was 앞 쉼표 · 부르는 이름 뒤 쉼표</td></tr>
+    </table>
+    <div class="rule ok">➕ 선생님이 <b>+</b> 준 곳: <span class="de">«schlichen mucksmäuschenstill»</span> — 이런 생생한 표현이 점수를 올려요. 계속 쓰기!</div>
+  </div>
+
+  <div class="card">
+    <h2>🔴 선생님 지적 TOP 8 (점수 깎인 순서)</h2>
+    <ol class="top">
+      <li><b class="t">과제를 안 지킴 — 시점</b><span class="pts">내용 크게 감점</span><br>
+        과제: «여자아이의 <span class="de">Ich-Perspektive</span>로». 윤재 글: <span class="bad de">ahnten ich und meine Schwester nicht …</span> (자기 입장으로 씀)<br>
+        <div class="rule tip">✅ 쓰기 전에 과제에서 <b>누구 = ich?</b>에 동그라미. 그 사람의 눈·생각·느낌만 써요.</div></li>
+      <li><b class="t">요약처럼 씀 («Erzählen, nicht zusammenfassen!»)</b><span class="pts">내용</span><br>
+        <span class="bad de">Ich erklärte ihr alles. · so 1 min überlegt · Nach so 30 min später</span> — 선생님: «일기처럼 들려요. 독자가 그 순간에 함께 있게!»<br>
+        <div class="rule tip">✅ 선생님 모범: <span class="de">„Hörst du das?“, flüsterte ich. Von unten kam nur ein Gähnen. „Typisch“, dachte ich …</span> → <b>설명 대신 대사·소리·생각</b></div></li>
+      <li><b class="t">Perfekt (말하기 과거)</b><span class="pts">표현</span><br>
+        <span class="bad de">sind aufgestanden · hat geknarrt · haben uns angeguckt · sind gegangen · hab mich entschieden</span><br>
+        → <span class="good de">standen auf · knarrte · schauten uns an · gingen · entschied mich</span></li>
+      <li><b class="t">감정이 과장됨 («Übertrieben!»)</b><span class="pts">내용</span><br>
+        소리 하나에 바로 <span class="bad de">so Schiss, dass ich mir fast in die Hose machte</span><br>
+        <div class="rule tip">✅ 선생님: «처음엔 내가 잘못 들었나? 하고 생각할 거야. 절정에서 가장 무섭게!» → <span class="de">Mir war etwas mulmig … Ich bekam eine Gänsehaut … (절정) Ich war starr vor Angst.</span></div></li>
+      <li><b class="t">도입·문단</b><span class="pts">짜임</span><br>
+        <span class="bad de">Am Abend gingen meine Eltern …</span> → «wo? was war?» + 문단 없음<br>
+        <div class="rule tip">✅ 선생님 모범 도입: <span class="de">An einem Montagabend putzten mein Bruder und ich gerade Zähne. … Da ahnte ich noch nicht, dass wir in dieser Nacht nicht viel Zeit in unseren Betten verbringen würden.</span> → 도입 끝 = <b>빈 줄</b></div></li>
+      <li><b class="t">순서·논리가 헷갈림</b><span class="pts">짜임·내용</span><br>
+        <span class="bad de">Aber davor …</span>(시간 되돌리기) · <span class="bad de">über das Treppengeländer gelaufen</span>(«무슨 뜻??») · 부모 둘이 똑같이 말함(«im Chor?») · <span class="bad de">Es war so weit</span>(«연결?») · <span class="bad de">keine Zeit mehr</span>(«왜?»)<br>
+        <div class="rule tip">✅ 일어난 순서대로 · 다른 사람이 읽어도 그림이 그려지게 · 대사는 한 사람씩</div></li>
+      <li><b class="t">친구 말투</b><span class="pts">표현</span><br>
+        <span class="bad de">Schiss · Lachflash · ok · runter · reingesprungen · angeguckt · Kreaturen</span> → <span class="good de">große Angst · lachte erleichtert auf · ja · hinunter · schlüpfte unter die Decke · sahen uns an</span></li>
+      <li><b class="t">쉼표·대소문자</b><span class="pts">맞춤법</span><br>
+        <span class="de">…, dass … · Als …, ahnten … · …, was passieren würde · „Lena, wach auf!“ · Die komische Musik</span> (형용사 소문자)</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>📅 수요일까지 4일 계획</h2>
+    <div id="plan"></div>
+  </div>
+
+  <div class="card">
+    <h2>✏️ ① 내 문장 고쳐 쓰기 (첨삭 문장 그대로)</h2>
+    <p class="muted">빨간 문장을 직접 고쳐 써요 → «모범 보기»로 비교 → 맞으면 ✅. 하루 4개씩.</p>
+    <div id="fix"></div>
+    <div class="muted" id="fixscore"></div>
+  </div>
+
+  <div class="card">
+    <h2>🗺 ② 쓰기 계획표 (Schreibplan) — 시험에서 10분</h2>
+    <p class="muted">글을 쓰기 전에 이 칸을 먼저 채우면 시점·순서·절정을 안 놓쳐요. 연습 때마다 이 순서 그대로!</p>
+    <div id="planform"></div>
+  </div>
+
+  <div class="card">
+    <h2>⏱ ③ 모의 Schulaufgabe (타이머)</h2>
+    <p class="muted">과제 읽고 밑줄 5분 → 계획 10분 → 쓰기 35분 → 고치기 10분 = 60분. 시험 시간이 다르면 엄마가 «시간» 칸을 바꿔요.</p>
+    <div class="noprint">시간(분): <input class="in" id="mins" type="number" value="60" style="width:90px;display:inline-block"> <button class="btn gray" id="nexttask">🔄 다른 과제</button></div>
+    <div id="task"></div>
+    <div class="timer" id="clock">60:00</div><div class="phase" id="phase">시작 버튼을 눌러요</div>
+    <div style="text-align:center"><button class="btn" id="start">▶️ 시작</button> <button class="btn gray" id="stopb">⏸ 멈춤</button></div>
+    <h3>✍️ 쓰기</h3>
+    <input class="in" id="title" placeholder="Überschrift (제목 — 궁금하게, 결말은 비밀)" style="margin-bottom:8px">
+    <textarea class="big" id="essay" placeholder="Einleitung …
+
+Hauptteil …
+
+Schluss …"></textarea>
+    <button class="btn purple" id="auto">🔍 자동 검사</button>
+    <div id="autores"></div>
+    <h3>👩 엄마 채점표 (선생님 첨삭 기준)</h3>
+    <div class="raster" id="raster"></div>
+    <div class="timer" style="font-size:28px" id="note"></div>
+    <button class="btn green" id="savep">💾 이번 모의고사 저장</button>
+    <details style="margin-top:10px"><summary>📚 지난 모의고사</summary><div id="past"></div></details>
+  </div>
+</div>
+
+<script>
+const STORE = "kinder_pruefung5_v1";
+let st = { fix: {}, plans: {}, tests: [], log: {} };
+try { Object.assign(st, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch (e) {}
+const save = () => localStorage.setItem(STORE, JSON.stringify(st));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+function logIt(ok, txt) { const k = today(); const L = st.log[k] || (st.log[k] = { solved: 0, correct: 0, wrong: [] }); L.solved++; if (ok) L.correct++; else if (L.wrong.length < 40) L.wrong.push(txt); save(); }
+
+/* ---------- 4일 계획 ---------- */
+const PLAN = [
+  ["2026-12-12", "토", ["🎬 영상 1편 (형제 같이, 별 모으기)", "✏️ 내 문장 고쳐 쓰기 1~4", "🛑 Fehler-Stopp 카드 소리 내어 읽기"]],
+  ["2026-12-13", "일", ["🎬 영상 2편", "✏️ 고쳐 쓰기 5~8", "🗺 쓰기 계획표만 2번 (그림 과제·신문 과제, 각 10분)", "⏱ 모의고사 1번 (그림 4장, Ich = 동생!) → 엄마 채점"]],
+  ["2026-12-14", "월", ["🖼 그림 퀴즈 영상", "⏱ 모의고사 2번 (신문 기사) — 1번에서 깎인 칸만 집중", "📝 작문 페이지 ⑨ 대사 문장부호 10문제"]],
+  ["2026-12-15", "화", ["🎵 동사 노래", "✏️ 고쳐 쓰기 틀린 것만 다시", "✍️ 도입 3개만 쓰기 (W-질문 + Da ahnte ich noch nicht …)", "🛑 Fehler-Stopp 카드 · 일찍 자기 (긴 글 쓰기 ✗)"]],
+  ["2026-12-16", "수", ["🎯 시험! 과제 밑줄 → 계획 10분 → 쓰기 → 마지막 10분 = Präteritum·쉼표·문단 확인"]]
+];
+$("plan").innerHTML = PLAN.map(([d, w, xs]) => `<div class="day ${d === today() ? "today" : ""}"><b>${d.slice(5).replace("-", "/")} (${w})${d === today() ? "<br>👉 오늘" : ""}</b><div>${xs.map(x => "• " + x).join("<br>")}</div></div>`).join("");
+
+/* ---------- 고쳐 쓰기 ---------- */
+const FIX = [
+  { w: "Am Abend gingen meine Eltern zu unserem Elterngespräch.", ko: "도입: 언제·어디서·무슨 상황? + 궁금증 한 문장 (2~3문장으로)", m: "An einem Montagabend putzten mein Bruder und ich gerade Zähne. Meine Eltern hatten es eilig, denn sie wollten zum Elternabend in die Schule. Da ahnte ich noch nicht, dass wir in dieser Nacht nicht viel Zeit in unseren Betten verbringen würden." },
+  { w: "Aber davor haben uns unsere Eltern verabschiedet und gesagt: „Seid schön brav, ok?“", ko: "순서대로 · Präteritum · 한 사람이 말하기 · ok ✗", m: "Bevor sie gingen, umarmte uns Mama. „Seid schön brav und schlaft bald!“, sagte sie." },
+  { w: "Nach so 30 min später weckte mich eine Musik und ich hatte so Schiss, dass ich mir fast in die Hose gemacht habe.", ko: "Plötzlich · 감정은 처음엔 약하게 (잘못 들었나?) · Präteritum · 글 말투", m: "Plötzlich weckte mich ein seltsames Geräusch. War das Musik? Ich rieb mir die Augen und lauschte. Bildete ich mir das nur ein? Mir wurde etwas mulmig." },
+  { w: "Dann bin ich unter meiner Decke reingesprungen und dachte: „Soll ich meine Schwester aufwecken?“", ko: "Präteritum · reingesprungen ✗ · dachte → fragte mich", m: "Ich zog mir die Decke über das Gesicht und fragte mich: „Soll ich meine Schwester aufwecken?“" },
+  { w: "Ich habe so 1 min überlegt, dann hab ich mich entschieden, meine Schwester aufzuwecken.", ko: "요약 ✗ → 장면으로 (대사·반응)", m: "„Lena, wach auf!“, flüsterte ich und rüttelte sie an der Schulter. „Was ist los?“, murmelte sie verschlafen." },
+  { w: "Ich erklärte ihr alles. Dann sind wir aufgestanden.", ko: "«다 설명했다» = 요약 → 대사로 보여 주기 + Präteritum + 문단", m: "„Hörst du das?“, flüsterte ich. Von unten kam nur ein Gähnen. „Typisch“, dachte ich. Da ertönte das Geräusch erneut. Meine Schwester zuckte zusammen. „Was war das?“, fragte sie mit piepsiger Stimme. Leise standen wir auf." },
+  { w: "Wir schlichen die Treppe runter, aber es hat laut geknarrt. Wir haben uns abwechselnd angeguckt.", ko: "runter ✗ · Präteritum · angeguckt ✗", m: "Wir schlichen die Treppe hinunter, doch die Stufen knarrten laut. Wir sahen uns erschrocken an und hielten den Atem an." },
+  { w: "Es war so weit, wir mussten die Tür öffnen. Ich hatte einen Lachflash, das waren zwei Katzen.", ko: "연결 + 왜? · 절정은 천천히 · 새 문단으로 결말 · Lachflash ✗", m: "Jetzt gab es kein Zurück mehr. Mit zitternder Hand drückte ich die Türklinke hinunter. Die Tür quietschte. Im Mondlicht erkannte ich zwei Katzen, die auf unserem Klavier herumsprangen!\n\nMir fiel ein Stein vom Herzen und ich lachte erleichtert auf." }
+];
+function renderFix() {
+  $("fix").innerHTML = FIX.map((f, i) => `<div class="ex"><b>${i + 1}.</b> <span class="bad de" style="text-decoration:none;color:#b91c1c">${esc(f.w)}</span><div class="muted">💡 ${esc(f.ko)}</div>
+    <textarea data-i="${i}" placeholder="여기에 고쳐 써요 …">${esc((st.fix[i] || {}).t || "")}</textarea>
+    <button class="btn gray" data-show="${i}">👀 모범 보기</button> <button class="btn green" data-ok="${i}">✅ 비슷하게 맞았어요</button> <button class="btn" data-no="${i}">❌ 다시 할래요</button>
+    <div class="model rule ok de" id="m${i}">${esc(f.m).replace(/\n/g, "<br>")}</div>${(st.fix[i] || {}).r ? `<div class="muted">기록: ${st.fix[i].r === "ok" ? "✅" : "❌ 다시"}</div>` : ""}</div>`).join("");
+  document.querySelectorAll("#fix textarea").forEach(t => t.oninput = () => { st.fix[t.dataset.i] = { ...(st.fix[t.dataset.i] || {}), t: t.value }; save(); });
+  document.querySelectorAll("[data-show]").forEach(b => b.onclick = () => $("m" + b.dataset.show).classList.toggle("on"));
+  document.querySelectorAll("[data-ok],[data-no]").forEach(b => b.onclick = () => { const i = b.dataset.ok ?? b.dataset.no, ok = b.dataset.ok !== undefined; st.fix[i] = { ...(st.fix[i] || {}), r: ok ? "ok" : "no" }; logIt(ok, "Fix " + (+i + 1)); renderFix(); });
+  const n = Object.values(st.fix).filter(x => x.r === "ok").length; $("fixscore").textContent = `✅ ${n} / ${FIX.length}`;
+}
+renderFix();
+
+/* ---------- 계획표 ---------- */
+const PF = [
+  ["persp", "👁 누구 시점? (과제에서 밑줄) — Ich = ?"],
+  ["title", "🏷 제목 (궁금하게, 결말 비밀)"],
+  ["ein", "🚪 도입: Wer? Wann? Wo? + Da ahnte ich noch nicht, dass …"],
+  ["s1", "① 사건 시작 (감정 1: 이상하다?)"],
+  ["s2", "② 긴장 올라감 (감정 2~3: 소름, 심장)"],
+  ["hp", "🔥 절정 — 슬로모션: 소리·보이는 것·몸·생각·대사 (감정 5)"],
+  ["aus", "🏁 결말: 정체 밝혀짐 + 기분 (Mir fiel ein Stein vom Herzen …)"],
+  ["wort", "📦 쓸 단어 5개 (동사·형용사)"]
+];
+$("planform").innerHTML = PF.map(([k, l]) => `<label style="display:block;margin:8px 0 2px;font-weight:700;font-size:14px">${l}</label><input class="in" data-k="${k}" value="${esc(st.plans[k] || "")}">`).join("") + `<button class="btn gray" id="pclear">🧹 새 계획</button>`;
+document.querySelectorAll("#planform input").forEach(x => x.oninput = () => { st.plans[x.dataset.k] = x.value; save(); });
+$("pclear").onclick = () => { st.plans = {}; save(); document.querySelectorAll("#planform input").forEach(x => x.value = ""); };
+
+/* ---------- 모의고사 ---------- */
+const IMG = "./img/geschichte/";
+const TASKS = [
+  { img: ["b1_geraeusch", "b2_treppe", "b3_schatten", "b4_aufloesung"], t: "Betrachte die Bildfolge genau und erzähle dazu eine spannende und unheimliche Geschichte. Erzähle aus der Ich-Perspektive der jüngeren Schwester.", ko: "그림 4장 · 시점 = 동생(나 아님!) · 3번 그림이 절정" },
+  { img: ["e1_nebel"], t: "Zeitungsmeldung: «Nachtwanderung im Nebel – Bei einer Nachtwanderung verlor eine Schülerin im dichten Nebel ihre Klasse. Nach einer Stunde fanden Helfer das Mädchen; es hatte sich nur leicht am Fuß verletzt.» Erzähle die Geschichte aus der Ich-Perspektive des Mädchens.", ko: "신문 기사 · 시점 = 길 잃은 여자아이 · 결말은 기사와 같게" },
+  { img: ["s5_schrank"], t: "Erzähle zu dem Bild eine spannende Geschichte. Erzähle aus der Ich-Perspektive des Kindes im Bett. Was ist im Schrank?", ko: "그림 한 장 · 시점 = 침대 속 아이 · 반전 결말" },
+  { img: ["s1_schloss"], t: "Erzähle zu dem Bild eine unheimliche Geschichte aus der Sicht des Jungen. Baue wörtliche Rede ein.", ko: "그림 한 장 · 시점 = 남자아이 · 대사 꼭 넣기" }
+];
+let ti = st.ti || 0;
+function renderTask() { const T = TASKS[ti]; $("task").innerHTML = `<div class="imgs" style="grid-template-columns:repeat(${T.img.length > 1 ? 2 : 1},1fr)">${T.img.map((k, i) => `<div style="position:relative"><img src="${IMG}${k}.jpg" alt="Bild ${i + 1}">${T.img.length > 1 ? `<b style="position:absolute;left:8px;top:6px;background:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px">${i + 1}</b>` : ""}</div>`).join("")}</div><div class="rule de"><b>Aufgabe:</b> ${esc(T.t)}</div><div class="muted">💡 ${T.ko}</div>`; }
+renderTask();
+$("nexttask").onclick = () => { ti = (ti + 1) % TASKS.length; st.ti = ti; save(); renderTask(); };
+$("essay").value = st.draft || ""; $("title").value = st.dtitle || "";
+$("essay").oninput = () => { st.draft = $("essay").value; save(); }; $("title").oninput = () => { st.dtitle = $("title").value; save(); };
+let left = 0, tick = null;
+const PH = [[0.083, "📌 과제 읽고 밑줄 (누구 시점?)"], [0.25, "🗺 쓰기 계획표 채우기"], [0.833, "✍️ 쓰기 (절정은 길게!)"], [1, "🔍 고치기: Präteritum · 쉼표 · 문단 · 말투"]];
+function show() { const tot = (+$("mins").value || 60) * 60; $("clock").textContent = `${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`; const done = 1 - left / tot; $("phase").textContent = left <= 0 ? "⏰ 끝! 펜 내려놓기" : PH.find(p => done < p[0])[1]; }
+$("start").onclick = () => { if (!left) left = (+$("mins").value || 60) * 60; clearInterval(tick); tick = setInterval(() => { left = Math.max(0, left - 1); show(); if (!left) clearInterval(tick); }, 1000); show(); };
+$("stopb").onclick = () => clearInterval(tick);
+$("mins").onchange = () => { left = 0; $("clock").textContent = `${$("mins").value}:00`; };
+
+/* 자동 검사 */
+const UMG = ["schiss", "lachflash", "ok", "okay", "runter", "rauf", "rein", "raus", "gucken", "guckte", "geguckt", "angeguckt", "krass", "voll", "mega", "kriegte", "gecheckt", "nix", "min"];
+$("auto").onclick = () => {
+  const raw = $("essay").value, out = [];
+  const noSpeech = raw.replace(/[„"«“][^„"«»“”]*[“”"»]/g, " ");
+  const perf = [...noSpeech.matchAll(/\b(habe|hast|hat|haben|habt|hab|bin|bist|ist|sind|seid)\b[^.!?]*?\b(ge[a-zäöüß]{2,}(t|en)|[a-zäöüß]+ge[a-zäöüß]+(t|en)|[a-zäöüß]+iert)\b/gi)].map(m => m[0]);
+  out.push(perf.length ? `❌ Perfekt ${perf.length}번: ${perf.slice(0, 5).map(esc).join(" · ")}` : "✅ Präteritum 잘 지킴");
+  const low = " " + raw.toLowerCase().replace(/[^a-zäöüß0-9 ]/g, " ") + " "; const um = UMG.filter(w => low.includes(" " + w + " "));
+  out.push(um.length ? `❌ 친구 말투: ${um.join(", ")}` : "✅ 글 말투");
+  const paras = raw.split(/\n\s*\n/).filter(p => p.trim()).length; out.push(`${paras >= 3 ? "✅" : "❌"} 문단 ${paras}개 (3개 이상)`);
+  out.push(/[„“"]/.test(raw) ? "✅ 대사 있음" : "⚠️ 대사 없음");
+  out.push(/ahnte|wusste noch nicht/i.test(raw.split(/\n\s*\n/)[0] || "") ? "✅ 도입에 궁금증 문장" : "⚠️ 도입 끝에 «Da ahnte ich noch nicht, dass …»");
+  const sum = raw.match(/erklärte (ihr|ihm) alles|\d+\s*min|später\b|und so weiter/i); if (sum) out.push(`⚠️ 요약 같은 곳: «${esc(sum[0])}» → 장면으로`);
+  const dann = (raw.match(/(^|[.!?“"]\s*)Dann\b/gm) || []).length; if (dann > 2) out.push(`⚠️ «Dann» 시작 ${dann}번`);
+  const words = raw.split(/\s+/).filter(Boolean).length; out.push(`📏 단어 ${words}개`);
+  $("autores").innerHTML = `<div class="rule tip">${out.join("<br>")}<br><span class="muted">컴퓨터 추측 · 시점·내용은 엄마가 확인</span></div>`;
+};
+
+/* 엄마 채점표 */
+const RASTER = [
+  ["Inhalt", "시점이 과제와 같다 (Ich = 과제의 그 사람)", 4],
+  ["Inhalt", "요약 없이 장면으로 (대사·소리·생각)", 4],
+  ["Inhalt", "절정이 가장 길고 슬로모션", 3],
+  ["Inhalt", "감정이 계단처럼 (처음 약하게 → 절정 최고)", 3],
+  ["Inhalt", "결말: 정체 + 기분", 2],
+  ["Aufbau", "도입: 언제·어디·누가 + 궁금증 문장", 2],
+  ["Aufbau", "문단 3개 이상 (빈 줄)", 2],
+  ["Aufbau", "순서대로, 연결 자연스러움 (Plötzlich, Kurz darauf …)", 2],
+  ["Aufbau", "제목: 궁금하지만 결말 비밀", 1],
+  ["Sprache", "Präteritum (대사 밖 Perfekt 0~1개)", 3],
+  ["Sprache", "친구 말투 없음", 2],
+  ["Sprache", "딱 맞는 동사·형용사 (schlich, flüsterte, mucksmäuschenstill …)", 2],
+  ["Recht.", "쉼표 (dass·als·weil·was 앞 / 이름 뒤)", 2],
+  ["Recht.", "대사 부호 „…“, sagte er. / Er rief: „…“", 2]
+];
+let rs = {};
+function renderRaster() {
+  $("raster").innerHTML = RASTER.map(([a, t, p], i) => `<label><input type="checkbox" data-i="${i}" ${rs[i] ? "checked" : ""}> <b>${a}</b> · ${t} <span class="pts">${p}점</span></label>`).join("");
+  document.querySelectorAll("#raster input").forEach(c => c.onchange = () => { rs[c.dataset.i] = c.checked; calc(); });
+  calc();
+}
+function calc() {
+  const max = RASTER.reduce((s, r) => s + r[2], 0), got = RASTER.reduce((s, r, i) => s + (rs[i] ? r[2] : 0), 0), p = got / max;
+  const note = p >= .92 ? 1 : p >= .8 ? 2 : p >= .67 ? 3 : p >= .5 ? 4 : p >= .3 ? 5 : 6;
+  $("note").textContent = `${got} / ${max}점 → 예상 Note ${note}`;
+  const miss = RASTER.filter((r, i) => !rs[i]).slice(0, 3).map(r => r[1]);
+  $("note").title = miss.join(" · ");
+  return { got, max, note, miss };
+}
+renderRaster();
+$("savep").onclick = () => {
+  const c = calc(); if (!$("essay").value.trim()) return;
+  st.tests.unshift({ d: today(), task: TASKS[ti].ko, title: $("title").value, text: $("essay").value, got: c.got, max: c.max, note: c.note, miss: c.miss });
+  st.tests = st.tests.slice(0, 20); logIt(c.note <= 2, `Probe Note ${c.note}`);
+  const k = today(); st.log[k].texts = (st.log[k].texts || 0) + 1;
+  st.draft = ""; st.dtitle = ""; rs = {}; save(); $("essay").value = ""; $("title").value = ""; renderRaster(); renderPast(); $("savep").textContent = "✅ 저장됨";
+};
+function renderPast() { $("past").innerHTML = st.tests.map(t => `<div class="rule"><b>${t.d} · ${esc(t.task)} · ${t.got}/${t.max}점 · Note ${t.note}</b><br>${t.miss.length ? "다음엔: " + t.miss.map(esc).join(" · ") + "<br>" : ""}<b>${esc(t.title || "")}</b><br>${esc(t.text).replace(/\n/g, "<br>")}</div>`).join("") || "아직 없어요"; }
+renderPast();
+</script>
+</body>
+</html>
