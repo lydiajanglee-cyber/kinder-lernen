@@ -58,7 +58,7 @@ details summary{cursor:pointer;font-weight:700}
 <body>
 <header><div class="in">
   <a href="./index.html">← 처음으로</a>
-  <h1>🇩🇪 엄마 독일어 C1 트레이너</h1>
+  <h1>🇩🇪 엄마 독일어 — telc B2 먼저, 그다음 C1</h1>
   <div class="streak" id="streak"></div>
   <nav id="nav"></nav>
 </div></header>
@@ -119,6 +119,22 @@ details summary{cursor:pointer;font-weight:700}
     <h2>🎯 telc Deutsch B2 — 먼저 통과할 시험</h2>
     <p>의사 면허는 보통 <b>일반 독일어 B2 증명 → 의료 전문 언어 시험(C1)</b> 순서예요. 그래서 지금은 telc B2가 1순위예요.</p>
     <div class="row"><span>시험 날짜</span><input type="date" id="telcDate" style="font:inherit;padding:7px;border:1px solid var(--line);border-radius:10px"><b id="telcLeft"></b></div>
+  </div>
+
+  <div class="card">
+    <h2>🚀 최단 코스 — 6주</h2>
+    <p class="tip">👉 <b>지금 바로 시험부터 신청</b>하세요. 가까운 telc 시험 센터(VHS 등)의 가장 빠른 B2 날짜를 잡아요. 접수 마감이 보통 시험 몇 주 전이라, 날짜를 먼저 잡는 게 제일 빨라요.</p>
+    <h3>1주차 진단 — 공식 모의고사 1회, 실제 시간대로</h3>
+    <div class="row">
+      <label>읽기 <input type="text" inputmode="numeric" id="dgL" size="3">/75</label>
+      <label>문법 <input type="text" inputmode="numeric" id="dgS" size="3">/30</label>
+      <label>듣기 <input type="text" inputmode="numeric" id="dgH" size="3">/75</label>
+      <label>쓰기 <input type="text" inputmode="numeric" id="dgW" size="3">/45</label>
+      <label>말하기(혼자 녹음해 추정) <input type="text" inputmode="numeric" id="dgM" size="3">/75</label>
+    </div>
+    <div id="dgRes" style="margin-top:8px"></div>
+    <h3>주별 체크</h3>
+    <div id="fastList"></div>
   </div>
 
   <div class="card">
@@ -617,7 +633,7 @@ const dayNo = () => Math.floor(Date.now() / 864e5);
 function mark(kind) { const d = S.days[today()] || (S.days[today()] = {}); d[kind] = (d[kind] || 0) + 1; save(); streak(); }
 
 /* ---- tabs ---- */
-const TABS = [["plan","🗺 계획"],["telc","🎯 telc B2"],["sprint","🗣 말하기"],["drei","✍️ 3문장"],["hoer","🎧 귀 뚫기"],["heft","📒 단어장"],["fsi","🗓 주간 주제"],["paar","⚖️ 헷갈리는 짝"],["log","📈 기록"]];
+const TABS = [["telc","🎯 telc B2"],["plan","🗺 C1 계획"],["sprint","🗣 말하기"],["drei","✍️ 3문장"],["hoer","🎧 귀 뚫기"],["heft","📒 단어장"],["fsi","🗓 주간 주제"],["paar","⚖️ 헷갈리는 짝"],["log","📈 기록"]];
 $("nav").innerHTML = TABS.map(([k, n]) => `<button data-t="${k}">${n}</button>`).join("");
 function tab(k) {
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.t === k));
@@ -913,10 +929,39 @@ $("bAi").onclick = () => {
 };
 telcLeft(); sbShow(); sbScore(); mNew(); bShow();
 
+/* ---- telc fast track ---- */
+const FAST = [
+ ["1주", "시험 신청 + 공식 모의고사 1회(실제 시간대로) → 위 칸에 점수 입력 · 편지 표현 카드 15장 시작"],
+ ["2주", "✉️ 편지 주간: 편지 표현 15장 다 외우기 · 편지 3통(30분 타이머) → AI 교정 → 고친 문장 단어장에"],
+ ["3주", "🎙 말하기 주간: 말하기 표현 25장 · 매일 1~3부 하나씩 타이머 연습 · 같이 연습할 사람 한 명 구하기(같은 반·탠덤)"],
+ ["4주", "📖 읽기·문법 주간: 문법 빈칸 매일 20문제 · 모의고사 읽기 부분별로 시간 재기(90분에 읽기 5부분+문법 2부분)"],
+ ["5주", "🎧 듣기 주간: 모의고사 듣기를 귀 뚫기 방식으로(10번 듣기 → 테스트 → 안 들린 곳만 대본) · 약한 부분 하나 더"],
+ ["6주", "🏁 모의고사 2회 실제 시간대로 · 새 공부 X, 틀린 것만 · 시험 전날 편지 뼈대·말하기 순서만 한 번 소리 내서"]
+];
+S.telc.fast = S.telc.fast || {}; S.telc.dg = S.telc.dg || {};
+function fastRender() {
+  $("fastList").innerHTML = FAST.map((f, i) => `<label class="step"><input type="checkbox" data-i="${i}" ${S.telc.fast[i] ? "checked" : ""}><span><b>${f[0]}</b> · ${esc(f[1])}</span></label>`).join("");
+}
+$("fastList").onchange = e => { const i = e.target.dataset.i; if (i == null) return; S.telc.fast[i] = e.target.checked; save(); };
+const DG = [["dgL", "읽기", 75], ["dgS", "문법", 30], ["dgH", "듣기", 75], ["dgW", "쓰기", 45], ["dgM", "말하기", 75]];
+function dgRender() {
+  const v = {}; DG.forEach(([id]) => { $(id).value = S.telc.dg[id] ?? ""; v[id] = parseFloat(S.telc.dg[id]); });
+  if (["dgL", "dgS", "dgH", "dgW"].some(k => isNaN(v[k]))) { $("dgRes").innerHTML = '<span class="mute">점수를 넣으면 합격선과 가장 약한 부분을 알려 줘요.</span>'; return; }
+  const w = v.dgL + v.dgS + v.dgH + v.dgW, weak = DG.filter(([id]) => !isNaN(v[id])).sort((a, b) => v[a[0]] / a[2] - v[b[0]] / b[2])[0];
+  let h = `필기 <b>${w}/225</b> (합격선 135) ${w >= 135 ? "✅" : `→ ${135 - w}점 더`}`;
+  if (!isNaN(v.dgM)) h += ` · 말하기 <b>${v.dgM}/75</b> (합격선 45) ${v.dgM >= 45 ? "✅" : `→ ${45 - v.dgM}점 더`}`;
+  h += `<br>가장 약한 부분: <b>${weak[1]}</b> (${Math.round(v[weak[0]] / weak[2] * 100)}%) → 그 주차를 2주로 늘리세요.`;
+  if (w >= 150 && (isNaN(v.dgM) || v.dgM >= 50)) h += `<br>🟢 지금도 거의 합격권이에요. 6주보다 빨리 봐도 돼요.`;
+  else if (w < 110) h += `<br>🔴 지금은 합격선과 차이가 커요. 8~10주로 잡는 게 안전해요.`;
+  $("dgRes").innerHTML = h;
+}
+DG.forEach(([id]) => $(id).oninput = e => { S.telc.dg[id] = e.target.value.trim(); save(); dgRender(); });
+fastRender(); dgRender();
+
 /* ---- init ---- */
 $("months").innerHTML = MONTHS.map((r, i) => `<tr${i === Math.min(MONTHS.length - 1, monthIdx()) ? ' style="background:#fff6ea"' : ""}><th>${r[0]}</th><td><b>${r[1]}</b><br><span class="mute">${r[2]}</span></td></tr>`).join("");
 renderDrei(); dreiPrompt(); renderHoer(); renderExpr(); renderHeft(); renderFsi(); streak(); next();
-tab((location.hash || "#plan").slice(1));
+tab((location.hash || "#telc").slice(1));
 </script>
 </body>
 </html>
