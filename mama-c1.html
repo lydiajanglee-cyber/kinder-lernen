@@ -96,6 +96,7 @@ details summary{cursor:pointer;font-weight:700}
 
   <div class="card">
     <h2>🩺 목표 시험 — 의사 면허용 독일어</h2>
+    <p class="tip">👉 순서: <b>① telc B2 먼저</b>(«🎯 telc B2» 탭) → ② 아래 의료 전문 언어 시험. telc 공부하는 동안에도 «🗣 말하기»는 매일 해요.</p>
     <p>보통 의사 면허(Approbation)에는 일반 독일어 B2 증명과, 주 의사협회(바이에른은 Bayerische Landesärztekammer)의 <b>의료 전문 언어 시험(Fachsprachprüfung, C1 수준)</b>이 필요해요. 시험은 대개 세 부분, 각 20분 안팎이에요.</p>
     <ol>
       <li><b>의사-환자 대화</b>: 배우 환자에게 문진(Anamnese)하고 쉬운 말로 설명 → 앱 «🩺 문진»·«🗣 환자 설명» 카드</li>
@@ -109,6 +110,67 @@ details summary{cursor:pointer;font-weight:700}
     <h2>📈 2~3달마다 진단</h2>
     <p>일주일 만에 늘었는지 보면 안 돼요. 2~3달마다 아래를 보세요. 하나라도 오르면 맞는 길이에요.</p>
     <ul><li>읽기 속도(«📈 기록» 탭에서 재기)</li><li>한 번에 들리는 덩어리 길이</li><li>월 1회 같은 주제로 2분 말하기 녹음 → 지난달과 비교</li></ul>
+  </div>
+</section>
+
+<!-- telc B2 -->
+<section id="t-telc">
+  <div class="card">
+    <h2>🎯 telc Deutsch B2 — 먼저 통과할 시험</h2>
+    <p>의사 면허는 보통 <b>일반 독일어 B2 증명 → 의료 전문 언어 시험(C1)</b> 순서예요. 그래서 지금은 telc B2가 1순위예요.</p>
+    <div class="row"><span>시험 날짜</span><input type="date" id="telcDate" style="font:inherit;padding:7px;border:1px solid var(--line);border-radius:10px"><b id="telcLeft"></b></div>
+  </div>
+
+  <div class="card">
+    <h2>📋 시험 구성</h2>
+    <table>
+      <tr><th>읽기 + 문법 빈칸</th><td>90분 · 읽기 5부분(제목 고르기, 긴 글 이해, 광고 고르기 등) + <b>Sprachbausteine</b> 2부분(빈칸에 맞는 단어)</td></tr>
+      <tr><th>듣기</th><td>약 20분 · 3부분, 맞다/틀리다 고르기 (인터뷰는 두 번 들려줘요)</td></tr>
+      <tr><th>쓰기</th><td>30분 · 두 과제 중 하나를 골라 <b>편지·메일</b>(불만, 문의 등). 제시된 항목을 빠짐없이</td></tr>
+      <tr><th>말하기</th><td>2명이 함께, 약 15분 (준비 20분) · ① 한 주제로 짧은 발표+질문 ② 짧은 글을 보고 토론 ③ 둘이 함께 무엇을 계획하기</td></tr>
+    </table>
+    <p class="mute">필기(읽기·문법·듣기·쓰기)와 말하기를 <b>따로</b> 각각 60% 넘겨야 해요. 과제 세부 형식은 telc 공식 «Übungstest» 모의고사로 꼭 한 번 확인하세요.</p>
+  </div>
+
+  <div class="card">
+    <h2>⏱ telc 하루 루틴 (바쁜 날 15분)</h2>
+    <table>
+      <tr><th>매일</th><td>🗣 «🎯 telc 말하기 표현» 또는 «✉️ telc 편지 표현» 카드 10장 (5분) · 아래 문법 빈칸 10문제 (5분) · 3문장 1번</td></tr>
+      <tr><th>주 2회</th><td>말하기 연습 1~3부 중 하나 (아래, 타이머)</td></tr>
+      <tr><th>주 1회</th><td>편지 1통, 30분 재고 쓰기 → AI 교정 · 공식 모의고사 읽기 또는 듣기 한 부분</td></tr>
+      <tr><th>마지막 2주</th><td>모의고사 전체를 실제 시간대로 2번. 새 공부 X, 틀린 것만</td></tr>
+    </table>
+    <p class="tip">💡 런던쌤 «덩어리» 원리가 telc에 제일 잘 맞아요. 말하기·쓰기 점수는 대부분 <b>정해진 표현을 자연스럽게 꺼내는지</b>에서 나와요.</p>
+  </div>
+
+  <div class="card">
+    <h2>🧩 문법 빈칸 (Sprachbausteine)</h2>
+    <div id="sbQ"></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="sbNext">다음 문제 ▶</button><span class="mute" id="sbScore"></span></div>
+  </div>
+
+  <div class="card">
+    <h2>🎙 말하기 연습</h2>
+    <div class="row">
+      <select id="mTeil"><option value="teil1">1부 · 발표 (1분 30초)</option><option value="teil2">2부 · 토론 (3분)</option><option value="teil3">3부 · 함께 계획 (3분)</option></select>
+      <button class="btn" id="mNew">다른 주제</button>
+    </div>
+    <div class="big-ko" id="mTopic" style="font-size:20px"></div>
+    <div class="mute" id="mGuide"></div>
+    <div class="timer" id="mTimer"></div>
+    <div class="center"><button class="mic" id="mMic">🎤</button></div>
+    <div class="heard" id="mHeard"></div>
+    <div class="mute" id="mInfo"></div>
+  </div>
+
+  <div class="card">
+    <h2>✉️ 편지 쓰기 (30분)</h2>
+    <div class="row"><select id="bSel"></select><button class="btn p" id="bStart">⏱ 30분 시작</button><b id="bTimer"></b></div>
+    <p id="bSit" style="margin:10px 0 4px"></p>
+    <ul id="bPts"></ul>
+    <details><summary>뼈대 보기</summary><p class="mute">Betreff: … / Sehr geehrte Damen und Herren, / ① 쓰는 이유 (Ich schreibe Ihnen, weil …) / ② 항목마다 한 단락, 연결어(außerdem, zudem, deshalb, leider) / ③ 요청·기대 (Deshalb bitte ich Sie, …) / Ich freue mich auf Ihre baldige Antwort. / Mit freundlichen Grüßen</p></details>
+    <textarea id="bText" placeholder="여기에 독일어로 쓰세요"></textarea>
+    <div class="row"><span class="mute" id="bWords">0단어</span><button class="btn" id="bSave">저장</button><button class="btn o" id="bAi">AI 교정 부탁문 복사</button></div>
   </div>
 </section>
 
@@ -435,6 +497,92 @@ const FSI = [
  {w: "8주", t: "설명·동의 (Aufklärung)", q: "Klären Sie einen Patienten über eine Magenspiegelung auf.", chunks: ["Ich erkläre Ihnen kurz, was wir machen.", "Sie bekommen vorher ein leichtes Schlafmittel.", "Die Untersuchung dauert etwa zehn Minuten.", "Mögliche Risiken sind ...", "Haben Sie dazu noch Fragen?"]},
 ];
 
+// ---- telc Deutsch B2 ----
+Object.assign(DECKS, {
+ "telc_m": {name: "🎯 telc 말하기 표현", items: [
+  ["오늘은 ~에 대해 말씀드리고 싶어요.", "Today I'd like to talk about …", "Ich möchte heute über das Thema … sprechen."],
+  ["먼저 제 경험부터 말할게요.", "First, my own experience.", "Ich fange mit meinen eigenen Erfahrungen an."],
+  ["한국에서는 보통 이래요.", "In Korea it's usually like this.", "In meinem Heimatland Korea ist es meistens so, dass …"],
+  ["독일과 비교하면 ~", "Compared to Germany …", "Im Vergleich zu Deutschland …"],
+  ["장점은 ~이고, 단점은 ~예요.", "One advantage is …, one disadvantage is …", "Ein Vorteil ist …, ein Nachteil ist …"],
+  ["제 생각에는 ~", "In my opinion …", "Meiner Meinung nach …"],
+  ["예를 하나 들게요.", "Let me give an example.", "Ich nenne mal ein Beispiel."],
+  ["제 발표는 여기까지예요. 질문 있으세요?", "That's all from me. Any questions?", "Das war's von meiner Seite. Haben Sie noch Fragen?"],
+  ["좋은 질문 감사해요.", "Thanks for the question.", "Danke für die Frage."],
+  ["확실하진 않지만 제 생각엔 ~", "I'm not sure, but I think …", "Da bin ich mir nicht ganz sicher, aber ich denke, …"],
+  ["텍스트에 따르면 ~", "According to the text …", "Laut dem Text …"],
+  ["그 점은 동의해요.", "I agree with you on that.", "Da stimme ich Ihnen zu."],
+  ["그건 조금 다르게 봐요.", "I see that a bit differently.", "Das sehe ich etwas anders."],
+  ["좋은 지적이에요, 그런데 ~", "Good point, but …", "Das ist ein guter Punkt, aber …"],
+  ["그게 정확히 무슨 뜻이에요?", "What exactly do you mean?", "Wie meinen Sie das genau?"],
+  ["한편으로는 ~, 다른 한편으로는 ~", "On the one hand …, on the other hand …", "Einerseits …, andererseits …"],
+  ["요약하자면 ~", "To sum up …", "Zusammenfassend kann man sagen, dass …"],
+  ["먼저 ~부터 정해요.", "Let's first decide …", "Lassen Sie uns zuerst klären, …"],
+  ["~하면 어떨까요?", "How about we …?", "Wie wäre es, wenn wir …?"],
+  ["좋은 생각이에요.", "That's a good idea.", "Das ist eine gute Idee."],
+  ["그건 좀 어려울 것 같아요, 왜냐하면 ~", "That might be difficult, because …", "Das finde ich etwas schwierig, weil …"],
+  ["그럼 이렇게 할까요?", "Shall we do it like this?", "Sollen wir es so machen?"],
+  ["누가 무엇을 맡을까요?", "Who takes care of what?", "Wer übernimmt was?"],
+  ["음료는 제가 맡을게요.", "I'll take care of the drinks.", "Ich kümmere mich um die Getränke."],
+  ["그럼 정리하면, 우리는 ~하기로 했어요.", "So we've agreed that …", "Also, wir haben vereinbart, dass …"]
+ ]},
+ "telc_s": {name: "✉️ telc 편지 표현", items: [
+  ["담당자님께,", "Dear Sir or Madam,", "Sehr geehrte Damen und Herren,"],
+  ["~에서 광고를 읽고 관심이 생겼어요.", "I read your ad in … and I'm interested.", "Ich habe Ihre Anzeige in … gelesen und interessiere mich für …"],
+  ["~에 대해 불만을 말씀드리려고 씁니다.", "I'm writing to complain about …", "Ich schreibe Ihnen, weil ich mich über … beschweren möchte."],
+  ["유감스럽게도 ~라는 걸 알게 됐어요.", "Unfortunately I noticed that …", "Leider musste ich feststellen, dass …"],
+  ["약속과 달리 ~", "Contrary to what was promised …", "Anders als versprochen …"],
+  ["~에 대해 몇 가지 여쭤보고 싶어요.", "I have a few questions about …", "Ich hätte noch einige Fragen zu …"],
+  ["~인지 알려 주시겠어요?", "Could you let me know whether …?", "Könnten Sie mir bitte mitteilen, ob …?"],
+  ["특히 ~가 궁금해요.", "I'm especially interested in …", "Besonders interessiert mich, …"],
+  ["그 밖에 ~도 알고 싶어요.", "I'd also like to know …", "Außerdem würde ich gern wissen, …"],
+  ["그래서 ~해 주시길 부탁드려요.", "Therefore I ask you to …", "Deshalb bitte ich Sie, … zu …"],
+  ["금액을 돌려주시길 기대합니다.", "I expect a refund.", "Ich erwarte, dass Sie mir den Betrag erstatten."],
+  ["가능한 한 빨리 처리해 주세요.", "Please deal with it as soon as possible.", "Bitte kümmern Sie sich so schnell wie möglich darum."],
+  ["그렇지 않으면 ~할 수밖에 없어요.", "Otherwise I'll have to …", "Sonst sehe ich mich gezwungen, …"],
+  ["빠른 답변 기다릴게요.", "I look forward to your reply.", "Ich freue mich auf Ihre baldige Antwort."],
+  ["감사합니다. (끝 인사)", "Kind regards,", "Mit freundlichen Grüßen"]
+ ]}
+});
+
+const TELC = {
+ teil1: ["Sollten Kinder in der Grundschule schon ein Handy haben?", "Lieber in der Großstadt oder auf dem Land leben?", "Online einkaufen oder im Geschäft?", "Wie wichtig ist Sport für Kinder?", "Ehrenamt — sollte jeder sich engagieren?", "Arbeiten im Ausland: Chancen und Probleme"],
+ teil2: ["Sollten Hausaufgaben abgeschafft werden?", "Soll das Handy an Schulen verboten werden?", "Homeoffice — gut für Familien?", "Sollte Fleisch teurer werden?", "Brauchen Kinder heute mehr Freizeit?"],
+ teil3: ["Eine Abschiedsfeier für eine Kollegin planen (wann, wo, Essen, Geschenk, wer macht was)", "Einen Ausflug mit der Klasse Ihres Kindes organisieren (Ziel, Fahrt, Kosten, Begleitung)", "Ein Sommerfest an der Schule planen (Programm, Essen, Werbung, Aufgaben)", "Einen Treffpunkt für neue Eltern im Kindergarten organisieren (Ort, Zeit, Einladung, Kinderbetreuung)"],
+ brief: [
+  {t: "Beschwerde: Sprachkurs", s: "Sie haben einen Deutschkurs (Intensivkurs, 4 Wochen) gebucht. Vieles war anders als in der Anzeige versprochen.", p: ["Grund für Ihr Schreiben", "Gruppengröße (Anzeige: max. 10, tatsächlich 22)", "Lehrerwechsel / ausgefallene Stunden", "Ihre Forderung (Geld zurück? Ersatzkurs?)"]},
+  {t: "Anfrage: Ferienbetreuung", s: "Sie haben eine Anzeige für ein Ferienprogramm für Kinder (8–12 Jahre) gelesen und möchten Ihre Kinder anmelden.", p: ["Grund für Ihr Schreiben", "Betreuungszeiten und Kosten", "Essen / Allergien", "Ermäßigung für Geschwister?"]},
+  {t: "Beschwerde: Online-Bestellung", s: "Sie haben online ein Bücherregal bestellt. Es kam zu spät und beschädigt an.", p: ["Grund für Ihr Schreiben", "Was genau kaputt war", "Ärger mit dem Kundenservice am Telefon", "Ihre Forderung"]},
+  {t: "Anfrage: Wohnung", s: "Sie suchen eine größere Wohnung und haben eine Anzeige gelesen.", p: ["Grund für Ihr Schreiben", "Größe / Zimmer / Schulen in der Nähe", "Nebenkosten und Kaution", "Besichtigungstermin"]}
+ ],
+ sb: [
+  ["Ich interessiere mich ___ den Kurs.", ["für","an","auf","über"], "sich interessieren für + Akk"],
+  ["Ich warte schon seit Tagen ___ Ihre Antwort.", ["auf","für","an","nach"], "warten auf + Akk"],
+  ["Ich möchte mich ___ den Lärm beschweren.", ["über","auf","für","an"], "sich beschweren über + Akk"],
+  ["Ich freue mich ___ Ihre baldige Antwort.", ["auf","über","an","für"], "auf = 앞으로 올 일 / über = 이미 일어난 일"],
+  ["Ich bedanke mich ___ Ihre Hilfe.", ["für","bei","an","über"], "sich bedanken für (일) / bei (사람)"],
+  ["Ich kümmere mich ___ die Kinder.", ["um","für","an","auf"], "sich kümmern um + Akk"],
+  ["Ich erinnere mich gern ___ meine Schulzeit.", ["an","auf","für","über"], "sich erinnern an + Akk"],
+  ["Sie hat sich ___ die Stelle beworben.", ["um","für","auf","an"], "sich bewerben um + Akk"],
+  ["Es hängt ___ Wetter ab.", ["vom","am","beim","zum"], "abhängen von + Dat"],
+  ["Könnten Sie mir sagen, ___ der Kurs noch frei ist?", ["ob","dass","wenn","als"], "예/아니오 궁금 = ob"],
+  ["___ ich krank war, konnte ich nicht kommen.", ["Da","Deshalb","Trotzdem","Denn"], "Da/Weil + 동사 끝"],
+  ["Ich war krank, ___ konnte ich nicht kommen.", ["deshalb","weil","obwohl","da"], "deshalb 뒤엔 동사가 바로 (konnte ich)"],
+  ["Ich lerne Deutsch, ___ ich als Ärztin arbeiten kann.", ["damit","um","weil","dass"], "주어가 있으면 damit, 없으면 um … zu"],
+  ["Ich lerne Deutsch, ___ als Ärztin zu arbeiten.", ["um","damit","für","dass"], "um … zu + Infinitiv"],
+  ["___ des schlechten Wetters fand das Fest statt.", ["Trotz","Obwohl","Wegen","Während"], "trotz + Genitiv (명사), obwohl + 문장"],
+  ["Der Kurs, ___ ich gebucht habe, war zu voll.", ["den","der","dem","dessen"], "buchen + Akk → den"],
+  ["Die Lehrerin, ___ Sohn in meiner Klasse ist, …", ["deren","dessen","die","der"], "여성 명사의 소유 = deren"],
+  ["Je früher Sie buchen, ___ günstiger ist es.", ["desto","als","wie","so"], "je … desto"],
+  ["Sowohl die Lehrer ___ auch die Eltern waren zufrieden.", ["als","wie","und","noch"], "sowohl … als auch"],
+  ["Weder ich ___ mein Mann hatte Zeit.", ["noch","oder","und","nicht"], "weder … noch"],
+  ["Ich bitte Sie, mir den Betrag ___ erstatten.", ["zu","um","für","dass"], "bitten, … zu + Infinitiv"],
+  ["___ ich den Vertrag gelesen hatte, habe ich unterschrieben.", ["Nachdem","Bevor","Seit","Als ob"], "Nachdem + 과거완료"],
+  ["Wenn ich mehr Zeit ___, würde ich öfter lesen.", ["hätte","habe","hatte","haben"], "가정 = Konjunktiv II: hätte"],
+  ["Die Wohnung ___ letzte Woche renoviert.", ["wurde","wird","ist","hat"], "과거 수동 = wurde + Partizip"]
+ ]
+};
+
 const PAAR = [
  {t:"약속 = Termin?", rule:"Termin = 병원·관청·업무 «예약» / verabredet sein = 친구와 만날 약속 / etwas vorhaben = 선약 있음 / versprechen = 약속하다(맹세)", ex:[["Ich habe einen Termin beim Zahnarzt.","치과 예약이 있어요."],["Ich bin heute mit einer Freundin verabredet.","오늘 친구랑 약속 있어."],["Ich habe heute Abend schon etwas vor.","오늘 저녁엔 선약이 있어요."]], q:[["오늘 저녁엔 친구랑 약속 있어: Ich bin heute Abend mit einer Freundin ___.",["verabredet","Termin","versprochen"],0],["치과 예약: Ich habe einen ___ beim Zahnarzt.",["Termin","Verabredung","Versprechen"],0]]},
  {t:"müssen nicht ≠ nicht dürfen", rule:"Du musst nicht … = 안 해도 돼 / Du darfst nicht … = 하면 안 돼. 환자에게 금지를 말할 땐 반드시 dürfen!", ex:[["Sie müssen morgen nicht nüchtern kommen.","내일 굶고 오지 않아도 돼요."],["Sie dürfen heute nichts mehr essen.","오늘은 더 이상 드시면 안 돼요."]], q:[["환자는 수술 전에 아무것도 먹으면 안 돼요: Der Patient ___ vor der OP nichts essen.",["darf","muss"],0],["내일은 일찍 안 일어나도 돼: Morgen ___ ich nicht früh aufstehen.",["muss","darf"],0]]},
@@ -469,7 +617,7 @@ const dayNo = () => Math.floor(Date.now() / 864e5);
 function mark(kind) { const d = S.days[today()] || (S.days[today()] = {}); d[kind] = (d[kind] || 0) + 1; save(); streak(); }
 
 /* ---- tabs ---- */
-const TABS = [["plan","🗺 계획"],["sprint","🗣 말하기"],["drei","✍️ 3문장"],["hoer","🎧 귀 뚫기"],["heft","📒 단어장"],["fsi","🗓 주간 주제"],["paar","⚖️ 헷갈리는 짝"],["log","📈 기록"]];
+const TABS = [["plan","🗺 계획"],["telc","🎯 telc B2"],["sprint","🗣 말하기"],["drei","✍️ 3문장"],["hoer","🎧 귀 뚫기"],["heft","📒 단어장"],["fsi","🗓 주간 주제"],["paar","⚖️ 헷갈리는 짝"],["log","📈 기록"]];
 $("nav").innerHTML = TABS.map(([k, n]) => `<button data-t="${k}">${n}</button>`).join("");
 function tab(k) {
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.t === k));
@@ -481,7 +629,7 @@ function streak() {
   let n = 0, d = new Date();
   while (S.days[d.toISOString().slice(0, 10)]) { n++; d.setDate(d.getDate() - 1); }
   const t = S.days[today()] || {};
-  $("streak").textContent = `🔥 연속 ${n}일 · 오늘 말하기 ${t.sprint || 0}장 · 3문장 ${t.drei || 0}번`;
+  $("streak").textContent = `🔥 연속 ${n}일 · 오늘 말하기 ${t.sprint || 0}장 · 3문장 ${t.drei || 0}번${t.telc ? ` · telc ${t.telc}` : ""}`;
 }
 
 /* ---- speech ---- */
@@ -706,6 +854,64 @@ $("recBtn").onclick = async () => {
     mr.start(); $("recBtn").textContent = "⏹ 멈춤"; let s = 0; const iv = setInterval(() => { if (!mr) return clearInterval(iv); s++; $("recInfo").textContent = `${s}초 / 120초`; if (s >= 120) mr.stop(); }, 1000);
   } catch (e) { alertBox("마이크를 쓸 수 없어요: " + e.message); }
 };
+
+/* ---- telc B2 ---- */
+S.telc = S.telc || {sbOk: 0, sbAll: 0, briefs: []};
+function telcLeft() {
+  const v = S.telcDate || ""; $("telcDate").value = v;
+  if (!v) { $("telcLeft").textContent = "← 날짜를 넣으면 남은 날을 세요"; return; }
+  const d = Math.ceil((new Date(v) - new Date(today())) / 864e5);
+  $("telcLeft").textContent = d > 0 ? `D-${d} (약 ${Math.ceil(d / 7)}주)` : d === 0 ? "오늘 시험! 화이팅" : "시험 끝";
+}
+$("telcDate").onchange = e => { S.telcDate = e.target.value; save(); telcLeft(); };
+let sbCur = null;
+function sbShow() {
+  const q = TELC.sb[Math.floor(Math.random() * TELC.sb.length)], opts = q[1].map((o, i) => [o, i === 0]).sort(() => Math.random() - .5);
+  sbCur = q;
+  $("sbQ").innerHTML = `<div style="font-size:19px;margin:6px 0">${esc(q[0])}</div>` + opts.map(([o, ok]) => `<button class="btn quizopt" data-ok="${ok ? 1 : 0}">${esc(o)}</button>`).join("") + `<div class="mute" id="sbWhy" style="margin-top:6px"></div>`;
+}
+$("sbQ").onclick = e => {
+  const b = e.target.closest("button"); if (!b || $("sbQ").dataset.done === "1") return;
+  $("sbQ").dataset.done = "1"; const ok = b.dataset.ok === "1";
+  b.classList.add(ok ? "g" : "r"); if (!ok) $("sbQ").querySelector('[data-ok="1"]').classList.add("g");
+  $("sbWhy").textContent = (ok ? "⭕ " : "❌ ") + sbCur[2];
+  S.telc.sbAll++; if (ok) S.telc.sbOk++; save(); mark("telc"); sbScore();
+};
+function sbScore() { $("sbScore").textContent = S.telc.sbAll ? `누적 ${S.telc.sbOk}/${S.telc.sbAll} (${Math.round(S.telc.sbOk / S.telc.sbAll * 100)}%)` : ""; }
+$("sbNext").onclick = () => { $("sbQ").dataset.done = "0"; sbShow(); };
+const M_GUIDE = {
+  teil1: "순서: ① 내 경험 → ② 한국은 어떤지 → ③ 장점·단점 → ④ 내 의견 → ⑤ «Das war's von meiner Seite. Haben Sie noch Fragen?»",
+  teil2: "글의 주장 한 줄 요약 («Laut dem Text …») → 내 의견+이유+예 → 상대 의견 받아치기(«Da stimme ich zu / Das sehe ich anders») → 요약",
+  teil3: "«Lassen Sie uns zuerst klären, …» → 항목마다 제안(«Wie wäre es, wenn …?») · 찬성/반대+이유 → «Wer übernimmt was?» → «Also, wir haben vereinbart, dass …»"
+};
+let mRec = null, mIv = null;
+function mNew() { const k = $("mTeil").value, a = TELC[k]; $("mTopic").textContent = a[Math.floor(Math.random() * a.length)]; $("mGuide").textContent = M_GUIDE[k]; $("mTimer").textContent = k === "teil1" ? "1:30" : "3:00"; $("mHeard").textContent = ""; $("mInfo").textContent = ""; }
+$("mTeil").onchange = mNew; $("mNew").onclick = mNew;
+$("mMic").onclick = () => {
+  if (mRec) { mRec.stop(); return; }
+  let s = $("mTeil").value === "teil1" ? 90 : 180; const t0m = Date.now();
+  mRec = listen((t, fin) => {
+    $("mHeard").textContent = t;
+    if (fin) { const w = norm(t).length, sec = Math.max(1, Math.round((Date.now() - t0m) / 1000)); $("mInfo").textContent = `${sec}초 동안 ${w}단어 (분당 ${Math.round(w / sec * 60)}단어 · B2 목표는 막힘 없이 분당 80단어 이상)`; S.log.push({d: today(), t: `telc 말하기 ${$("mTeil").value} ${w}단어`}); save(); mark("telc"); }
+  }, st => {
+    if (st === "start") { $("mMic").classList.add("rec"); mIv = setInterval(() => { s--; $("mTimer").textContent = `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`; if (s <= 0 && mRec) mRec.stop(); }, 1000); }
+    if (st === "end" || st === "error") { $("mMic").classList.remove("rec"); clearInterval(mIv); mRec = null; }
+  });
+  if (mRec) mRec.continuous = true;
+};
+$("bSel").innerHTML = TELC.brief.map((b, i) => `<option value="${i}">${esc(b.t)}</option>`).join("");
+function bShow() { const b = TELC.brief[$("bSel").value]; $("bSit").textContent = b.s; $("bPts").innerHTML = b.p.map(p => `<li>${esc(p)}</li>`).join(""); }
+$("bSel").onchange = bShow;
+let bIv = null;
+$("bStart").onclick = () => { clearInterval(bIv); let s = 1800; bIv = setInterval(() => { s--; $("bTimer").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s <= 0) { clearInterval(bIv); $("bTimer").textContent = "⏰ 끝!"; } }, 1000); };
+$("bText").oninput = () => { $("bWords").textContent = norm($("bText").value).length + "단어 (목표 150 안팎)"; };
+$("bSave").onclick = () => { const t = $("bText").value.trim(); if (!t) return; S.telc.briefs.push({d: today(), t: TELC.brief[$("bSel").value].t, x: t}); S.log.push({d: today(), t: "telc 편지 " + TELC.brief[$("bSel").value].t}); save(); mark("telc"); alertBox("저장했어요."); };
+$("bAi").onclick = () => {
+  const b = TELC.brief[$("bSel").value];
+  const p = `저는 telc Deutsch B2 시험을 준비하는 한국인이에요. 아래는 30분 안에 쓴 편지예요.\n과제: ${b.s}\n다룰 항목: ${b.p.join(" / ")}\n\n1) telc B2 쓰기 기준(과제 수행·구성·어휘·문법)으로 대략 점수와 이유\n2) 틀린 문장마다 고친 문장 + 한국어로 짧은 이유\n3) 이 편지를 B2 수준 모범답안으로 다시 써 주기\n4) 다음에 외워 쓸 덩어리 표현 5개\n\n---\n${$("bText").value}`;
+  navigator.clipboard.writeText(p).then(() => alertBox("복사했어요. ChatGPT·Claude에 붙여 넣으세요."), () => alertBox("복사가 안 됐어요."));
+};
+telcLeft(); sbShow(); sbScore(); mNew(); bShow();
 
 /* ---- init ---- */
 $("months").innerHTML = MONTHS.map((r, i) => `<tr${i === Math.min(MONTHS.length - 1, monthIdx()) ? ' style="background:#fff6ea"' : ""}><th>${r[0]}</th><td><b>${r[1]}</b><br><span class="mute">${r[2]}</span></td></tr>`).join("");
