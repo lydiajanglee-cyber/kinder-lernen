@@ -246,6 +246,7 @@ details summary{cursor:pointer;font-weight:700}
 <section id="t-hoer">
   <div class="card">
     <h2>🎧 귀 뚫기 1시간 — 듣기 속도 끌어올리기</h2>
+    <p class="mute">🛒 «생활» 대화 12개가 먼저 나와요(빵집·소아과 전화·학교 병결·이웃·난방 고장·약국·놀이터·구청·식당 예약·마트·미용실·친구). <b>Ich</b> = 내 역할이고, 그 대사는 «🗣 말하기 → 생활 대화 — 내 대사»에서 직접 말해 볼 수 있어요.</p>
     <p class="mute">조용한 곳, 커피 한 잔, 피곤하지 않을 때. 처음 30~40분은 안 들리는 게 정상이에요(정체기). 주 1회면 충분해요.</p>
     <div class="row"><select id="hText"></select><select id="hRate"><option value="0.75">0.75배</option><option value="0.9">0.9배</option><option value="1" selected>1배</option><option value="1.1">1.1배</option></select></div>
   </div>
@@ -255,6 +256,7 @@ details summary{cursor:pointer;font-weight:700}
     <div class="row"><button class="btn o" id="hPlay">▶ 재생</button><button class="btn" id="hStop">⏹ 멈춤</button><button class="btn" id="hToggle">👁 글 보이기/숨기기</button><span class="pill">들은 횟수 <b id="hCount">0</b></span></div>
     <p class="mute">글자를 누르면 «안 들린 단어»로 빨갛게 표시돼요.</p>
     <div id="hBody" class="hide" style="font-size:18px;line-height:1.9;margin-top:8px"></div>
+    <details id="hKoBox" style="margin-top:10px"><summary>🇰🇷 한국어 뜻 보기</summary><table id="hKo"></table></details>
   </div>
 </section>
 
@@ -460,46 +462,205 @@ const DECKS = {
 
 // 귀 뚫기 1시간 훈련용 텍스트 (200~300단어, 브라우저 독일어 음성으로 재생)
 const HOER = [
- {t: "Elterngespräch in der Schule", lvl: "B1–B2", text:
-`Lehrerin: Guten Tag, Frau Kim. Schön, dass Sie Zeit haben. Setzen Sie sich doch.
-Mutter: Danke. Ich wollte gern wissen, wie es meinem Sohn in der Schule geht.
-Lehrerin: Insgesamt macht er das sehr gut. Er ist aufmerksam und arbeitet im Unterricht gut mit. In Mathematik gehört er zu den Besten der Klasse.
-Mutter: Das freut mich. Und im Fach Deutsch?
-Lehrerin: Im Deutschen hat er noch ein paar Schwierigkeiten, vor allem beim Schreiben. Seine Geschichten sind spannend, aber er wechselt oft die Zeitform. Er beginnt im Präteritum und springt dann ins Perfekt.
-Mutter: Ah, verstehe. Was können wir zu Hause tun?
-Lehrerin: Am besten liest er jeden Tag zwanzig Minuten ein Buch, das ihm Spaß macht. Danach kann er Ihnen in zwei, drei Sätzen erzählen, was passiert ist. Das hilft beim Wortschatz und beim Erzählen.
-Mutter: Das ist eine gute Idee. Soll ich seine Texte auch korrigieren?
-Lehrerin: Nicht jeden Fehler. Konzentrieren Sie sich auf eine Sache, zum Beispiel die Zeitform. Wenn er das sicher kann, kommt das Nächste.
-Mutter: Gut. Und wie verhält er sich gegenüber den anderen Kindern?
-Lehrerin: Er ist beliebt und hilfsbereit. Manchmal ist er in der Pause etwas still, aber er hat zwei gute Freunde.
-Mutter: Vielen Dank für das Gespräch. Darf ich mich melden, wenn ich noch Fragen habe?
-Lehrerin: Selbstverständlich. Schreiben Sie mir einfach eine E-Mail.`},
- {t: "Anamnese: Bauchschmerzen", lvl: "B2–C1 Medizin", text:
-`Ärztin: Guten Tag, ich bin Frau Doktor Lee. Was führt Sie zu mir?
-Patient: Ich habe seit gestern Abend starke Bauchschmerzen.
-Ärztin: Wo genau tut es weh? Zeigen Sie mir bitte die Stelle.
-Patient: Zuerst war es hier um den Bauchnabel herum. Seit heute Morgen ist es eher rechts unten.
-Ärztin: Wie stark sind die Schmerzen auf einer Skala von eins bis zehn?
-Patient: Ungefähr eine Sieben. Beim Gehen und beim Husten wird es schlimmer.
-Ärztin: Ist Ihnen übel? Mussten Sie sich übergeben?
-Patient: Mir ist übel, und heute Nacht habe ich einmal erbrochen.
-Ärztin: Hatten Sie Fieber?
-Patient: Ich habe heute früh gemessen, achtunddreißig Komma zwei.
-Ärztin: Hat sich beim Stuhlgang oder beim Wasserlassen etwas verändert?
-Patient: Nein, eigentlich nicht.
-Ärztin: Haben Sie Vorerkrankungen oder sind Sie schon einmal operiert worden?
-Patient: Nein, ich bin sonst gesund. Nur die Mandeln wurden als Kind entfernt.
-Ärztin: Nehmen Sie regelmäßig Medikamente? Haben Sie Allergien?
-Patient: Keine Medikamente. Ich bin allergisch gegen Penicillin.
-Ärztin: Danke, das ist wichtig. Rauchen Sie oder trinken Sie Alkohol?
-Patient: Ich rauche nicht. Alkohol nur selten am Wochenende.
-Ärztin: Gut. Ich würde Sie jetzt gern untersuchen. Danach nehmen wir Blut ab und machen einen Ultraschall vom Bauch. Es könnte sich um eine Blinddarmentzündung handeln. Das müssen wir abklären.`},
- {t: "Patientenvorstellung", lvl: "C1 Medizin", text:
-`Ich möchte Ihnen kurz Herrn Wagner vorstellen. Herr Wagner ist ein vierundzwanzigjähriger Student, der sich heute Morgen mit seit etwa zwölf Stunden bestehenden Bauchschmerzen in unserer Notaufnahme vorgestellt hat. Die Schmerzen begannen periumbilikal und sind im Verlauf in den rechten Unterbauch gewandert. Der Patient gibt die Schmerzintensität mit sieben von zehn an. Begleitend bestehen Übelkeit, einmaliges Erbrechen sowie Fieber bis achtunddreißig Komma zwei Grad. Stuhlgang und Miktion sind unauffällig.
-An Vorerkrankungen ist nichts bekannt. Im Kindesalter erfolgte eine Tonsillektomie. Der Patient nimmt keine Dauermedikation ein. Es besteht eine Allergie gegen Penicillin. Er ist Nichtraucher und trinkt gelegentlich Alkohol.
-In der körperlichen Untersuchung zeigte sich ein Druckschmerz im rechten Unterbauch mit Loslassschmerz. Das McBurney-Zeichen war positiv.
-Am ehesten handelt es sich um eine akute Appendizitis. Differenzialdiagnostisch kommen eine Gastroenteritis, eine Lymphadenitis mesenterialis sowie Erkrankungen der Harnwege in Betracht.
-Als weiteres Vorgehen würde ich ein Labor mit Blutbild und CRP sowie eine Urinuntersuchung veranlassen. Außerdem würde ich eine Sonografie des Abdomens durchführen. Bei Bestätigung des Verdachts würde ich die Kollegen der Chirurgie hinzuziehen. Wegen der Penicillinallergie müsste die Antibiose entsprechend angepasst werden.`},
+ {
+  "t": "🥨 빵집에서",
+  "lvl": "생활",
+  "text": "Bäckerin: Grüß Gott, was darf's sein?\nIch: Grüß Gott. Sechs Semmeln und zwei Brezn, bitte.\nBäckerin: Sonst noch was?\nIch: Haben Sie noch Laugenstangen?\nBäckerin: Leider nein, die sind heute schon aus.\nIch: Dann nehme ich noch eine Butterbreze. Kann ich mit Karte zahlen?\nBäckerin: Ja, freilich. Das macht neun Euro achtzig.\nIch: Passt, danke. Schönen Tag noch!\nBäckerin: Danke, gleichfalls. Pfiat Gott!",
+  "ko": [
+   "안녕하세요, 뭐 드릴까요?",
+   "안녕하세요. 젬멜 여섯 개랑 브레첼 두 개 주세요.",
+   "다른 건요?",
+   "라우겐 스틱 아직 있어요?",
+   "죄송해요, 오늘은 벌써 다 나갔어요.",
+   "그럼 버터 브레첼 하나 더요. 카드 돼요?",
+   "그럼요. 9유로 80센트예요.",
+   "네, 감사해요. 좋은 하루 보내세요!",
+   "감사해요, 손님도요. 안녕히 가세요!"
+  ]
+ },
+ {
+  "t": "📞 소아과에 전화",
+  "lvl": "생활",
+  "text": "Praxis: Kinderarztpraxis Doktor Huber, Grüß Gott, Sie sprechen mit Frau Maier.\nIch: Grüß Gott, hier ist Kim. Mein Sohn hat seit gestern Fieber und Husten. Könnten wir heute noch vorbeikommen?\nPraxis: Wie hoch ist das Fieber denn?\nIch: Heute Morgen waren es achtunddreißig acht.\nPraxis: Trinkt er genug?\nIch: Ja, schon, aber er isst kaum was.\nPraxis: Gut, dann kommen Sie um halb zwölf. Bringen Sie bitte die Versichertenkarte und das gelbe Heft mit.\nIch: Halb zwölf, alles klar. Vielen Dank!",
+  "ko": [
+   "후버 소아과입니다, 마이어입니다.",
+   "안녕하세요, 김입니다. 아들이 어제부터 열이 나고 기침해요. 오늘 가 봐도 될까요?",
+   "열이 몇 도예요?",
+   "오늘 아침에 38.8도였어요.",
+   "물은 충분히 마셔요?",
+   "네, 마시긴 하는데 거의 안 먹어요.",
+   "그럼 11시 반에 오세요. 보험 카드랑 노란 수첩(검진 수첩) 가져오세요.",
+   "11시 반이요, 알겠어요. 감사합니다!"
+  ]
+ },
+ {
+  "t": "🏫 학교에 병결 알리기",
+  "lvl": "생활",
+  "text": "Sekretariat: Gymnasium, Sekretariat, Grüß Gott.\nIch: Grüß Gott, hier ist Kim, die Mutter von Jonas aus der 5b. Ich wollte ihn für heute krankmelden.\nSekretariat: Oh, gute Besserung! Was hat er denn?\nIch: Er hat Magen-Darm. Wahrscheinlich bleibt er morgen auch noch zu Hause.\nSekretariat: In Ordnung. Wenn er länger fehlt, brauchen wir eine schriftliche Entschuldigung.\nIch: Okay. Und wie bekommt er die Hausaufgaben?\nSekretariat: Am besten fragen Sie einen Mitschüler, oder Sie schauen im Schulportal nach.\nIch: Gut, mache ich. Danke schön!",
+  "ko": [
+   "김나지움 행정실입니다.",
+   "5b반 요나스 엄마 김입니다. 오늘 아파서 결석한다고 알려 드리려고요.",
+   "어머, 빨리 낫길 바라요! 어디가 아파요?",
+   "장염이에요. 아마 내일도 집에 있을 것 같아요.",
+   "알겠어요. 더 오래 빠지면 서면 결석 사유서가 필요해요.",
+   "네. 숙제는 어떻게 받아요?",
+   "반 친구한테 물어보시거나 학교 포털을 보세요.",
+   "네, 그렇게 할게요. 감사합니다!"
+  ]
+ },
+ {
+  "t": "📦 이웃이 택배를 받아 줬을 때",
+  "lvl": "생활",
+  "text": "Nachbar: Servus! Ich hab heute ein Paket für Sie angenommen.\nIch: Ach, super, vielen Dank! Das ist bestimmt die Bestellung für meine Tochter.\nNachbar: Kein Problem. Ich hab's Ihnen gleich mitgebracht.\nIch: Das ist echt nett. Wie geht's Ihnen eigentlich? Ich hab Sie lang nicht gesehen.\nNachbar: Passt scho. Wir waren zwei Wochen beim Skifahren in Österreich.\nIch: Oh, schön! Hatten Sie Glück mit dem Wetter?\nNachbar: Ja, nur am letzten Tag hat's geregnet.\nIch: Wenn Sie mal was brauchen, sagen Sie einfach Bescheid!",
+  "ko": [
+   "안녕하세요! 오늘 댁 택배를 제가 받아 놨어요.",
+   "어머, 정말 감사해요! 딸 주문한 건가 봐요.",
+   "별말씀을요. 바로 가져왔어요.",
+   "정말 친절하세요. 그런데 잘 지내세요? 오랜만이에요.",
+   "잘 지내죠. 오스트리아에 2주 스키 타러 갔었어요.",
+   "와, 좋네요! 날씨는 좋았어요?",
+   "네, 마지막 날만 비 왔어요.",
+   "필요한 거 있으시면 언제든 말씀하세요!"
+  ]
+ },
+ {
+  "t": "🔧 난방이 고장 났을 때",
+  "lvl": "생활",
+  "text": "Ich: Grüß Gott, Herr Berger, hier ist Kim aus dem zweiten Stock. Bei uns funktioniert die Heizung nicht.\nHausmeister: Oje. Seit wann denn?\nIch: Seit heute früh. Die Heizkörper bleiben ganz kalt.\nHausmeister: Haben Sie die Heizkörper schon mal entlüftet?\nIch: Nein, wie geht das?\nHausmeister: Ich komm heut Nachmittag vorbei und schau's mir an. Sind Sie so um drei daheim?\nIch: Ja, ab halb drei bin ich zu Hause.\nHausmeister: Passt, bis später.",
+  "ko": [
+   "베르거 씨, 2층 김이에요. 저희 집 난방이 안 돼요.",
+   "아이고. 언제부터요?",
+   "오늘 아침부터요. 라디에이터가 완전히 차가워요.",
+   "라디에이터 공기 빼기는 해 보셨어요?",
+   "아니요, 그거 어떻게 해요?",
+   "오늘 오후에 가서 볼게요. 3시쯤 집에 계세요?",
+   "네, 2시 반부터 집에 있어요.",
+   "좋아요, 이따 봬요."
+  ]
+ },
+ {
+  "t": "💊 약국에서",
+  "lvl": "생활",
+  "text": "Apothekerin: Grüß Gott, was kann ich für Sie tun?\nIch: Ich bräuchte etwas gegen Halsschmerzen für meine Tochter. Sie ist neun.\nApothekerin: Hat sie auch Fieber?\nIch: Nein, nur Halsweh und ein bisschen Schnupfen.\nApothekerin: Dann empfehle ich diese Lutschtabletten, dreimal am Tag eine. Und ein Nasenspray für Kinder.\nIch: Gibt es die Tabletten auch ohne Zucker?\nApothekerin: Ja, hier. Wenn es in drei Tagen nicht besser ist, gehen Sie bitte zum Kinderarzt.\nIch: Mach ich. Danke für die Beratung!",
+  "ko": [
+   "안녕하세요, 뭘 도와드릴까요?",
+   "딸 목 아픈 데 쓸 약이 필요해요. 아홉 살이에요.",
+   "열도 있어요?",
+   "아니요, 목이 아프고 콧물이 조금 나요.",
+   "그럼 이 목캔디형 약을 하루 세 번 하나씩요. 그리고 어린이용 코 스프레이요.",
+   "그 약 무설탕도 있어요?",
+   "네, 여기요. 사흘 지나도 안 나으면 소아과 가세요.",
+   "그럴게요. 설명 감사해요!"
+  ]
+ },
+ {
+  "t": "🛝 놀이터에서 다른 엄마와",
+  "lvl": "생활",
+  "text": "Sabine: Hallo! Ihre Tochter ist doch auch in der 4a, oder?\nIch: Ja, genau! Ich bin die Mama von Mina.\nSabine: Ich bin Sabine, die Mama von Lea. Die zwei spielen ja ständig zusammen.\nIch: Stimmt, Mina erzählt dauernd von Lea. Wollen wir mal ein Spieltreffen ausmachen?\nSabine: Gern! Wir können uns übrigens duzen. Passt euch Freitagnachmittag?\nIch: Freitag ist gut. Soll ich Lea nach der Schule mitnehmen?\nSabine: Das wäre super. Ich hol sie dann so um fünf bei euch ab.\nIch: Perfekt. Gib mir doch deine Nummer, dann schick ich dir die Adresse.",
+  "ko": [
+   "안녕하세요! 따님도 4a반이죠?",
+   "네, 맞아요! 미나 엄마예요.",
+   "저는 레아 엄마 자비네예요. 둘이 맨날 같이 놀잖아요.",
+   "맞아요, 미나가 레아 얘기만 해요. 한번 같이 놀게 할까요?",
+   "좋아요! 그리고 우리 말 편하게 해요. 금요일 오후 괜찮아?",
+   "금요일 좋아. 학교 끝나고 레아 데려갈까?",
+   "그럼 너무 좋지. 5시쯤 너희 집으로 데리러 갈게.",
+   "좋아. 번호 줘, 주소 보내 줄게."
+  ]
+ },
+ {
+  "t": "🏢 구청에서 주소 이전 신고",
+  "lvl": "생활",
+  "text": "Mitarbeiter: Der Nächste, bitte. Was kann ich für Sie tun?\nIch: Grüß Gott. Wir sind umgezogen, und ich möchte uns ummelden.\nMitarbeiter: Haben Sie einen Termin?\nIch: Ja, um zehn Uhr fünfzehn. Hier ist die Bestätigung.\nMitarbeiter: Gut. Ich brauche Ihren Ausweis und die Wohnungsgeberbestätigung.\nIch: Entschuldigung, die Wohnungs… was genau?\nMitarbeiter: Das Formular vom Vermieter, dass Sie dort eingezogen sind.\nIch: Ach so, das hab ich dabei. Muss ich die Kinder auch ummelden?\nMitarbeiter: Ja, die ganze Familie. Haben Sie die Pässe der Kinder dabei?\nIch: Ja, alles da.",
+  "ko": [
+   "다음 분이요. 뭘 도와드릴까요?",
+   "안녕하세요. 이사해서 주소 이전 신고하려고요.",
+   "예약하셨어요?",
+   "네, 10시 15분이요. 여기 확인서요.",
+   "네. 신분증이랑 집주인 확인서가 필요해요.",
+   "죄송한데, 그 집… 뭐라고요?",
+   "집주인이 써 주는, 입주했다는 서류요.",
+   "아, 그거 가져왔어요. 아이들도 신고해야 해요?",
+   "네, 가족 모두요. 아이들 여권 있으세요?",
+   "네, 다 있어요."
+  ]
+ },
+ {
+  "t": "🍽 식당 예약 전화",
+  "lvl": "생활",
+  "text": "Wirt: Gasthaus zur Post, Grüß Gott!\nIch: Grüß Gott, ich würde gern für Samstagabend einen Tisch reservieren.\nWirt: Für wie viele Personen?\nIch: Für zwei Erwachsene und zwei Kinder, so um sechs.\nWirt: Um sechs ist es schon recht voll. Halb sieben ginge.\nIch: Halb sieben passt auch. Haben Sie einen Kinderstuhl?\nWirt: Freilich. Auf welchen Namen?\nIch: Auf Kim. K, I, M.\nWirt: Passt, dann bis Samstag!",
+  "ko": [
+   "가스트하우스 추어 포스트입니다!",
+   "안녕하세요, 토요일 저녁에 자리 예약하고 싶어요.",
+   "몇 분이세요?",
+   "어른 둘, 아이 둘이요. 6시쯤이요.",
+   "6시는 꽤 찼어요. 6시 반은 돼요.",
+   "6시 반도 괜찮아요. 유아 의자 있어요?",
+   "그럼요. 성함이요?",
+   "김이요. K, I, M.",
+   "네, 토요일에 뵐게요!"
+  ]
+ },
+ {
+  "t": "🛒 마트 계산대에서",
+  "lvl": "생활",
+  "text": "Kassiererin: Sammeln Sie Payback-Punkte?\nIch: Nein, danke.\nKassiererin: Brauchen Sie eine Tüte?\nIch: Nein, ich hab eine dabei. Ach, und ich hab noch einen Pfandbon.\nKassiererin: Danke. Das macht dann vierundzwanzig dreißig.\nIch: Entschuldigung, die Butter war doch im Angebot, oder?\nKassiererin: Moment, ich schau nach… Stimmt, tut mir leid. Dann sind's dreiundzwanzig fünfzig.\nIch: Kein Problem. Mit Karte, bitte.",
+  "ko": [
+   "페이백 포인트 적립하세요?",
+   "아니요, 괜찮아요.",
+   "봉투 필요하세요?",
+   "아니요, 가져왔어요. 아 그리고 병 반납 영수증 있어요.",
+   "감사합니다. 24유로 30센트예요.",
+   "저기요, 버터 할인 중 아니었어요?",
+   "잠깐만요, 확인할게요… 맞네요, 죄송해요. 그럼 23유로 50센트예요.",
+   "괜찮아요. 카드로 할게요."
+  ]
+ },
+ {
+  "t": "💇 미용실에서",
+  "lvl": "생활",
+  "text": "Friseurin: Grüß Gott! Was machen wir heute?\nIch: Nur die Spitzen schneiden, so zwei Zentimeter.\nFriseurin: Waschen auch?\nIch: Ja, bitte. Und vorne ein paar Stufen, wenn das geht.\nFriseurin: Klar. Soll ich danach föhnen?\nIch: Ja, aber bitte nicht zu viel Volumen.\nFriseurin: So, fertig. Wie gefällt's Ihnen?\nIch: Super, genau so wollte ich's!",
+  "ko": [
+   "안녕하세요! 오늘 어떻게 해 드릴까요?",
+   "끝만 2센티 정도 잘라 주세요.",
+   "샴푸도 하세요?",
+   "네. 그리고 되면 앞에 층 좀 내 주세요.",
+   "그럼요. 끝나고 드라이 해 드릴까요?",
+   "네, 그런데 볼륨은 너무 많이 말고요.",
+   "자, 다 됐어요. 마음에 드세요?",
+   "좋아요, 딱 원하던 대로예요!"
+  ]
+ },
+ {
+  "t": "☕ 친구와 커피 한 잔",
+  "lvl": "생활",
+  "text": "Freundin: Na, wie war dein Wochenende?\nIch: Ganz ruhig, ehrlich gesagt. Am Samstag waren wir am See, und am Sonntag hab ich nur gelernt.\nFreundin: Für die Prüfung? Wann ist die denn?\nIch: Ich hab mich noch nicht angemeldet, aber hoffentlich im Frühjahr.\nFreundin: Du schaffst das! Dein Deutsch wird doch immer besser.\nIch: Danke, das ist lieb. Aber beim Telefonieren bin ich immer noch nervös.\nFreundin: Das geht allen so. Komm, ich hol uns noch einen Kaffee.\nIch: Gern, mit ein bisschen Milch, bitte.",
+  "ko": [
+   "주말 어땠어?",
+   "솔직히 조용했어. 토요일엔 호수 갔고, 일요일엔 공부만 했어.",
+   "시험 공부? 시험 언제야?",
+   "아직 신청 못 했는데 봄이면 좋겠어.",
+   "넌 할 수 있어! 독일어 계속 늘잖아.",
+   "고마워, 다정하다. 근데 전화할 땐 아직도 떨려.",
+   "다들 그래. 자, 커피 한 잔 더 가져올게.",
+   "좋아, 우유 조금 넣어 줘."
+  ]
+ },
+ {
+  "t": "Elterngespräch in der Schule",
+  "lvl": "B1–B2",
+  "text": "Lehrerin: Guten Tag, Frau Kim. Schön, dass Sie Zeit haben. Setzen Sie sich doch.\nIch: Danke. Ich wollte gern wissen, wie es meinem Sohn in der Schule geht.\nLehrerin: Insgesamt macht er das sehr gut. Er ist aufmerksam und arbeitet im Unterricht gut mit. In Mathematik gehört er zu den Besten der Klasse.\nIch: Das freut mich. Und im Fach Deutsch?\nLehrerin: Im Deutschen hat er noch ein paar Schwierigkeiten, vor allem beim Schreiben. Seine Geschichten sind spannend, aber er wechselt oft die Zeitform. Er beginnt im Präteritum und springt dann ins Perfekt.\nIch: Ah, verstehe. Was können wir zu Hause tun?\nLehrerin: Am besten liest er jeden Tag zwanzig Minuten ein Buch, das ihm Spaß macht. Danach kann er Ihnen in zwei, drei Sätzen erzählen, was passiert ist. Das hilft beim Wortschatz und beim Erzählen.\nIch: Das ist eine gute Idee. Soll ich seine Texte auch korrigieren?\nLehrerin: Nicht jeden Fehler. Konzentrieren Sie sich auf eine Sache, zum Beispiel die Zeitform. Wenn er das sicher kann, kommt das Nächste.\nIch: Gut. Und wie verhält er sich gegenüber den anderen Kindern?\nLehrerin: Er ist beliebt und hilfsbereit. Manchmal ist er in der Pause etwas still, aber er hat zwei gute Freunde.\nIch: Vielen Dank für das Gespräch. Darf ich mich melden, wenn ich noch Fragen habe?\nLehrerin: Selbstverständlich. Schreiben Sie mir einfach eine E-Mail."
+ },
+ {
+  "t": "Anamnese: Bauchschmerzen",
+  "lvl": "B2–C1 Medizin",
+  "text": "Ärztin: Guten Tag, ich bin Frau Doktor Lee. Was führt Sie zu mir?\nPatient: Ich habe seit gestern Abend starke Bauchschmerzen.\nÄrztin: Wo genau tut es weh? Zeigen Sie mir bitte die Stelle.\nPatient: Zuerst war es hier um den Bauchnabel herum. Seit heute Morgen ist es eher rechts unten.\nÄrztin: Wie stark sind die Schmerzen auf einer Skala von eins bis zehn?\nPatient: Ungefähr eine Sieben. Beim Gehen und beim Husten wird es schlimmer.\nÄrztin: Ist Ihnen übel? Mussten Sie sich übergeben?\nPatient: Mir ist übel, und heute Nacht habe ich einmal erbrochen.\nÄrztin: Hatten Sie Fieber?\nPatient: Ich habe heute früh gemessen, achtunddreißig Komma zwei.\nÄrztin: Hat sich beim Stuhlgang oder beim Wasserlassen etwas verändert?\nPatient: Nein, eigentlich nicht.\nÄrztin: Haben Sie Vorerkrankungen oder sind Sie schon einmal operiert worden?\nPatient: Nein, ich bin sonst gesund. Nur die Mandeln wurden als Kind entfernt.\nÄrztin: Nehmen Sie regelmäßig Medikamente? Haben Sie Allergien?\nPatient: Keine Medikamente. Ich bin allergisch gegen Penicillin.\nÄrztin: Danke, das ist wichtig. Rauchen Sie oder trinken Sie Alkohol?\nPatient: Ich rauche nicht. Alkohol nur selten am Wochenende.\nÄrztin: Gut. Ich würde Sie jetzt gern untersuchen. Danach nehmen wir Blut ab und machen einen Ultraschall vom Bauch. Es könnte sich um eine Blinddarmentzündung handeln. Das müssen wir abklären."
+ },
+ {
+  "t": "Patientenvorstellung",
+  "lvl": "C1 Medizin",
+  "text": "Ich möchte Ihnen kurz Herrn Wagner vorstellen. Herr Wagner ist ein vierundzwanzigjähriger Student, der sich heute Morgen mit seit etwa zwölf Stunden bestehenden Bauchschmerzen in unserer Notaufnahme vorgestellt hat. Die Schmerzen begannen periumbilikal und sind im Verlauf in den rechten Unterbauch gewandert. Der Patient gibt die Schmerzintensität mit sieben von zehn an. Begleitend bestehen Übelkeit, einmaliges Erbrechen sowie Fieber bis achtunddreißig Komma zwei Grad. Stuhlgang und Miktion sind unauffällig.\nAn Vorerkrankungen ist nichts bekannt. Im Kindesalter erfolgte eine Tonsillektomie. Der Patient nimmt keine Dauermedikation ein. Es besteht eine Allergie gegen Penicillin. Er ist Nichtraucher und trinkt gelegentlich Alkohol.\nIn der körperlichen Untersuchung zeigte sich ein Druckschmerz im rechten Unterbauch mit Loslassschmerz. Das McBurney-Zeichen war positiv.\nAm ehesten handelt es sich um eine akute Appendizitis. Differenzialdiagnostisch kommen eine Gastroenteritis, eine Lymphadenitis mesenterialis sowie Erkrankungen der Harnwege in Betracht.\nAls weiteres Vorgehen würde ich ein Labor mit Blutbild und CRP sowie eine Urinuntersuchung veranlassen. Außerdem würde ich eine Sonografie des Abdomens durchführen. Bei Bestätigung des Verdachts würde ich die Kollegen der Chirurgie hinzuziehen. Wegen der Penicillinallergie müsste die Antibiose entsprechend angepasst werden."
+ }
 ];
 
 // 미국 외교관(FSI) 방식 주간 주제 — 생활 → 의료
@@ -600,8 +761,10 @@ const TELC = {
  ]
 };
 
-// 미리 만든 독일어 음성 (ElevenLabs 바이에른 억양 Anna)
-const CARD_AUDIO = {"Ich bin heute total müde.": "b527207022", "Kannst du kurz warten?": "6b91c1ebb8", "Das übernehme ich.": "02732d5378", "Ich überlege es mir.": "b3da938e8b", "Das ist ja das Problem.": "4c1dc2cea4", "Ich weiß nicht, warum.": "3c8898460e", "Hast du heute Abend Zeit?": "582b8a7e0c", "Entschuldige, dass ich zu spät bin.": "f7c191a785", "Das habe ich mir schon gedacht.": "86f10706f0", "Das ist nicht so wichtig.": "9be1f8077b", "So habe ich das nicht gemeint.": "082616349a", "Dafür habe ich keine Zeit.": "916523f128", "Ich komme sofort.": "31a9a0278a", "Wie ist es gelaufen?": "cb03e08fdc", "Dann machen wir es so.": "96796a77af", "Ich bin mir nicht sicher.": "ed21f6f6bc", "Das wird wohl etwas schwierig.": "dad9b39c9b", "Da hast du recht.": "db3e5e669f", "Das finde ich auch.": "859c8edf10", "Ich muss noch einkaufen gehen.": "08fd5ee930", "Ich rufe dich an, wenn die Kinder im Bett sind.": "fbf5700352", "Was essen wir heute?": "cfe0f64a68", "Ich bin fast fertig.": "9c0cfef384", "Das kommt auf die Situation an.": "d1de7f9506", "Das hätte ich fast vergessen.": "dbe0e8a6bb", "Ich habe heute ein Gespräch mit der Lehrerin.": "a94d666d53", "Mein Kind will in letzter Zeit nicht in die Schule gehen.": "eb7203141b", "Zu Hause sprechen wir kaum Deutsch.": "9c5c4d9be0", "Sagen Sie mir bitte, wie ich mein Kind unterstützen kann.": "a479f52b17", "Wir bereiten uns zusammen auf die Probe vor.": "ec266292e8", "Ich habe den Eindruck, dass es zu viele Hausaufgaben sind.": "399822ae55", "Darüber mache ich mir auch Sorgen.": "fab8ed874f", "Danke für den guten Vorschlag.": "bf1cdbdd62", "Ich melde mich nächste Woche wieder.": "3f7e22ab64", "An dem Tag muss ich arbeiten.": "0c02b25c7c", "Ich möchte gern einen Termin vereinbaren.": "5ac7ebebaf", "Wann ist der nächste freie Termin?": "4318b106f1", "Welche Unterlagen brauche ich?": "dc0bb29171", "Kann ich die Unterlagen per E-Mail schicken?": "016bcb4f63", "Das habe ich nicht ganz verstanden. Könnten Sie bitte etwas langsamer sprechen?": "e22999504a", "Ich möchte sichergehen, dass ich Sie richtig verstanden habe.": "442496a36a", "Das heißt, ich muss es bis nächsten Montag abgeben, oder?": "cbda368110", "Ich würde das gern umtauschen.": "e12582ce63", "Kann ich das Geld zurückbekommen?": "d49c1faa29", "Die Heizung ist kaputt.": "e0c74768d7", "Wann können Sie vorbeikommen?": "8d8fcfa1a0", "Ich zahle mit Karte.": "913a934162", "Meiner Meinung nach ist das besser.": "326455c3a4", "Einerseits ist es praktisch, andererseits ist es teuer.": "031daeb8cb", "Da stimme ich Ihnen völlig zu.": "4679014278", "Das sehe ich etwas anders.": "371964b88b", "Ich nenne Ihnen mal ein Beispiel.": "975312e072", "Wichtig ist, dass wir gemeinsam entscheiden.": "9f287bbb4a", "Ich verstehe, was Sie meinen.": "b6c49828a4", "Ehrlich gesagt weiß ich es nicht genau.": "9aedf62883", "Zusammenfassend kann man sagen, dass beide Ansätze Vorteile haben.": "b69537276b", "Ich komme aus Korea und lebe seit ein paar Jahren in Deutschland.": "ef994ac384", "In Korea habe ich als Ärztin gearbeitet.": "62087b0b5a", "Ich bereite mich gerade auf die Approbation vor.": "ff19f638b5", "Was führt Sie zu mir?": "f101adbb86", "Wo tut es Ihnen weh?": "248bc0cf4f", "Seit wann haben Sie die Beschwerden?": "75c4897b64", "Wie stark sind die Schmerzen auf einer Skala von eins bis zehn?": "f763e95975", "Strahlen die Schmerzen irgendwohin aus?": "2e1654605b", "Sind die Schmerzen eher stechend oder drückend?": "df5f065e5f", "Hatten Sie Fieber?": "2fa509feb0", "Ist Ihnen übel oder mussten Sie sich übergeben?": "b7e0e8092c", "Hat sich beim Stuhlgang oder beim Wasserlassen etwas verändert?": "f7fa5c2592", "Haben Sie ungewollt abgenommen?": "f2c6d1b77c", "Haben Sie Nachtschweiß?": "221eddcbad", "Haben Sie Vorerkrankungen?": "5684969cbf", "Sind Sie schon einmal operiert worden?": "c4a0c4e182", "Nehmen Sie regelmäßig Medikamente ein?": "f385fde68e", "Haben Sie Allergien?": "f519ce84c0", "Rauchen Sie? Wie viele Zigaretten am Tag?": "ecde31f217", "Wie viel Alkohol trinken Sie?": "0ec9836ebd", "Gibt es in Ihrer Familie ähnliche Erkrankungen?": "a75b2e11b6", "Was sind Sie von Beruf?": "b19db690b9", "Wann war Ihre letzte Regelblutung?": "092854ef3d", "Haben Sie noch andere Beschwerden?": "3006ce5587", "Ich würde Sie jetzt gern untersuchen.": "9878744861", "Atmen Sie bitte tief ein.": "832c4a9a4f", "Tut es weh, wenn ich hier drücke?": "a93129485d", "Ein 52-jähriger Patient stellte sich mit seit drei Tagen bestehenden Thoraxschmerzen vor.": "b800709b94", "Die Schmerzen sind drückend und strahlen in den linken Arm aus.": "387fd5f44c", "An Vorerkrankungen sind eine arterielle Hypertonie und ein Diabetes mellitus Typ 2 bekannt.": "4f1a65b54a", "Es besteht eine Raucheranamnese von 30 Packungsjahren.": "26807b6723", "Die körperliche Untersuchung war unauffällig.": "6af6552a40", "Am ehesten handelt es sich um ein akutes Koronarsyndrom.": "e3115e0c37", "Differenzialdiagnostisch kommen eine Lungenarterienembolie und eine Aortendissektion in Betracht.": "d0c0c1ae27", "Ich würde ein EKG schreiben und das Troponin bestimmen.": "67ec78cce1", "Zusätzlich würde ich ein Röntgen-Thorax veranlassen.": "c49553fcc7", "Je nach Befund würde ich die Kollegen der Kardiologie hinzuziehen.": "8bbadb51b5", "Ich kann gut verstehen, dass Sie sich Sorgen machen.": "ab6c6c9a0d", "Ich erkläre Ihnen das mal ganz einfach.": "566ea2d108", "Es kann sein, dass die Gefäße, die das Herz mit Blut versorgen, verengt sind.": "f9c7dcfce1", "Deshalb müssen wir ein paar Untersuchungen machen.": "7acd2dce4d", "Diese Untersuchung tut nicht weh.": "0cf9158451", "In seltenen Fällen kann es zu Blutungen oder Infektionen kommen.": "d26c40e373", "Haben Sie noch Fragen?": "a73edb74de", "Können Sie mir mit eigenen Worten sagen, was ich Ihnen erklärt habe?": "d4b6b822f0", "Sie können sich mit der Entscheidung ruhig Zeit lassen.": "b4408249f2", "Wenn die Beschwerden schlimmer werden, kommen Sie bitte sofort wieder.": "c606b0e65e", "Bluthochdruck": "2fb59422d6", "Zuckerkrankheit": "64bd161dee", "Herzinfarkt": "cf740f299b", "Schlaganfall": "64dbd10295", "Atemnot": "a3da6c5e72", "Übelkeit": "114c3ef668", "Erbrechen": "cd699b4070", "Durchfall": "1d9a41d74d", "Verstopfung": "4ba07f061e", "Kopfschmerzen": "6149d1c556", "Herzrasen": "83fb75a9e4", "Lungenentzündung": "38b21f504b", "Knochenbruch": "228fd17f54", "Blinddarmentzündung": "1318c46d1b", "Blutgerinnsel in einer Vene": "d4af4722bc", "Hautausschlag": "8c32260078", "kurze Ohnmacht": "9738ba1394", "Gelbsucht": "da86db245b", "Ich möchte heute über das Thema … sprechen.": "fe8a1e37ce", "Ich fange mit meinen eigenen Erfahrungen an.": "11522241d3", "In meinem Heimatland Korea ist es meistens so, dass …": "246bbc034e", "Im Vergleich zu Deutschland …": "d804c2a8db", "Ein Vorteil ist …, ein Nachteil ist …": "4a100a4449", "Meiner Meinung nach …": "19e05646c7", "Ich nenne mal ein Beispiel.": "9cb073a8c0", "Das war's von meiner Seite. Haben Sie noch Fragen?": "13f02a4be6", "Danke für die Frage.": "6875ead51a", "Da bin ich mir nicht ganz sicher, aber ich denke, …": "7b16852f1f", "Laut dem Text …": "30d4ebec7d", "Da stimme ich Ihnen zu.": "1242bb73ae", "Das ist ein guter Punkt, aber …": "1cdab2941c", "Wie meinen Sie das genau?": "9ca736d94e", "Einerseits …, andererseits …": "418964e215", "Zusammenfassend kann man sagen, dass …": "e0e69024a2", "Lassen Sie uns zuerst klären, …": "04942e4441", "Wie wäre es, wenn wir …?": "a3b9ee6da9", "Das ist eine gute Idee.": "f4d2c3d2c0", "Das finde ich etwas schwierig, weil …": "8e35ed0a31", "Sollen wir es so machen?": "bfe65b5d91", "Wer übernimmt was?": "b98bfee957", "Ich kümmere mich um die Getränke.": "81359d1979", "Also, wir haben vereinbart, dass …": "efe318b5a9", "Sehr geehrte Damen und Herren,": "f587e1d7b3", "Ich habe Ihre Anzeige in … gelesen und interessiere mich für …": "12e6e31f08", "Ich schreibe Ihnen, weil ich mich über … beschweren möchte.": "de8f5f5263", "Leider musste ich feststellen, dass …": "5b23651f46", "Anders als versprochen …": "5feba8ba91", "Ich hätte noch einige Fragen zu …": "799b5abedf", "Könnten Sie mir bitte mitteilen, ob …?": "015e483fcc", "Besonders interessiert mich, …": "be4045e057", "Außerdem würde ich gern wissen, …": "3f7fc57d16", "Deshalb bitte ich Sie, … zu …": "8786259aaa", "Ich erwarte, dass Sie mir den Betrag erstatten.": "0eab46bdf7", "Bitte kümmern Sie sich so schnell wie möglich darum.": "24255ad887", "Sonst sehe ich mich gezwungen, …": "a533ecf89c", "Ich freue mich auf Ihre baldige Antwort.": "a33c8d5f85", "Mit freundlichen Grüßen": "10b27eabec"};
+Object.assign(DECKS, {"leben": {name: "🗣 생활 대화 — 내 대사", items: [["안녕하세요. 젬멜 여섯 개랑 브레첼 두 개 주세요.", "", "Grüß Gott. Sechs Semmeln und zwei Brezn, bitte."], ["라우겐 스틱 아직 있어요?", "", "Haben Sie noch Laugenstangen?"], ["그럼 버터 브레첼 하나 더요. 카드 돼요?", "", "Dann nehme ich noch eine Butterbreze. Kann ich mit Karte zahlen?"], ["네, 감사해요. 좋은 하루 보내세요!", "", "Passt, danke. Schönen Tag noch!"], ["안녕하세요, 김입니다. 아들이 어제부터 열이 나고 기침해요. 오늘 가 봐도 될까요?", "", "Grüß Gott, hier ist Kim. Mein Sohn hat seit gestern Fieber und Husten. Könnten wir heute noch vorbeikommen?"], ["오늘 아침에 38.8도였어요.", "", "Heute Morgen waren es achtunddreißig acht."], ["네, 마시긴 하는데 거의 안 먹어요.", "", "Ja, schon, aber er isst kaum was."], ["11시 반이요, 알겠어요. 감사합니다!", "", "Halb zwölf, alles klar. Vielen Dank!"], ["5b반 요나스 엄마 김입니다. 오늘 아파서 결석한다고 알려 드리려고요.", "", "Grüß Gott, hier ist Kim, die Mutter von Jonas aus der 5b. Ich wollte ihn für heute krankmelden."], ["장염이에요. 아마 내일도 집에 있을 것 같아요.", "", "Er hat Magen-Darm. Wahrscheinlich bleibt er morgen auch noch zu Hause."], ["네. 숙제는 어떻게 받아요?", "", "Okay. Und wie bekommt er die Hausaufgaben?"], ["네, 그렇게 할게요. 감사합니다!", "", "Gut, mache ich. Danke schön!"], ["어머, 정말 감사해요! 딸 주문한 건가 봐요.", "", "Ach, super, vielen Dank! Das ist bestimmt die Bestellung für meine Tochter."], ["정말 친절하세요. 그런데 잘 지내세요? 오랜만이에요.", "", "Das ist echt nett. Wie geht's Ihnen eigentlich? Ich hab Sie lang nicht gesehen."], ["와, 좋네요! 날씨는 좋았어요?", "", "Oh, schön! Hatten Sie Glück mit dem Wetter?"], ["필요한 거 있으시면 언제든 말씀하세요!", "", "Wenn Sie mal was brauchen, sagen Sie einfach Bescheid!"], ["베르거 씨, 2층 김이에요. 저희 집 난방이 안 돼요.", "", "Grüß Gott, Herr Berger, hier ist Kim aus dem zweiten Stock. Bei uns funktioniert die Heizung nicht."], ["오늘 아침부터요. 라디에이터가 완전히 차가워요.", "", "Seit heute früh. Die Heizkörper bleiben ganz kalt."], ["아니요, 그거 어떻게 해요?", "", "Nein, wie geht das?"], ["네, 2시 반부터 집에 있어요.", "", "Ja, ab halb drei bin ich zu Hause."], ["딸 목 아픈 데 쓸 약이 필요해요. 아홉 살이에요.", "", "Ich bräuchte etwas gegen Halsschmerzen für meine Tochter. Sie ist neun."], ["아니요, 목이 아프고 콧물이 조금 나요.", "", "Nein, nur Halsweh und ein bisschen Schnupfen."], ["그 약 무설탕도 있어요?", "", "Gibt es die Tabletten auch ohne Zucker?"], ["그럴게요. 설명 감사해요!", "", "Mach ich. Danke für die Beratung!"], ["네, 맞아요! 미나 엄마예요.", "", "Ja, genau! Ich bin die Mama von Mina."], ["맞아요, 미나가 레아 얘기만 해요. 한번 같이 놀게 할까요?", "", "Stimmt, Mina erzählt dauernd von Lea. Wollen wir mal ein Spieltreffen ausmachen?"], ["금요일 좋아. 학교 끝나고 레아 데려갈까?", "", "Freitag ist gut. Soll ich Lea nach der Schule mitnehmen?"], ["좋아. 번호 줘, 주소 보내 줄게.", "", "Perfekt. Gib mir doch deine Nummer, dann schick ich dir die Adresse."], ["안녕하세요. 이사해서 주소 이전 신고하려고요.", "", "Grüß Gott. Wir sind umgezogen, und ich möchte uns ummelden."], ["네, 10시 15분이요. 여기 확인서요.", "", "Ja, um zehn Uhr fünfzehn. Hier ist die Bestätigung."], ["죄송한데, 그 집… 뭐라고요?", "", "Entschuldigung, die Wohnungs… was genau?"], ["아, 그거 가져왔어요. 아이들도 신고해야 해요?", "", "Ach so, das hab ich dabei. Muss ich die Kinder auch ummelden?"], ["네, 다 있어요.", "", "Ja, alles da."], ["안녕하세요, 토요일 저녁에 자리 예약하고 싶어요.", "", "Grüß Gott, ich würde gern für Samstagabend einen Tisch reservieren."], ["어른 둘, 아이 둘이요. 6시쯤이요.", "", "Für zwei Erwachsene und zwei Kinder, so um sechs."], ["6시 반도 괜찮아요. 유아 의자 있어요?", "", "Halb sieben passt auch. Haben Sie einen Kinderstuhl?"], ["김이요. K, I, M.", "", "Auf Kim. K, I, M."], ["아니요, 괜찮아요.", "", "Nein, danke."], ["아니요, 가져왔어요. 아 그리고 병 반납 영수증 있어요.", "", "Nein, ich hab eine dabei. Ach, und ich hab noch einen Pfandbon."], ["저기요, 버터 할인 중 아니었어요?", "", "Entschuldigung, die Butter war doch im Angebot, oder?"], ["괜찮아요. 카드로 할게요.", "", "Kein Problem. Mit Karte, bitte."], ["끝만 2센티 정도 잘라 주세요.", "", "Nur die Spitzen schneiden, so zwei Zentimeter."], ["네. 그리고 되면 앞에 층 좀 내 주세요.", "", "Ja, bitte. Und vorne ein paar Stufen, wenn das geht."], ["네, 그런데 볼륨은 너무 많이 말고요.", "", "Ja, aber bitte nicht zu viel Volumen."], ["좋아요, 딱 원하던 대로예요!", "", "Super, genau so wollte ich's!"], ["솔직히 조용했어. 토요일엔 호수 갔고, 일요일엔 공부만 했어.", "", "Ganz ruhig, ehrlich gesagt. Am Samstag waren wir am See, und am Sonntag hab ich nur gelernt."], ["아직 신청 못 했는데 봄이면 좋겠어.", "", "Ich hab mich noch nicht angemeldet, aber hoffentlich im Frühjahr."], ["고마워, 다정하다. 근데 전화할 땐 아직도 떨려.", "", "Danke, das ist lieb. Aber beim Telefonieren bin ich immer noch nervös."], ["좋아, 우유 조금 넣어 줘.", "", "Gern, mit ein bisschen Milch, bitte."]]}});
+
+// 미리 만든 독일어 음성 (ElevenLabs 바이에른 억양 Anna·Maria)
+const CARD_AUDIO = {"Ich bin heute total müde.": "b527207022", "Kannst du kurz warten?": "6b91c1ebb8", "Das übernehme ich.": "02732d5378", "Ich überlege es mir.": "b3da938e8b", "Das ist ja das Problem.": "4c1dc2cea4", "Ich weiß nicht, warum.": "3c8898460e", "Hast du heute Abend Zeit?": "582b8a7e0c", "Entschuldige, dass ich zu spät bin.": "f7c191a785", "Das habe ich mir schon gedacht.": "86f10706f0", "Das ist nicht so wichtig.": "9be1f8077b", "So habe ich das nicht gemeint.": "082616349a", "Dafür habe ich keine Zeit.": "916523f128", "Ich komme sofort.": "31a9a0278a", "Wie ist es gelaufen?": "cb03e08fdc", "Dann machen wir es so.": "96796a77af", "Ich bin mir nicht sicher.": "ed21f6f6bc", "Das wird wohl etwas schwierig.": "dad9b39c9b", "Da hast du recht.": "db3e5e669f", "Das finde ich auch.": "859c8edf10", "Ich muss noch einkaufen gehen.": "08fd5ee930", "Ich rufe dich an, wenn die Kinder im Bett sind.": "fbf5700352", "Was essen wir heute?": "cfe0f64a68", "Ich bin fast fertig.": "9c0cfef384", "Das kommt auf die Situation an.": "d1de7f9506", "Das hätte ich fast vergessen.": "dbe0e8a6bb", "Ich habe heute ein Gespräch mit der Lehrerin.": "a94d666d53", "Mein Kind will in letzter Zeit nicht in die Schule gehen.": "eb7203141b", "Zu Hause sprechen wir kaum Deutsch.": "9c5c4d9be0", "Sagen Sie mir bitte, wie ich mein Kind unterstützen kann.": "a479f52b17", "Wir bereiten uns zusammen auf die Probe vor.": "ec266292e8", "Ich habe den Eindruck, dass es zu viele Hausaufgaben sind.": "399822ae55", "Darüber mache ich mir auch Sorgen.": "fab8ed874f", "Danke für den guten Vorschlag.": "bf1cdbdd62", "Ich melde mich nächste Woche wieder.": "3f7e22ab64", "An dem Tag muss ich arbeiten.": "0c02b25c7c", "Ich möchte gern einen Termin vereinbaren.": "5ac7ebebaf", "Wann ist der nächste freie Termin?": "4318b106f1", "Welche Unterlagen brauche ich?": "dc0bb29171", "Kann ich die Unterlagen per E-Mail schicken?": "016bcb4f63", "Das habe ich nicht ganz verstanden. Könnten Sie bitte etwas langsamer sprechen?": "e22999504a", "Ich möchte sichergehen, dass ich Sie richtig verstanden habe.": "442496a36a", "Das heißt, ich muss es bis nächsten Montag abgeben, oder?": "cbda368110", "Ich würde das gern umtauschen.": "e12582ce63", "Kann ich das Geld zurückbekommen?": "d49c1faa29", "Die Heizung ist kaputt.": "e0c74768d7", "Wann können Sie vorbeikommen?": "8d8fcfa1a0", "Ich zahle mit Karte.": "913a934162", "Meiner Meinung nach ist das besser.": "326455c3a4", "Einerseits ist es praktisch, andererseits ist es teuer.": "031daeb8cb", "Da stimme ich Ihnen völlig zu.": "4679014278", "Das sehe ich etwas anders.": "371964b88b", "Ich nenne Ihnen mal ein Beispiel.": "975312e072", "Wichtig ist, dass wir gemeinsam entscheiden.": "9f287bbb4a", "Ich verstehe, was Sie meinen.": "b6c49828a4", "Ehrlich gesagt weiß ich es nicht genau.": "9aedf62883", "Zusammenfassend kann man sagen, dass beide Ansätze Vorteile haben.": "b69537276b", "Ich komme aus Korea und lebe seit ein paar Jahren in Deutschland.": "ef994ac384", "In Korea habe ich als Ärztin gearbeitet.": "62087b0b5a", "Ich bereite mich gerade auf die Approbation vor.": "ff19f638b5", "Was führt Sie zu mir?": "f101adbb86", "Wo tut es Ihnen weh?": "248bc0cf4f", "Seit wann haben Sie die Beschwerden?": "75c4897b64", "Wie stark sind die Schmerzen auf einer Skala von eins bis zehn?": "f763e95975", "Strahlen die Schmerzen irgendwohin aus?": "2e1654605b", "Sind die Schmerzen eher stechend oder drückend?": "df5f065e5f", "Hatten Sie Fieber?": "2fa509feb0", "Ist Ihnen übel oder mussten Sie sich übergeben?": "b7e0e8092c", "Hat sich beim Stuhlgang oder beim Wasserlassen etwas verändert?": "f7fa5c2592", "Haben Sie ungewollt abgenommen?": "f2c6d1b77c", "Haben Sie Nachtschweiß?": "221eddcbad", "Haben Sie Vorerkrankungen?": "5684969cbf", "Sind Sie schon einmal operiert worden?": "c4a0c4e182", "Nehmen Sie regelmäßig Medikamente ein?": "f385fde68e", "Haben Sie Allergien?": "f519ce84c0", "Rauchen Sie? Wie viele Zigaretten am Tag?": "ecde31f217", "Wie viel Alkohol trinken Sie?": "0ec9836ebd", "Gibt es in Ihrer Familie ähnliche Erkrankungen?": "a75b2e11b6", "Was sind Sie von Beruf?": "b19db690b9", "Wann war Ihre letzte Regelblutung?": "092854ef3d", "Haben Sie noch andere Beschwerden?": "3006ce5587", "Ich würde Sie jetzt gern untersuchen.": "9878744861", "Atmen Sie bitte tief ein.": "832c4a9a4f", "Tut es weh, wenn ich hier drücke?": "a93129485d", "Ein 52-jähriger Patient stellte sich mit seit drei Tagen bestehenden Thoraxschmerzen vor.": "b800709b94", "Die Schmerzen sind drückend und strahlen in den linken Arm aus.": "387fd5f44c", "An Vorerkrankungen sind eine arterielle Hypertonie und ein Diabetes mellitus Typ 2 bekannt.": "4f1a65b54a", "Es besteht eine Raucheranamnese von 30 Packungsjahren.": "26807b6723", "Die körperliche Untersuchung war unauffällig.": "6af6552a40", "Am ehesten handelt es sich um ein akutes Koronarsyndrom.": "e3115e0c37", "Differenzialdiagnostisch kommen eine Lungenarterienembolie und eine Aortendissektion in Betracht.": "d0c0c1ae27", "Ich würde ein EKG schreiben und das Troponin bestimmen.": "67ec78cce1", "Zusätzlich würde ich ein Röntgen-Thorax veranlassen.": "c49553fcc7", "Je nach Befund würde ich die Kollegen der Kardiologie hinzuziehen.": "8bbadb51b5", "Ich kann gut verstehen, dass Sie sich Sorgen machen.": "ab6c6c9a0d", "Ich erkläre Ihnen das mal ganz einfach.": "566ea2d108", "Es kann sein, dass die Gefäße, die das Herz mit Blut versorgen, verengt sind.": "f9c7dcfce1", "Deshalb müssen wir ein paar Untersuchungen machen.": "7acd2dce4d", "Diese Untersuchung tut nicht weh.": "0cf9158451", "In seltenen Fällen kann es zu Blutungen oder Infektionen kommen.": "d26c40e373", "Haben Sie noch Fragen?": "a73edb74de", "Können Sie mir mit eigenen Worten sagen, was ich Ihnen erklärt habe?": "d4b6b822f0", "Sie können sich mit der Entscheidung ruhig Zeit lassen.": "b4408249f2", "Wenn die Beschwerden schlimmer werden, kommen Sie bitte sofort wieder.": "c606b0e65e", "Bluthochdruck": "2fb59422d6", "Zuckerkrankheit": "64bd161dee", "Herzinfarkt": "cf740f299b", "Schlaganfall": "64dbd10295", "Atemnot": "a3da6c5e72", "Übelkeit": "114c3ef668", "Erbrechen": "cd699b4070", "Durchfall": "1d9a41d74d", "Verstopfung": "4ba07f061e", "Kopfschmerzen": "6149d1c556", "Herzrasen": "83fb75a9e4", "Lungenentzündung": "38b21f504b", "Knochenbruch": "228fd17f54", "Blinddarmentzündung": "1318c46d1b", "Blutgerinnsel in einer Vene": "d4af4722bc", "Hautausschlag": "8c32260078", "kurze Ohnmacht": "9738ba1394", "Gelbsucht": "da86db245b", "Ich möchte heute über das Thema … sprechen.": "fe8a1e37ce", "Ich fange mit meinen eigenen Erfahrungen an.": "11522241d3", "In meinem Heimatland Korea ist es meistens so, dass …": "246bbc034e", "Im Vergleich zu Deutschland …": "d804c2a8db", "Ein Vorteil ist …, ein Nachteil ist …": "4a100a4449", "Meiner Meinung nach …": "19e05646c7", "Ich nenne mal ein Beispiel.": "9cb073a8c0", "Das war's von meiner Seite. Haben Sie noch Fragen?": "13f02a4be6", "Danke für die Frage.": "6875ead51a", "Da bin ich mir nicht ganz sicher, aber ich denke, …": "7b16852f1f", "Laut dem Text …": "30d4ebec7d", "Da stimme ich Ihnen zu.": "1242bb73ae", "Das ist ein guter Punkt, aber …": "1cdab2941c", "Wie meinen Sie das genau?": "9ca736d94e", "Einerseits …, andererseits …": "418964e215", "Zusammenfassend kann man sagen, dass …": "e0e69024a2", "Lassen Sie uns zuerst klären, …": "04942e4441", "Wie wäre es, wenn wir …?": "a3b9ee6da9", "Das ist eine gute Idee.": "f4d2c3d2c0", "Das finde ich etwas schwierig, weil …": "8e35ed0a31", "Sollen wir es so machen?": "bfe65b5d91", "Wer übernimmt was?": "b98bfee957", "Ich kümmere mich um die Getränke.": "81359d1979", "Also, wir haben vereinbart, dass …": "efe318b5a9", "Sehr geehrte Damen und Herren,": "f587e1d7b3", "Ich habe Ihre Anzeige in … gelesen und interessiere mich für …": "12e6e31f08", "Ich schreibe Ihnen, weil ich mich über … beschweren möchte.": "de8f5f5263", "Leider musste ich feststellen, dass …": "5b23651f46", "Anders als versprochen …": "5feba8ba91", "Ich hätte noch einige Fragen zu …": "799b5abedf", "Könnten Sie mir bitte mitteilen, ob …?": "015e483fcc", "Besonders interessiert mich, …": "be4045e057", "Außerdem würde ich gern wissen, …": "3f7fc57d16", "Deshalb bitte ich Sie, … zu …": "8786259aaa", "Ich erwarte, dass Sie mir den Betrag erstatten.": "0eab46bdf7", "Bitte kümmern Sie sich so schnell wie möglich darum.": "24255ad887", "Sonst sehe ich mich gezwungen, …": "a533ecf89c", "Ich freue mich auf Ihre baldige Antwort.": "a33c8d5f85", "Mit freundlichen Grüßen": "10b27eabec", "Grüß Gott. Sechs Semmeln und zwei Brezn, bitte.": "4c7431d487", "Haben Sie noch Laugenstangen?": "77ca03bbd6", "Dann nehme ich noch eine Butterbreze. Kann ich mit Karte zahlen?": "88a4a30d29", "Passt, danke. Schönen Tag noch!": "b7ee5dc03e", "Grüß Gott, hier ist Kim. Mein Sohn hat seit gestern Fieber und Husten. Könnten wir heute noch vorbeikommen?": "018fda35ea", "Heute Morgen waren es achtunddreißig acht.": "b8ec85b80c", "Ja, schon, aber er isst kaum was.": "0608d3b2c0", "Halb zwölf, alles klar. Vielen Dank!": "db718ab37d", "Grüß Gott, hier ist Kim, die Mutter von Jonas aus der 5b. Ich wollte ihn für heute krankmelden.": "026da5f409", "Er hat Magen-Darm. Wahrscheinlich bleibt er morgen auch noch zu Hause.": "844bcda0b4", "Okay. Und wie bekommt er die Hausaufgaben?": "8e7616a0f5", "Gut, mache ich. Danke schön!": "4c197e75dc", "Ach, super, vielen Dank! Das ist bestimmt die Bestellung für meine Tochter.": "b11e52b274", "Das ist echt nett. Wie geht's Ihnen eigentlich? Ich hab Sie lang nicht gesehen.": "e4986f45b4", "Oh, schön! Hatten Sie Glück mit dem Wetter?": "c0b96de070", "Wenn Sie mal was brauchen, sagen Sie einfach Bescheid!": "e8f70b6a32", "Grüß Gott, Herr Berger, hier ist Kim aus dem zweiten Stock. Bei uns funktioniert die Heizung nicht.": "b7960205c2", "Seit heute früh. Die Heizkörper bleiben ganz kalt.": "a90437ff2f", "Nein, wie geht das?": "eaddc65dd8", "Ja, ab halb drei bin ich zu Hause.": "e8fb031544", "Ich bräuchte etwas gegen Halsschmerzen für meine Tochter. Sie ist neun.": "650a0ba4ab", "Nein, nur Halsweh und ein bisschen Schnupfen.": "f9c2347fcd", "Gibt es die Tabletten auch ohne Zucker?": "7f90101e8a", "Mach ich. Danke für die Beratung!": "f4e2e3f550", "Ja, genau! Ich bin die Mama von Mina.": "d3b62c70f0", "Stimmt, Mina erzählt dauernd von Lea. Wollen wir mal ein Spieltreffen ausmachen?": "c9fa5c5c95", "Freitag ist gut. Soll ich Lea nach der Schule mitnehmen?": "75217d7da6", "Perfekt. Gib mir doch deine Nummer, dann schick ich dir die Adresse.": "b464e22ada", "Grüß Gott. Wir sind umgezogen, und ich möchte uns ummelden.": "b5763b7f0e", "Ja, um zehn Uhr fünfzehn. Hier ist die Bestätigung.": "c304429ad0", "Entschuldigung, die Wohnungs… was genau?": "7224f34ec5", "Ach so, das hab ich dabei. Muss ich die Kinder auch ummelden?": "29abc836b5", "Ja, alles da.": "d47fd5f7f0", "Grüß Gott, ich würde gern für Samstagabend einen Tisch reservieren.": "8abb87c535", "Für zwei Erwachsene und zwei Kinder, so um sechs.": "66ba757fc2", "Halb sieben passt auch. Haben Sie einen Kinderstuhl?": "84cbc29cec", "Auf Kim. K, I, M.": "86bf2d7912", "Nein, danke.": "a733950a9d", "Nein, ich hab eine dabei. Ach, und ich hab noch einen Pfandbon.": "18115258a8", "Entschuldigung, die Butter war doch im Angebot, oder?": "8e0ec0ee69", "Kein Problem. Mit Karte, bitte.": "809f30ab6a", "Nur die Spitzen schneiden, so zwei Zentimeter.": "5edf16ad9b", "Ja, bitte. Und vorne ein paar Stufen, wenn das geht.": "7270c947cf", "Ja, aber bitte nicht zu viel Volumen.": "fad45e910f", "Super, genau so wollte ich's!": "e21fb104c7", "Ganz ruhig, ehrlich gesagt. Am Samstag waren wir am See, und am Sonntag hab ich nur gelernt.": "49f5fdbf82", "Ich hab mich noch nicht angemeldet, aber hoffentlich im Frühjahr.": "8a5bdc9be7", "Danke, das ist lieb. Aber beim Telefonieren bin ich immer noch nervös.": "aa4fd56f48", "Gern, mit ein bisschen Milch, bitte.": "02ed61bdfd"};
 
 const PAAR = [
  {t:"약속 = Termin?", rule:"Termin = 병원·관청·업무 «예약» / verabredet sein = 친구와 만날 약속 / etwas vorhaben = 선약 있음 / versprechen = 약속하다(맹세)", ex:[["Ich habe einen Termin beim Zahnarzt.","치과 예약이 있어요."],["Ich bin heute mit einer Freundin verabredet.","오늘 친구랑 약속 있어."],["Ich habe heute Abend schon etwas vor.","오늘 저녁엔 선약이 있어요."]], q:[["오늘 저녁엔 친구랑 약속 있어: Ich bin heute Abend mit einer Freundin ___.",["verabredet","Termin","versprochen"],0],["치과 예약: Ich habe einen ___ beim Zahnarzt.",["Termin","Verabredung","Versprechen"],0]]},
@@ -660,7 +823,7 @@ const AU = new Audio();
 function say(text, rate, onend) {
   AU.pause(); if ("speechSynthesis" in window) speechSynthesis.cancel();
   const h = CARD_AUDIO[text];
-  if (h) { AU.src = `audio/c1/${h}.mp3?v=3`; AU.playbackRate = rate || 1; AU.onended = onend || null; AU.play().catch(e => alertBox("소리 재생이 안 돼요: " + e.message)); return; }
+  if (h) { AU.src = `audio/c1/${h}.mp3?v=4`; AU.playbackRate = rate || 1; AU.onended = onend || null; AU.play().catch(e => alertBox("소리 재생이 안 돼요: " + e.message)); return; }
   if (!("speechSynthesis" in window) || !speechSynthesis.getVoices().some(v => v.lang.startsWith("de"))) { alertBox("이 기기에 독일어 음성이 없어서 읽어 줄 수 없어요. (직접 만든 카드만 해당)"); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text.replace(/…/g, "")); u.lang = "de-DE"; if (deVoice) u.voice = deVoice; u.rate = rate || 0.95;
@@ -793,13 +956,15 @@ function renderHoer() {
   let wi = 0;
   $("hBody").innerHTML = HOER[i].text.split("\n").map(line => line.split(/\s+/).map(w => `<span class="w${st.miss.includes(wi) ? " miss" : ""}" data-w="${wi++}">${esc(w)}</span>`).join(" ")).join("<br>");
   $("hCount").textContent = st.n;
+  const ko = HOER[i].ko; $("hKoBox").style.display = ko ? "" : "none"; $("hKoBox").open = false;
+  if (ko) $("hKo").innerHTML = HOER[i].text.split("\n").map((l, k) => `<tr><td>${esc(l)}</td><td class="mute">${esc(ko[k] || "")}</td></tr>`).join("");
 }
 $("hText").onchange = () => { hA.pause(); hA.removeAttribute("src"); renderHoer(); hSrc(); };
 $("hSteps").onchange = e => { const i = +$("hText").value; S.hoer[i].steps[+e.target.dataset.k] = e.target.checked; save(); };
 $("hBody").onclick = e => { const w = e.target.closest(".w"); if (!w || $("hBody").classList.contains("hide")) return; const i = +$("hText").value, n = +w.dataset.w, m = S.hoer[i].miss; const k = m.indexOf(n); k < 0 ? m.push(n) : m.splice(k, 1); w.classList.toggle("miss"); save(); };
 $("hToggle").onclick = () => $("hBody").classList.toggle("hide");
 const hA = $("hAudio");
-function hSrc() { const f = `audio/hoer/h${+$("hText").value + 1}.mp3?v=3`; if (!hA.src.endsWith(f)) hA.src = f; hA.playbackRate = +$("hRate").value; }
+function hSrc() { const f = `audio/hoer/h${+$("hText").value + 1}.mp3?v=4`; if (!hA.src.endsWith(f)) hA.src = f; hA.playbackRate = +$("hRate").value; }
 $("hPlay").onclick = () => { hSrc(); hA.play().catch(e => alertBox("소리 재생이 안 돼요: " + e.message)); };
 $("hStop").onclick = () => hA.pause();
 $("hRate").onchange = () => { hA.playbackRate = +$("hRate").value; };
