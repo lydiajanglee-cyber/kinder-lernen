@@ -34,7 +34,7 @@
   .btn { font-size: 15px; padding: 10px 14px; border: 0; border-radius: 12px; background: #059669; color: #fff; font-weight: 700; cursor: pointer; margin: 4px 4px 0 0; }
   .btn.gray { background: #64748b; } .btn.small { font-size: 13px; padding: 6px 10px; }
   .score { font-size: 18px; font-weight: 800; color: #047857; margin-top: 8px; }
-  .bad { color: #b91c1c; text-decoration: line-through; } .good { color: #15803d; font-weight: 700; }
+  .bad { color: #b91c1c; } .bad::after { content: " (✗)"; font-weight: 700; } .good { color: #15803d; font-weight: 700; }
   .spk { cursor: pointer; border: 0; background: #ecfdf5; border-radius: 8px; padding: 2px 6px; margin-left: 4px; }
   .steps li { margin: 6px 0; line-height: 1.5; }
   @media print { body { background: #fff; } .noprint { display: none; } .sol { display: block; } }
@@ -49,7 +49,7 @@
   <div class="card noprint">
     <h2>🎬 과외 영상 (엄마 목소리 · 6분 30초)</h2>
     <p style="color:#64748b;font-size:13px;margin:0 0 8px">개념 → 문제 → 5초 동안 직접 말해 보기 → 정답 공개</p>
-    <video src="./englisch-u2-nachhilfe.mp4?v=2" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000"></video>
+    <video src="./englisch-u2-nachhilfe.mp4?v=3" controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000"></video>
   </div>
 
   <div class="card">
@@ -72,7 +72,7 @@
       <tr><td>he / she / it <b>has got</b> (= <b>'s got</b>)</td><td><b>hasn't got</b></td><td><b>Has</b> he <b>got</b> …? – Yes, he <b>has</b>. / No, he <b>hasn't</b>.</td></tr>
     </table>
     <div class="rule warn">⚠️ <b>Do</b> 쓰지 않기! <span class="bad en">Do you a favourite colour?</span> → <span class="good en">Have you got a favourite colour?</span><br>
-      ⚠️ 짧은 대답에는 <b>got 없음</b>: <span class="good en">Yes, I have.</span> (<span class="bad en">Yes, I have got.</span>)<br>
+      ⚠️ 짧은 대답에는 <b>got 없음</b>: <span class="good en">Yes, I have.</span> · <span class="bad en">Yes, I have got.</span><br>
       ⚠️ <b>they're</b> = they <u>are</u> / <b>they've</b> = they <u>have</u> → <span class="good en">They've got a blue uniform.</span><br>
       ⚠️ <b>he's got</b>의 's = has, <b>he's nice</b>의 's = is</div>
 
